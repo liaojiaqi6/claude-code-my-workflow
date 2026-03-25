@@ -52,7 +52,12 @@ order year firm_id prov prov_name city_name region_6
 *** transfer cic4 to 2002 standard (GB/T 4754-1994 → GB/T 4754-2002)
 *** uses direct replace approach — no external .dta required
 gen ind4 = cic4_code
+* cic4_2003: firm-level 2003-standard code used to disambiguate ambiguous 1994→2002 mappings
+gen cic4_2003_t = cic4_code if year >= 2003
+bysort firm_id: egen cic4_2003 = max(cic4_2003_t)
+drop cic4_2003_t
 run "${scripts}/cic4change94-02.do"
+drop cic4_2003
 
 tostring ind4, replace
 gen ind2 = substr(ind4, 1, 2)
