@@ -7,19 +7,29 @@ paths:
 
 # Single Source of Truth: Enforcement Protocol
 
-**The Beamer `.tex` file is the authoritative source for ALL content.** Everything else is derived.
+**Two authoritative sources exist in this project, each for its own artifact type.**
 
 ## The SSOT Chain
 
 ```
-Beamer .tex (SOURCE OF TRUTH)
+Paper/main.tex  (SOURCE OF TRUTH — research paper)
+  ├── Paper/main.pdf (derived — compiled output)
+  ├── Figures/*.pdf / *.png (derived — from R scripts or Stata)
+  └── Bibliography_base.bib (shared)
+
+Slides/*.tex  (SOURCE OF TRUTH — presentations)
+  ├── Slides/*.pdf (derived — compiled output)
   ├── extract_tikz.tex → PDF → SVGs (derived)
-  ├── Quarto .qmd → HTML (derived)
-  ├── Bibliography_base.bib (shared)
-  └── Figures/LectureN/*.rds → plotly charts (data source)
+  ├── Quarto .qmd → HTML (derived, if slides have Quarto version)
+  └── Bibliography_base.bib (shared)
+
+scripts/Stata/  (SOURCE OF TRUTH — empirical results)
+  ├── Paper tables (derived — copy output into Paper/main.tex)
+  └── Figure data (derived — saved as .rds, loaded by R scripts)
 
 NEVER edit derived artifacts independently.
 ALWAYS propagate changes from source → derived.
+Numbers in the paper MUST match Stata output. If they differ, fix the source.
 ```
 
 ---

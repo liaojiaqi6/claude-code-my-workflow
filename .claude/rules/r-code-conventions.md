@@ -34,21 +34,29 @@ paths:
 ## 4. Visual Identity
 
 ```r
-# --- Your institutional palette ---
-primary_blue  <- "#012169"
-primary_gold  <- "#f2a900"
-accent_gray   <- "#525252"
-positive_green <- "#15803d"
-negative_red  <- "#b91c1c"
+# --- Journal-neutral academic palette ---
+# Suitable for AER, JEP, RESTAT, and Chinese econ journals
+primary_blue    <- "#1a4f8a"   # Deep academic blue (treatment / main series)
+secondary_red   <- "#c0392b"   # Contrast red (control / comparison series)
+accent_green    <- "#27ae60"   # Positive / statistically significant
+accent_orange   <- "#e67e22"   # Highlight / third group
+neutral_gray    <- "#95a5a6"   # Reference / baseline / null
+dark_gray       <- "#2c3e50"   # Text, axis labels, confidence bands
+ci_fill         <- "#d6e4f7"   # Light blue fill for 95% CI bands
 ```
 
 ### Custom Theme
 ```r
-theme_custom <- function(base_size = 14) {
+theme_custom <- function(base_size = 12) {
   theme_minimal(base_size = base_size) +
     theme(
-      plot.title = element_text(face = "bold", color = primary_blue),
-      legend.position = "bottom"
+      plot.title    = element_text(face = "bold", color = dark_gray, size = base_size + 1),
+      axis.title    = element_text(color = dark_gray),
+      axis.text     = element_text(color = dark_gray),
+      legend.position = "bottom",
+      legend.title  = element_blank(),
+      panel.grid.minor = element_blank(),
+      strip.text    = element_text(face = "bold", color = dark_gray)
     )
 }
 ```

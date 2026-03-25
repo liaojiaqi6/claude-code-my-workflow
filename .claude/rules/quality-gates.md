@@ -58,10 +58,10 @@ Save to `quality_reports/merges/YYYY-MM-DD_[branch-name].md`.
 
 ## Tolerance Thresholds (Research)
 
-<!-- Customize for your domain -->
-
 | Quantity | Tolerance | Rationale |
 |----------|-----------|-----------|
-| Point estimates | [e.g., 1e-6] | [Numerical precision] |
-| Standard errors | [e.g., 1e-4] | [MC variability] |
-| Coverage rates | [e.g., +/- 0.01] | [MC with B reps] |
+| Point estimates | 1e-6 | Numerical precision in Stata double |
+| Standard errors | 1e-4 | Acceptable MC variability (B ≥ 500 bootstrap reps) |
+| Coverage rates | ±0.01 | MC with B = 1000 reps; tighter if B > 5000 |
+| Log-transformed outcomes | 1e-5 | Extra precision for logged firm-level vars |
+| Pre-trend coefficients (event study) | p > 0.10 joint F-test | Three-pair parallel trends check |
