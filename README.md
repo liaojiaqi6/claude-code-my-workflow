@@ -50,6 +50,8 @@ The external snapshot at
 literal 119-file allowlist, pre-baseline files/history bundle, and complete
 pre-commit diffs and verification records. Future task branches should start
 from a recorded checkpoint; unrelated dirty files require separate preservation.
+Use the [task checkpoint and targeted rollback procedure](docs/asif_card/README.md#git-baseline-and-future-checkpoints)
+for branch setup, pre/post checks and recovery without rewriting baseline history.
 
 ## Other research components
 

@@ -225,12 +225,21 @@ Detailed historical narratives are preserved in
 
 ### Git checkpoint boundaries
 
-- Start from a recorded baseline commit; preserve unrelated working changes.
+- Canonical procedure: `docs/asif_card/README.md#git-baseline-and-future-checkpoints`.
+- Start from reviewed commit `8d38af0042abdc811a289ef4a46a107ba9903d88` (or an
+  explicitly reviewed successor) on a task branch; prefer a separate worktree
+  when the original checkout is dirty. Do not advance baseline history routinely.
+- Before edits save actual scoped preimages/absence, status, index state and
+  hashes outside the repository. Record allowed paths/actions and sample scope.
 - Stage literal reviewed paths. Dataset/output/backup directories stay ignored;
   the approved navigation/provenance exceptions never authorize directory adds.
 - Preserve checksum-bound sources byte-for-byte. Use recorded patch edits for
   current documentation; inspect complete diffs after necessary scripted edits.
-- Before each commit check staged paths, full diff, SHA256 and exclusion rules.
-- Keep result manifests/backups separately; app Undo is not a research rollback.
+- Check pre/post status, full diffs, exclusions, all 42 frozen SHA256 values and
+  relevant sealed hashes; preserve unrelated edits and accepted result files.
+- Roll back only proven task changes: saved preimages/proven inverse hunks for
+  uncommitted edits; reviewed compensating commits for committed edits. Stop on
+  uncertainty/conflict and preserve later work. Desktop Undo is not the checkpoint.
+- Code checkpoints do not authorize pipelines, result adoption or remote pushes.
 - `clean_ASIF.do` and the dated file's deletion remain outside this baseline
   pending review of `year >= 2003` versus `year == 2003`.
