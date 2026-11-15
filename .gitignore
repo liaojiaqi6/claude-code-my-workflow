@@ -66,3 +66,31 @@ Data/
 output/
 logs/
 Data/temp/
+
+# Recoverable matching archive (contains licensed firm data)
+/archive/
+
+# ASIF-CARD baseline: datasets stay excluded even outside Data/ and output/.
+*.dta
+*.rds
+*.parquet
+*.fst
+*.feather
+*.arrow
+
+# Compiled native objects and incomplete transaction files.
+*.dll
+*.so
+*.o
+*.pending
+
+# Generated research presentation and figure artifacts.
+/Figures/
+/Slides/generated/
+/Slides/*.pdf
+/Slides/*_source.zip
+/Paper/*.pdf
+
+# The reviewed allowlist permits only 13 frozen source files in archive/ and
+# two navigation .txt files in Data/. Add those exact paths explicitly; never
+# force-add either directory. CSV/JSON/TeX sources require individual review.
