@@ -1,0 +1,10 @@
+Current ASIF–CARD linkage — fresh exact-full-name-history rematch, 2026-11-10
+D:/my-project/output/asif_card_fullname_20261110/firm_registry_links.dta
+
+PAIR ONLY WITH: D:/my-project/Data/ASIF1998_2013_KL_analysis_fullname_20261110.dta
+Histories: 740,971 matched; 14,796 ambiguous; 120,430 unmatched.
+Observations: 3,570,360 matched; 54,070 ambiguous; 329,683 unmatched.
+Registry dictionary/payloads unchanged: 908929 entities / 920945 supplier IDs.
+Complete-source year sharing and protected code claims retained.
+Guide: D:/my-project/output/asif_card_fullname_20261110/README.md
+Earlier releases and exit results preserved; no regression rerun.

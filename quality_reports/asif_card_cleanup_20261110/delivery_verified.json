@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "date": "2026-11-10",
+  "quality_score": 95,
+  "archived_files": 2340,
+  "organized_input_files": 10,
+  "permanent_file_deletions": 0,
+  "raw_inputs_unchanged": true,
+  "accepted_data_unchanged": true,
+  "accepted_relationships_and_payloads_unchanged": true,
+  "production_navigation_unchanged": true,
+  "packaged_unchanged_stage1_sources": 42,
+  "matched_histories": 740971,
+  "matched_observations": 3570360,
+  "ambiguous_histories": 14796,
+  "unmatched_histories": 120430,
+  "full_matching_executed": false,
+  "raw_only_rebuild_certified": false,
+  "checkpoint_replay_executed": false,
+  "consolidated_full_engine_executed": false,
+  "input_sha256": {
+    "quality_reports\\asif_card_cleanup_20261110\\prearchive_verified.json": "efa2dc917643040613ccfbbeb8172a07b22065d0254904c3e6e2c35fe1926114",
+    "quality_reports\\asif_card_cleanup_20261110\\postarchive_verified.json": "111e72a8ab4503ea18ef1c98462133825627a955cddcb8b42d08a4490aaec9bc",
+    "quality_reports\\asif_card_cleanup_20261110\\archive_verified.json": "a743c05c3376ec8ae4cec16fa247cc139deeb55c03900740d87bcfe366340ec5",
+    "quality_reports\\asif_card_cleanup_20261110\\file_manifest.csv": "637582024840842c5e9875276ae2ee35951cda6a3a5a00715c449d469b491f11",
+    "quality_reports\\2026-11-10_ASIF_CARD_cleanup_review.md": "cb987a008412eb1ed3dfc446e5c4ab9251b2d5b3d0d1a12d7166ec4c21ac8b14",
+    "config\\asif_card_reference.json": "0392d5da4f27112563fa158e1ccbaa4b2b6d3a12cb0b58be70849e9a1b9926aa",
+    "docs\\asif_card\\README.md": "57ecb9f22c3786a3f3b2aeac6e19fb51bc5070d9fbb521289fec80017caaabbd",
+    "docs\\asif_card\\PROVENANCE.md": "aabbb6d7cada5555025011d3537b48b203050d5b451923e2c261885abbda2ea5"
+  }
+}

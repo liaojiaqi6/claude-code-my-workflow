@@ -1,0 +1,11 @@
+Current ASIF analysis — scoped exact full-name continuations, 2026-11-10
+D:/my-project/Data/ASIF1998_2013_KL_analysis_fullname_20261110.dta
+
+3,954,113 observations; 876,197 histories; 248 variables.
+Selection: duplicate_review == 0 only. All original business bytes unchanged.
+Full source: D:/my-project/Data/ASIF1998_2013_KL_panel_fullname_20261110.dta
+Years: 1998–2009, 2011–2013; no 2010 file. Key: kl_firm_id year.
+Prior name/date IDs: pre_fullname_kl_firm_id. Continuity flags are reference only.
+Paired CARD: D:/my-project/output/asif_card_fullname_20261110/firm_registry_links.dta
+Guide: D:/my-project/output/asif_card_fullname_20261110/README.md
+Earlier datasets/results preserved. Exit regressions have not been rerun.

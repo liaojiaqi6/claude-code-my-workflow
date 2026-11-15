@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "unchanged_core_sha256": {
+    "scripts/R/match_fullname_card.R": "e519924cdbad6fd5a9d1d02f61065b2231df2f571cb31ba190b2481edeee03a3",
+    "scripts/R/match_name_date_card.R": "e519924cdbad6fd5a9d1d02f61065b2231df2f571cb31ba190b2481edeee03a3",
+    "scripts/R/match_guarded_card.R": "e519924cdbad6fd5a9d1d02f61065b2231df2f571cb31ba190b2481edeee03a3"
+  },
+  "extracted_core_sha256": "e519924cdbad6fd5a9d1d02f61065b2231df2f571cb31ba190b2481edeee03a3",
+  "engine_sha256": "d3bc172664788fc89d28557628bbdfebe941f16ec09382f56734fd373d38bb5a",
+  "extraction_only": true,
+  "full_matching_executed": false
+}

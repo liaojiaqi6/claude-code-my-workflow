@@ -1,0 +1,33 @@
+{
+  "mode": "approved-checkpoint-reproduction",
+  "raw_source_limitation": "Original annual data and identity extracts are preserved. The deleted legacy business exporter prevents a certified raw-only rebuild; this sequence uses the archived relaxed full panel strictly as the business-column input and approved source metadata/decisions.",
+  "fresh_outputs": ["output/asif_KL_guarded_20261109", "output/asif_name_date_continuity_checked_20261109", "output/asif_fullname_code_only_20261110"],
+  "generated_data": ["Data/ASIF1998_2013_KL_panel_guarded_20261109.dta", "Data/ASIF1998_2013_KL_analysis_guarded_20261109.dta", "Data/ASIF1998_2013_KL_panel_name_date_checked_20261109.dta", "Data/ASIF1998_2013_KL_analysis_name_date_checked_20261109.dta", "Data/ASIF1998_2013_KL_panel_fullname_20261110.dta", "Data/ASIF1998_2013_KL_analysis_fullname_20261110.dta"],
+  "steps": [
+    ["python", "scripts/guarded_extract_registration.py"],
+    ["R", "scripts/R/prepare_guarded_asif.R"],
+    ["R", "scripts/R/test_guarded_asif.R"],
+    ["R", "scripts/R/match_guarded_asif.R"],
+    ["R", "scripts/R/export_guarded_tables.R", "panel"],
+    ["python", "scripts/asif_guarded_export.py", "build"],
+    ["python", "scripts/verify_guarded_binary_fast.py"],
+    ["python", "scripts/verify_guarded_graph.py"],
+    ["python", "scripts/asif_guarded_export.py", "publish"],
+    ["R", "scripts/R/screen_name_date_continuity_checked.R"],
+    ["R", "scripts/R/test_name_date_continuity_checked.R"],
+    ["R", "scripts/R/apply_name_date_continuity_checked.R"],
+    ["R", "scripts/R/export_name_date_continuity_checked.R"],
+    ["python", "scripts/asif_name_date_checked_export.py", "build"],
+    ["python", "scripts/verify_name_date_checked_graph.py"],
+    ["python", "scripts/verify_name_date_checked_binary.py"],
+    ["python", "scripts/asif_name_date_checked_export.py", "publish"],
+    ["R", "scripts/R/screen_fullname_code_only.R"],
+    ["R", "scripts/R/test_fullname_code_only.R"],
+    ["R", "scripts/R/apply_fullname_code_only.R"],
+    ["R", "scripts/R/export_fullname_evidence.R"],
+    ["python", "scripts/asif_fullname_export.py", "build"],
+    ["python", "scripts/verify_fullname_graph.py"],
+    ["python", "scripts/verify_fullname_binary.py"],
+    ["python", "scripts/asif_fullname_export.py", "publish"]
+  ]
+}

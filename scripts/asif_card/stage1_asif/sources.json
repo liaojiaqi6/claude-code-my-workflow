@@ -1,0 +1,212 @@
+{
+  "scripts/asif_fullname_export.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_fullname_export.py",
+    "sha256": "da34d1e858425739ae8c808a3633337cf8ca235a7141ecd1a9c8382ab9d94d0a",
+    "role": "producer"
+  },
+  "scripts/asif_kl_global_export.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_kl_global_export.py",
+    "sha256": "3fab1535728e4451f868897865669350c0dc489ba1ea25f860f08f07e0d6111a",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/asif_panel_final_build.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_panel_final_build.py",
+    "sha256": "50697f5255f579a27b1f6ec4f8155b5a7d36fdce9a3a0d150ad3500e847558ef",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/Stata/kl_global_priority/00_master.do": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/Stata/kl_global_priority/00_master.do",
+    "sha256": "62e84c9d956497b001bae417993d11281d3385bfd5def6b61abdfde797ae564d",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/verify_fullname_graph.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_fullname_graph.py",
+    "sha256": "385f39dcf6b99ca71c763c75fba59819af40330f8f89e190f99f1a8f4818350c",
+    "role": "producer"
+  },
+  "scripts/verify_fullname_binary.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_fullname_binary.py",
+    "sha256": "65c57311165b066247bff361467d660a6d262d7978a5ccbe1d80a2c6aaccc7bf",
+    "role": "producer"
+  },
+  "scripts/R/export_fullname_evidence.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/export_fullname_evidence.R",
+    "sha256": "10fa369778ee155838340be5c133ed35d3ba8acaa577a092a1fe4bde61bb2554",
+    "role": "producer"
+  },
+  "scripts/R/apply_fullname_code_only.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/apply_fullname_code_only.R",
+    "sha256": "823716df0c9bca5beecaba1181b46f803bda2f0dab9b50091df42e986eebaf94",
+    "role": "producer"
+  },
+  "scripts/asif_kl_graph.cpp": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_kl_graph.cpp",
+    "sha256": "453f5ceff57c59231325f92cdfc99f4a3fd64ef14afeced0bd707ca0f1723bc5",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/test_fullname_code_only.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/test_fullname_code_only.R",
+    "sha256": "1654cc4c6ded50505a407cca0b06672ee55366b13762ee95383ec73e58df8bd8",
+    "role": "producer"
+  },
+  "scripts/R/fullname_code_only_helpers.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/fullname_code_only_helpers.R",
+    "sha256": "fbeeea7df42725d797a43a0847c1561ad50144e5197074e6f8588c98f8ff6502",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/registry_duplicate_helpers.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/registry_duplicate_helpers.R",
+    "sha256": "d58bf06e5a8b00d11ca130a0fc6195bf461d06bffc9dbc218e51a4ee12e543bd",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/guarded_identity_helpers.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/guarded_identity_helpers.R",
+    "sha256": "0a76a6a284bbcd48f623c74e2457b17239a5ebc0fe7049f4e483880d6290d9e8",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/screen_fullname_code_only.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/screen_fullname_code_only.R",
+    "sha256": "67c2dc8d4cd8d741c406f9425d2c50ab8543e6728dfcd07c7ec4eb044137f4b3",
+    "role": "producer"
+  },
+  "scripts/Stata/asif_analysis/use_analysis_panel.do": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/Stata/asif_analysis/use_analysis_panel.do",
+    "sha256": "e6e8b604de42c69a44695dd8e0b1f6c8d0d24cd714f6161ac327a3313756e438",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/asif_name_date_checked_export.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_name_date_checked_export.py",
+    "sha256": "b668d8f0ddc77efcd2f7fa79d591923c5d13f94fdc56153c4c1d8b818f0e71bc",
+    "role": "producer"
+  },
+  "scripts/verify_name_date_checked_graph.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_name_date_checked_graph.py",
+    "sha256": "53747833421e1c7403b9d505eb239888b0780053fa50898986be6ace10b19d03",
+    "role": "producer"
+  },
+  "scripts/verify_name_date_checked_binary.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_name_date_checked_binary.py",
+    "sha256": "5863492ca49cf3bfd8b46db7bd49c4aeece543bec653721a5a7a23d5c85495f4",
+    "role": "producer"
+  },
+  "scripts/R/export_name_date_continuity_checked.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/export_name_date_continuity_checked.R",
+    "sha256": "d5215a2871517e674cf0eb3ebf07f0c0415c873e256f4120dce1650b6b34d474",
+    "role": "producer"
+  },
+  "scripts/R/screen_name_date_continuity_checked.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/screen_name_date_continuity_checked.R",
+    "sha256": "a8818f43961f796b04a7e8119d9cd6532a416cafb236f64893da0fdc827a60da",
+    "role": "producer"
+  },
+  "scripts/R/name_date_continuity_checked_helpers.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/name_date_continuity_checked_helpers.R",
+    "sha256": "e2582b4eb7cafc78666cba2007b61e49821c542adfd25e9867fc0965c63ab69d",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/screen_name_date_continuity.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/screen_name_date_continuity.R",
+    "sha256": "02d4857a2bf77895472d93a76e26a6a9da9411638a2d580012426d2a94675b7d",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/name_date_continuity_helpers.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/name_date_continuity_helpers.R",
+    "sha256": "096f42b427685009721b98d03d9e946bea4ebf41f59743185322c203ba625d22",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/apply_name_date_continuity_checked.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/apply_name_date_continuity_checked.R",
+    "sha256": "dcb012344f4b50eda6a85bcdbf75819529e06e2c740929b3ec6d52f1bb890eef",
+    "role": "producer"
+  },
+  "scripts/R/test_name_date_continuity_checked.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/test_name_date_continuity_checked.R",
+    "sha256": "3269dd1383c5980fce42a255dfdc93e5cd032dc512cebb945e11f5eaaa59940e",
+    "role": "producer"
+  },
+  "scripts/asif_guarded_export.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_guarded_export.py",
+    "sha256": "2163c74deab6b208b51c5ccc8700e552b3e15e9119ec6b6508dfa3f2fe987387",
+    "role": "producer"
+  },
+  "scripts/verify_guarded_graph.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_guarded_graph.py",
+    "sha256": "5374047d3d5ea7e977a6a2022a3557099bbb322d34eb81508ee854fab343b0ad",
+    "role": "producer"
+  },
+  "scripts/verify_guarded_binary_fast.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_guarded_binary_fast.py",
+    "sha256": "f8d583d52fe77601470c4e36cfe388ecdd68e881b0c58d2d71f9943449caa47f",
+    "role": "producer"
+  },
+  "scripts/R/export_guarded_tables.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/export_guarded_tables.R",
+    "sha256": "1c980b048339e075c7a7c946597a5b02b0a468049d3f70dc6011e90b5209bafb",
+    "role": "producer"
+  },
+  "scripts/R/match_guarded_asif.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/match_guarded_asif.R",
+    "sha256": "3d87c3cc0e27891fd96f2e3b889e76d6538552bb0877a894b762c5022885c136",
+    "role": "producer"
+  },
+  "scripts/asif_kl_guarded_graph.cpp": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_kl_guarded_graph.cpp",
+    "sha256": "d869a8ce36bd89a528a8f471b154082e49244a1ca16bbcbe30b096b232f7a61b",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/test_guarded_asif.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/test_guarded_asif.R",
+    "sha256": "98e9ba91ae7a4d5ecf6c7bc267d898beb4cba6a797599e17780420f0ba76b5f5",
+    "role": "producer"
+  },
+  "scripts/R/prepare_guarded_asif.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/prepare_guarded_asif.R",
+    "sha256": "0867e9839d3bfb5a5f9acec26b328d8003852432e6435b33860a566b8819095c",
+    "role": "producer"
+  },
+  "scripts/guarded_extract_registration.py": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/guarded_extract_registration.py",
+    "sha256": "57c9382498d46ddcb7208765dde62ead523ae3f36d4a8b61f4b589c7e072cf10",
+    "role": "producer"
+  },
+  "scripts/R/kl_card_rebuild_helpers.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/kl_card_rebuild_helpers.R",
+    "sha256": "c668f68b79a722cd4b5c60754bfd4de00664f057bd63c703ad07cacd387a73ba",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/unique_registry_merge_helpers.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/unique_registry_merge_helpers.R",
+    "sha256": "735f59a330421879685303061375fd5820d67a2f8f744d118351afd59937f2cf",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/prematched_dta_reader.cpp": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/prematched_dta_reader.cpp",
+    "sha256": "4bfa0f0a33b7571da0c5969d36652a9a6ca978e9042ae272262b45593447d483",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/prematched_dta_decode.h": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/prematched_dta_decode.h",
+    "sha256": "dbbf585182db39db0db6479d56f46cf749a978ba7f4f3177d20490303918ace1",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/registry_strl_reader.cpp": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/registry_strl_reader.cpp",
+    "sha256": "9b4642204b18e00cb1bcda816171f3e5515017ca2d131b6db7b92c56a899ec8f",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/asif_card_linkage.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/asif_card_linkage.R",
+    "sha256": "76ea1cd7d52df06ddbfcbe89d77c70fa0fdea1fac063ff2e2fc95b82d0f62f2b",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/42_probe_asif_card_exit.R": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/42_probe_asif_card_exit.R",
+    "sha256": "4c8e3767ded2214b4b3401c983095a33d35e156970fde065f2fed830c4dbaf1f",
+    "role": "source_or_hash_dependency"
+  },
+  "scripts/R/asif_card_reader.cpp": {
+    "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/asif_card_reader.cpp",
+    "sha256": "5efdaa0a475b2030831f1caeeee6f5eda16bb6ebec64ef687d74fee74d70957e",
+    "role": "source_or_hash_dependency"
+  }
+}
