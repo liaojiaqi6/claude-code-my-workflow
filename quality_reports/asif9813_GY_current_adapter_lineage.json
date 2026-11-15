@@ -1,0 +1,21 @@
+[
+  {
+    "source": "scripts\\R\\match_asif9813_card_gy_consistent.R",
+    "derived": "scripts\\R\\match_asif9813_card_GY_current.R",
+    "source_sha256": "6607473997ddc68a6bbeb4fd86330e3240f2f00a1f95ead702713c6984b2df4d",
+    "derived_sha256": "38eb8dbae163b98d53b0af1712c86ef54264fa2a76357f0045a5a325a2288f1a"
+  },
+  {
+    "source": "scripts\\R\\verify_asif9813_card_gy_consistent.R",
+    "derived": "scripts\\R\\verify_asif9813_card_GY_current.R",
+    "source_sha256": "85434d9c4db5e4d8eace7daf8205773f984ec1e89a6a819f684c71fe24310bb0",
+    "derived_sha256": "ab7f17087c74f9c53fc8cbf8abea29387587c401fcf4c51444c073d1918993e2",
+    "additional_current_source_check": "Independent transitions joined to original previous release by GY text; missing previous GYs recorded."
+  },
+  {
+    "source": "scripts\\R\\export_asif9813_card_gy_consistent.R",
+    "derived": "scripts\\R\\export_asif9813_card_GY_current.R",
+    "source_sha256": "fc7d8b231d88fb174aeef3211f46f38c5f27bd4e8a732d2c173948b6031ee189",
+    "derived_sha256": "b4c0f4dc7729c1a8a4fcb33397bd53a9ac8b6266467f59b52a7b2aa97b052663"
+  }
+]

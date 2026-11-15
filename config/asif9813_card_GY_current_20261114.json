@@ -1,0 +1,20 @@
+{
+  "source": "Data/ASIF9813_raw.dta",
+  "authoritative_id": "工业企业标识码",
+  "output": "output/asif9813_card_GY_current_20261114",
+  "enriched": "Data/ASIF9813_CARD_GY_current_20261114.dta",
+  "conflict_fields": [
+    "reg_status_raw",
+    "reg_approval_date",
+    "reg_registration",
+    "reg_uscc"
+  ],
+  "allow_cross_GY_shared_entities": true,
+  "allow_overlapping_years": true,
+  "missing_values_are_conflicts": false,
+  "use_semantic_status_synonyms": true,
+  "retain_validated_registration_evidence": true,
+  "candidate_policy": "All historical organization-code and exact full-name candidates; agreed cleaned-name fallback only without strict evidence; retain previously validated registration proof.",
+  "selection": "Only conflict-free GY groups; most core fields observed, then information score, latest approval date, stable entity ID. Fill missing checked fields from agreeing candidates and retain donor provenance.",
+  "source_revision": "Current ASIF9813_raw.dta, freshly read and authenticated after user confirmation"
+}
