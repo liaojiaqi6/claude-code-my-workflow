@@ -1,11 +1,14 @@
-Current ASIF analysis — scoped exact full-name continuations, 2026-11-10
-D:/my-project/Data/ASIF1998_2013_KL_analysis_fullname_20261110.dta
+Final GY-only ASIF datasets - verified 2026-11-18
+D:/my-project/Data/ASIF_final.dta
+D:/my-project/Data/ASIF_CARD_final.dta
 
-3,954,113 observations; 876,197 histories; 248 variables.
-Selection: duplicate_review == 0 only. All original business bytes unchanged.
-Full source: D:/my-project/Data/ASIF1998_2013_KL_panel_fullname_20261110.dta
-Years: 1998–2009, 2011–2013; no 2010 file. Key: kl_firm_id year.
-Prior name/date IDs: pre_fullname_kl_firm_id. Continuity flags are reference only.
-Paired CARD: D:/my-project/output/asif_card_fullname_20261110/firm_registry_links.dta
-Guide: D:/my-project/output/asif_card_fullname_20261110/README.md
-Earlier datasets/results preserved. Exit regressions have not been rerun.
+Both retain 3,977,346 original observations and all 204 original variables.
+Final identities: 921,430. Key: firm_id_final; original GY remains unchanged.
+Stage 1 key: gy_unit_id. Stable source row: source_record_id.
+Use analysis_preferred == 1 for 3,977,312 unique final firm-years.
+Years: 1998-2009 and 2011-2013; no 2010 observations are fabricated.
+Guide: D:/my-project/docs/asif_card_gy_final/README.md
+Proof: D:/my-project/output/asif_card_gy_final_20261118/delivery_verified.json
+
+Historical KL datasets and earlier estimates remain preserved separately.
+The final GY workflow uses no KL identity inputs; old exit estimates were not refit.

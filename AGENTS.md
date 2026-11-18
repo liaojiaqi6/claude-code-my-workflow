@@ -132,7 +132,8 @@ python scripts/quality_score.py Paper/main.tex
 
 | Component | File | Status | Key Content |
 |-----------|------|--------|-------------|
-| Current ASIF analysis base | `Data/ASIF1998_2013_KL_analysis_fullname_20261110.dta` | Exact full-name continuations; verified paired release adopted | 3,954,113 observations / 876,197 histories / 248 variables; select only `duplicate_review == 0`. Full source: 3,977,347 rows / 891,402 histories. Pair ONLY with `output/asif_card_fullname_20261110`. Prior releases/raw data preserved; exit regressions have not been rerun. |
+| Final GY-only datasets | `Data/ASIF_final.dta`; `Data/ASIF_CARD_final.dta` | Verified approved Stage 1-3 replay | Both 3,977,346 rows / 921,430 identities / 204 original variables preserved. Use `firm_id_final`; `analysis_preferred == 1` selects 3,977,312 unique firm-years. CARD links remain observation-level. |
+| Historical KL analysis base | `Data/ASIF1998_2013_KL_analysis_fullname_20261110.dta` | Exact full-name continuations; verified paired release adopted | 3,954,113 observations / 876,197 histories / 248 variables; select only `duplicate_review == 0`. Full source: 3,977,347 rows / 891,402 histories. Pair ONLY with `output/asif_card_fullname_20261110`. Prior releases/raw data preserved; exit regressions have not been rerun. |
 | Separate retained GY enrichment | `Data/ASIF9813_CARD_GY_current_20261114.dta` | Authoritative 工业企业标识码; not a KL replacement | 3,977,346 rows / 917,394 GYs; 780,363 matched, 29,096 ambiguous, 107,935 unmatched; 3,428,958 matched rows. |
 | Paper | `Paper/main.tex` | In progress | Effects of environmental regulations on firm behavior |
 | DDD slides | `Slides/results_DDD.tex` | 21 frames | Baseline + 4 alternative identification strategies |
@@ -176,14 +177,29 @@ remain separate. The five-year joint pre-trend tests reject for both I1 and I3
 Earlier clean-pretrend statements must not be applied to this new exit release.
 Original datasets and earlier results are preserved; see the dated session log.
 
+### Final GY production boundary
+
+- Route final GY work through `docs/asif_card_gy_final/REPRODUCTION.md` and
+  `scripts/asif_card_gy_final/00_master.ps1`; default `plan` is nonmutating.
+- Identity authority is original GY plus the approved splits and cross-GY ledgers.
+  Do not introduce KL IDs/data, discovery, new unions, or repeated manual review.
+- Preserve original GY, `gy_unit_id`, final keys/IDs and source-row crosswalks.
+  CARD-sharing alone never joins identities or supplies a firm-wide status.
+- Use fresh configuration/run/staging/output paths for any separately approved
+  replay. Existing release receipts and original executed-source hashes stay sealed.
+- Keep implicit verification DTA catalogues, all seven staging metadata pairs,
+  registry inputs, approved ledgers and 42 frozen sources at their required paths.
+- Historical KL exit estimates are not final-GY estimates. Apply study-specific
+  sample restrictions separately from `analysis_preferred` duplicate selection.
+
 ### ASIF–CARD matching rules and entry points
 
 - The KL rules below apply only to the accepted November 10 workflow. The
   separate retained November 14 GY release permits shared CARD entity-years
   across GYs and checks four-field consistency within each original GY.
 - The globally applied identity-split release was withdrawn and rolled back.
-  Future identity correction remains limited to the original 29,096 conflict
-  GYs / 254,105 observations and requires a new scoped, reviewed release.
+  The final GY release uses the separately approved scoped Stage 1-3 decisions
+  for that 29,096-GY / 254,105-row cohort; it does not adopt the withdrawn release.
 - Accepted KL reference: November 10 full-name ASIF full/analysis pair and
   `output/asif_card_fullname_20261110`. November 9 datasets are archived predecessor
   dependencies, not a second protected final version.

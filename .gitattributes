@@ -114,3 +114,20 @@
 /scripts/asif_card/verify/relationships.R -text
 /scripts/asif_card/verify/validate.py -text
 /scripts/asif_panel_final_build.py -text
+
+# Final GY replay: preserve exact reviewed source/config/provenance bytes.
+/config/asif_card_gy_final.inputs.json -text
+/config/asif_card_gy_final.json -text
+/docs/asif_card_gy_final/ASSET_DISPOSITION.md -text
+/docs/asif_card_gy_final/README.md -text
+/docs/asif_card_gy_final/provenance.json -text
+/scripts/R/assemble_gy_final_metadata.R -text
+/scripts/asif_card_gy_final/00_master.ps1 -text
+/scripts/asif_card_gy_final/binary.py -text
+/scripts/asif_card_gy_final/driver.py -text
+/scripts/asif_card_gy_final/native_validation.ps1 -text
+/scripts/asif_card_gy_final/stata118.py -text
+/scripts/asif_card_gy_final/test_io_fixture.py -text
+/scripts/asif_card_gy_final/verify_binaries.py -text
+/scripts/asif_card_gy_final/verify_metadata.py -text
+/scripts/asif_card_gy_final/verify_preservation.py -text

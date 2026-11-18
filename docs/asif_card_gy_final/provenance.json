@@ -1,0 +1,105 @@
+{
+  "release": "GY-final-20261118",
+  "identity_basis": "Approved GY Stage1-3 only",
+  "expected": {
+    "rows": 3977346,
+    "original_variables": 204,
+    "original_GYs": 917394,
+    "stage1_histories": 922041,
+    "split_GYs": 4647,
+    "accepted_pairs": 611,
+    "no_link_pairs": 125,
+    "final_firms": 921430,
+    "matched_rows": 3673398,
+    "unmatched_rows": 303948,
+    "manual_profile_overrides": 104,
+    "excluded_rows": 20,
+    "nonpreferred_overlap_rows": 14,
+    "preferred_rows": 3977312
+  },
+  "outputs": {
+    "ASIF_final": {
+      "path": "D:\\my-project\\Data\\ASIF_final.dta",
+      "sha256": "fa78625a66eb50aaf031f41feae92e8776bc8f87550fd2070941f933944d404b",
+      "bytes": 8907061670,
+      "stamp": {
+        "size": 8907061670,
+        "mtime_ns": 1794997983671526400,
+        "inode": 281474977025708
+      }
+    },
+    "ASIF_CARD_final": {
+      "path": "D:\\my-project\\Data\\ASIF_CARD_final.dta",
+      "sha256": "6a06f3e4c5b8d694a7839dc10523a91c85ebd2e00f440e7e9d33d158dc78b7df",
+      "bytes": 11136869957,
+      "stamp": {
+        "size": 11136869957,
+        "mtime_ns": 1794998106893102800,
+        "inode": 281474977025712
+      }
+    }
+  },
+  "runtime": {
+    "python": {
+      "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "C:\\Users\\liaoj\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "numpy": "2.3.5",
+      "pandas": "3.0.1"
+    },
+    "R": {
+      "R": "R version 4.5.2 (2025-10-31 ucrt)",
+      "packages": [
+        {
+          "name": "data.table",
+          "version": "1.18.2.1"
+        },
+        {
+          "name": "haven",
+          "version": "2.5.5"
+        },
+        {
+          "name": "jsonlite",
+          "version": "2.0.0"
+        },
+        {
+          "name": "digest",
+          "version": "0.6.39"
+        }
+      ]
+    },
+    "Stata": "16.0 SE; see native_passed.json"
+  },
+  "as_delivered_source_sha256": {
+    "scripts/asif_card_gy_final/binary.py": "9c46906bfaab7109cb7a145558884a358a0832c12c1b7864c7b1912abe45704a",
+    "scripts/asif_card_gy_final/driver.py": "376291a1d415ad9bdce996f273f9cb4b3f4ef6647ae75a2a9dcc4179721a9ec9",
+    "scripts/asif_card_gy_final/stata118.py": "318097a433b3a5b859697aecd86c0d313731f3bc3524d0524fdb27d6ffd1cf5e",
+    "scripts/asif_card_gy_final/test_io_fixture.py": "83c6f9dd1d1a86f7d4db183728c6b37189453e5658f7f6ac9128586a12a44869",
+    "scripts/asif_card_gy_final/verify_binaries.py": "964d2c895529afd30a834accff37b75df9cfce3f69baef462563c82dd9ef1a61",
+    "scripts/asif_card_gy_final/verify_metadata.py": "a9e11465020eb805a6007efcf19b97fc5da8b15af0765a284a0ca92510a37cbc",
+    "scripts/asif_card_gy_final/verify_preservation.py": "6a62537ce922b1dcdaa5f93ee924457d62915293c265cdd5aa914e7edc9e1348",
+    "scripts/asif_card_gy_final/00_master.ps1": "81c9aaf0150387c59495de38e234fc2724bd8eefea6142a7565351f2057cbaef",
+    "scripts/asif_card_gy_final/native_validation.ps1": "8c75055a02636eaf7d8e58c7cdba5cf80dc6f770ef22ed0e2cbbb4595f73f676",
+    "scripts/R/assemble_gy_final_metadata.R": "3de4a35e66a370614adedbac83f07ca5545d5c9135c12285148543c65cf472ba",
+    "config/asif_card_gy_final.json": "0fb51b649cb872552a1c8270b0fc04e757429b35f072b45df11fbf1451fb7e3b",
+    "docs/asif_card_gy_final/ASSET_DISPOSITION.md": "e88bd2a3c8d3c9a6915d7318688ca4e40748677f6917fa9a5f13e1cfedbeb451",
+    "docs/asif_card_gy_final/README.md": "c1fee489df3b1bca2da2250a458ebe863cb1f3e973c58bf19fafd3b308445bd0"
+  },
+  "receipts": {
+    "output/asif_card_gy_final_20261118/delivery_verified.json": "a28ac735cf1013840d76285cdb6f40fea45ddbf928ce6a5b486b650824ce32b0",
+    "output/asif_card_gy_final_20261118/inputs_authenticated.json": "f1936403ec63c161e60f7ea8f0f58d2cf41c482ec0d72202b21a98c34d6a1b71",
+    "output/asif_card_gy_final_20261118/production_code_manifest.json": "815e3b6dbe806ac126bb02d2180d63ddd9fe4e314487040c0715100a00a05767",
+    "output/asif_card_gy_final_20261118/metadata_verified_by_producer.json": "e9b89717187ecc1d0b82deb6474b3f6bb7e2a014681eb41ce8dc1bff9f1e369e",
+    "output/asif_card_gy_final_20261118/metadata_independently_verified.json": "34d8dd4ac535f3c0ff4c0b440bf3e0258eaaa0fe31ba3b58dc8638d099f31b45",
+    "output/asif_card_gy_final_20261118/profiles_independently_verified.json": "14fd91f7e11a890cce96070a3813d7507f081050dcb1e582fae6368a9625b36d",
+    "output/asif_card_gy_final_20261118/binary_independently_verified.json": "4184954e5fadfd42b57f6e77cb514df5cc023c5775773c54dae2276ac44bb27a",
+    "output/asif_card_gy_final_20261118/native_passed.json": "9623b518c2138f10197d5d05c96bf075225f75638b68aff7810bfad2fd6d6694",
+    "output/asif_card_gy_final_20261118/published.json": "3a6ee5e07966440f257fb6d5c5c891ccf037c9e82fc15b58fa178143dc07ee00",
+    "output/asif_card_gy_final_20261118/supporting_files_verified.json": "04fbb7ea9c96ecc987e6428beaa8518754faf062667d94aab2b8f33dc7d6156a",
+    "output/asif_card_gy_final_20261118/code_review.md": "fb3de21e0f7d15ed4bdc1391d3fe3a405ff74d8bb31b6c7f6896b805d0105495",
+    "output/asif_card_gy_final_20261118/code_revision.json": "384bec327c1466d4ef9ab6d7de59ce0feefd89200ec8c11f0d21545a2979952e",
+    "output/asif_card_gy_final_20261118/binary_code_revision.json": "2665f1f4025b843fe0bbf225dcd18bbe85d8f3dd248f96421ecc5b0fe23d6a29"
+  },
+  "input_manifest": "config/asif_card_gy_final.inputs.json",
+  "historical_evidence": "All original release receipts and executed-source snapshots remain unchanged. Working documentation updates are not retroactively part of the delivered manifest."
+}

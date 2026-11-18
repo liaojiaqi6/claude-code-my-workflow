@@ -1,0 +1,1375 @@
+{
+  "version": "GY-final-20261118",
+  "purpose": "External dependency and preservation manifest; reviewed before replay, not automatically consumed by driver",
+  "baseline_git_object": "8d38af0042abdc811a289ef4a46a107ba9903d88:scripts/asif_card/stage1_asif/sources.json",
+  "files": [
+    {
+      "path": "Data/ASIF9813_raw.dta",
+      "bytes": 8580912258,
+      "phases": [
+        "build-and-verify"
+      ],
+      "reasons": [
+        "Original authoritative GY ASIF rows and all business columns"
+      ],
+      "sha256": "431150f9a4a1399c74d53bf14f1d80c5b1abf749d8cca196959423dec7961c5d",
+      "pin_source": "accepted config/raw authentication"
+    },
+    {
+      "path": "output/asif9813_card_GY_current_20261114/firm_registry_links.rds",
+      "bytes": 468853852,
+      "phases": [
+        "assembly",
+        "authentication"
+      ],
+      "reasons": [
+        "Configured baseline_links",
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "408944ba7b0a557c949dd25e1159b8c01ad6c0e81cec7bbcc7e04872451c5123",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/asif9813_card_GY_current_20261114/source_row_links.rds",
+      "bytes": 647506957,
+      "phases": [
+        "assembly",
+        "authentication"
+      ],
+      "reasons": [
+        "Configured baseline_rows",
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "d3a15570426a95ef6c4195fb1f60067bd1da972289bbdd3a75d3dc29c9eb0d0f",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/asif9813_card_GY_current_20261114/matching_verified.rds",
+      "bytes": 1377,
+      "phases": [
+        "assembly",
+        "authentication"
+      ],
+      "reasons": [
+        "Configured baseline_seal",
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "4eb9b83cb7468d6f4c0236745f013b188b6c7eee3b4b4cf15c9219bd144c48ad",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/asif9813_card_GY_current_20261114/fill_provenance.rds",
+      "bytes": 515,
+      "phases": [
+        "assembly",
+        "authentication"
+      ],
+      "reasons": [
+        "Configured fill_provenance",
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "709b9dcb662a3684baa2a4ecef197f7ffa51401019606e0bd9bd24c21f0bd2f2",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/approved_identity_crosswalk.rds",
+      "bytes": 155711548,
+      "phases": [
+        "assembly",
+        "authentication",
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Configured stage1",
+        "R rechecks every seal entry, including release summaries/receipts",
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "2fe3c07be8a94e1697e50034319aee8f16271d9f9af35d5f28e5b8939421b3d5",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/cohort_registry_data.rds",
+      "bytes": 253231552,
+      "phases": [
+        "assembly",
+        "authentication",
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Configured cohort",
+        "R rechecks every seal entry, including release summaries/receipts",
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "d724b5479458651c7cc296e1d27c99af9af2a36e892963d6c03a425aea1e2d1d",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/manual_decisions.rds",
+      "bytes": 611796,
+      "phases": [
+        "assembly",
+        "authentication",
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Configured manual_card",
+        "R rechecks every seal entry, including release summaries/receipts",
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "c3832fc3fb60183194e8e9f223dd5c4bd2712f28872cfaf77782341c70de6b7d",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "Data/asif_card_inputs/registry/source_records.rds",
+      "bytes": 311500461,
+      "phases": [
+        "assembly",
+        "authentication"
+      ],
+      "reasons": [
+        "Configured registry_records",
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "4397f3815317dad3867fe66d6fd7dc524c81574d14805672f037d67e718f72cd",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "Data/asif_card_inputs/registry/entities.rds",
+      "bytes": 246302438,
+      "phases": [
+        "assembly",
+        "authentication"
+      ],
+      "reasons": [
+        "Configured registry_entities",
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "d3748e7f6eeb53b4f924b64528b31fef3cc88bcb6f070a952be0be717cce40a4",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/asif_card_GY_conflicts_scoped_20261115/final/registry_group_members.rds",
+      "bytes": 7271749,
+      "phases": [
+        "assembly",
+        "authentication"
+      ],
+      "reasons": [
+        "Configured registry_groups",
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "c545b941d521cf66b57e51dc0d48f93ca472e5697d95ec169cc51709d966a028",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/asif_card_GY_conflicts_scoped_20261115/final/preparation_verified.rds",
+      "bytes": 2264,
+      "phases": [
+        "assembly",
+        "authentication"
+      ],
+      "reasons": [
+        "Configured registry_seal",
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "074ba2a128ada026c0c23e61845f621fbcdc1d17889e19f5fd8219d50725612b",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/stage3_accepted_links_20261118/data/accepted_links.dta",
+      "bytes": 317631,
+      "phases": [
+        "assembly",
+        "authentication",
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Configured accepted",
+        "R rechecks every seal entry, including release summaries/receipts",
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "7856f591ae46244cfd69f4714c47fdec2510157d7993d9792e3f07b511a70b7d",
+      "pin_source": "output/stage3_accepted_links_20261118/summary.json"
+    },
+    {
+      "path": "output/stage3_accepted_links_20261118/data/no_link_pairs.dta",
+      "bytes": 86795,
+      "phases": [
+        "assembly",
+        "authentication",
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Configured no_links",
+        "R rechecks every seal entry, including release summaries/receipts",
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "fbd948c291404bc85a8431262c50c4aa647fbcd9911d3d287c7b44c39b7d79f0",
+      "pin_source": "output/stage3_accepted_links_20261118/summary.json"
+    },
+    {
+      "path": "output/stage3_overlap_decisions_20261118/data/all_row_decisions.dta",
+      "bytes": 28695,
+      "phases": [
+        "assembly",
+        "authentication",
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Configured overlap_preferences",
+        "R rechecks every seal entry, including release summaries/receipts",
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "3bbb05cb6e4356dfb23adce134fba72ae83616f6d92b2c0573c0b0e56788c0ab",
+      "pin_source": "output/stage3_overlap_decisions_20261118/summary.json"
+    },
+    {
+      "path": "output/same_GY_year_exclusions_20261118/data/exclusion_crosswalk.dta",
+      "bytes": 8015,
+      "phases": [
+        "assembly",
+        "authentication",
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Configured exclusions",
+        "R rechecks every seal entry, including release summaries/receipts",
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "1283a567175c6e023464886da9235e5929b0cd915f60d0676f832a7587e32704",
+      "pin_source": "output/same_GY_year_exclusions_20261118/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/summary.json",
+      "bytes": 10184,
+      "phases": [
+        "authentication"
+      ],
+      "reasons": [
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "7b0cb95c1bfa19e7b116ff471046cb6f490a6ae876dbdfa252b5dd94a997492d",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/delivery_verified.json",
+      "bytes": 13440,
+      "phases": [
+        "authentication"
+      ],
+      "reasons": [
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "39405817a687d35b79b9dac80fd8da56ba13cd2a94c12a6c247588ac2904702c",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/summary.json",
+      "bytes": 6172,
+      "phases": [
+        "authentication"
+      ],
+      "reasons": [
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "73f8aec22ef74840cdb391ed421312e714cb5137216e607246b6c8e11f0a20df",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/delivery_verified.json",
+      "bytes": 7390,
+      "phases": [
+        "authentication"
+      ],
+      "reasons": [
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "7478fdd7a7ac6dfd558144c65e4f78df36f642363fd91d47747ae342f34f56ae",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/stage3_accepted_links_20261118/summary.json",
+      "bytes": 3400,
+      "phases": [
+        "authentication"
+      ],
+      "reasons": [
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "81dc96ac05a67d29092b4abfce6c7bb00b8ea6b1ecb483276f038e11e69d23c7",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/stage3_accepted_links_20261118/verified.json",
+      "bytes": 407,
+      "phases": [
+        "authentication"
+      ],
+      "reasons": [
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "b32a76c37b43ea352caf3b9152dc255c6d7719fee20a4f6d8e7f1bcac38790af",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/stage3_overlap_decisions_20261118/summary.json",
+      "bytes": 3251,
+      "phases": [
+        "authentication"
+      ],
+      "reasons": [
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "8d7ff117f8f89d9553f5da7a8fe35492b40acd645f95b5de15f974e36008bb6f",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/stage3_overlap_decisions_20261118/verified.json",
+      "bytes": 460,
+      "phases": [
+        "authentication"
+      ],
+      "reasons": [
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "c73f28ed5a813d4af53884018cb8148932e69cc1626bbb418c6d204d8c13e459",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/same_GY_year_exclusions_20261118/summary.json",
+      "bytes": 3682,
+      "phases": [
+        "authentication"
+      ],
+      "reasons": [
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "dcaf4d1255ac9798365f4c430327846fc9db84ed1afb1918c9aab2fe6c204f8f",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/same_GY_year_exclusions_20261118/verified.json",
+      "bytes": 427,
+      "phases": [
+        "authentication"
+      ],
+      "reasons": [
+        "R rechecks every seal entry, including release summaries/receipts"
+      ],
+      "sha256": "c368160384dd4a6ac58421a976cceac70b21105985732609da57b00af76a1639",
+      "pin_source": "final inputs_authenticated.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/cohort_registry_data.dta",
+      "bytes": 416266785,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "d5169c96d117190eeb75acfb77cd16139df12408216bdc3992b3e777bb78329b",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/cohort_registry_data.rds",
+      "bytes": 216670683,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "378816774597fa6d831e771763c62c7892e7cb06d8f3db8ad61561651394d2d5",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/firm_registry_links.dta",
+      "bytes": 35463985,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "b678d43cc0831c7a535f416eac72cf81c724d2fa9b40d4c2826bc8e3545baa7f",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/firm_registry_links.rds",
+      "bytes": 16983842,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "c1e528cc332915709bff36a87d56b0628993c9053566feae444e7b53c419446d",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/matched_histories.dta",
+      "bytes": 8698195,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "c18d5149319e80c50be74e6de7bae452c26c38c91f65de851472d6df33a8a932",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/matched_histories.rds",
+      "bytes": 5097484,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "c276d81ee0eae50cbdc40b55aff8439f5530f3c04b6933a2c5e7cba830eb0239",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/ambiguous_histories.dta",
+      "bytes": 9536483,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "f03af74479ac1053f3582e688ef68ed2d7f5c55abd715b5987d797734eab6333",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/ambiguous_histories.rds",
+      "bytes": 11729472,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "216849f4cdbbfd38132ce9528a2c2585b84e6c68008d6920300268affc8afe4b",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/unmatched_histories.dta",
+      "bytes": 53787,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "d2bb4bea2eb5d9724d31e38aebb2d13dab3a3d9f4443fc4c2f71208ec1c13d5f",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/unmatched_histories.rds",
+      "bytes": 27823,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "e40b795ce5519741391aa71463d0bb7bc8522c8677976560b188f95bce7f73c5",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/ambiguous_candidates.dta",
+      "bytes": 52358771,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "85678e145f97e4af06ed8f7280de69bf7554e1e4585fce092bc6c56b378584e3",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/ambiguous_candidates.rds",
+      "bytes": 26824987,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "7e0d2a2c48ec88cb91d9f7f572c24bcba3bae735202f5e57659b6f3615c1e9cd",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/approved_identity_crosswalk.dta",
+      "bytes": 215002825,
+      "phases": [
+        "authentication-present-exports",
+        "independent-verification"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release",
+        "Implicit DTA counterpart used by verifier, not listed directly in config"
+      ],
+      "sha256": "9ef42de0d09cc3ca84cc7b02ab157d7fc5b3b488a8b2cb7cb6e704c5afa79637",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/all_history_registry_status.dta",
+      "bytes": 123560449,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "64a898f4436276e2b510b6efbc021dd6b525cfbea77d78e51b58c7c46c31f5a7",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/all_history_registry_status.rds",
+      "bytes": 113710233,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "1d191ceda316763dcfd3b523a1422f1f3c3da33810618fbf48f2d996f0a025d6",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/registry_record_history.dta",
+      "bytes": 50626256,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "2e7aaeda58d1c5d51bc8b02dbf87df89d8707c5818078d6fc75ede6c17d02298",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_boundary_approved_20261116/data/registry_record_history.rds",
+      "bytes": 18843323,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "32bfdd5c56a1e7402102fbc53cbee15cec57e80c37841d97da01af23a404c5e8",
+      "pin_source": "output/asif_card_boundary_approved_20261116/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/cohort_registry_data.dta",
+      "bytes": 445747445,
+      "phases": [
+        "authentication-present-exports",
+        "independent-verification"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release",
+        "Implicit DTA counterpart used by verifier, not listed directly in config"
+      ],
+      "sha256": "a8df2d3bf9f9207ad8cf6e59d7eb0c4e53b1ec474630d36239373888657de157",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/row_registry_links.dta",
+      "bytes": 202102635,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "ebf9f599baacd5586504508711d1159afb715bc1a408417f46c8cdfc47430e0a",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/row_registry_links.rds",
+      "bytes": 87368540,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "e811423852745adeae5c1528912fcd6f83790aaaca678710bff9cc6db2d6de12",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/manual_decisions.dta",
+      "bytes": 1130219,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "be47e16636aa38f7fafd72595cb0dfeb490313f921bd5992f6ea251dd5724b31",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/candidate_review_audit.dta",
+      "bytes": 2287187,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "9e9ca9ebd400bb28915b0a59b8bdb317b03c34b327c6d90fc541e173d37583e7",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/candidate_review_audit.rds",
+      "bytes": 1420170,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "9fab0e56738e33e59de49a7af915cf9ae64d1da66257eb84f4bc3451196d1f48",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/history_coverage.dta",
+      "bytes": 2129887,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "35e4541b95b7e67a9bd8fcdcd9106861f25ea79c9a3c50f6c39b0baa32a9e4e7",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/history_coverage.rds",
+      "bytes": 2566694,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "026424a2e2aba3dd924a5a0472d21074139f85b4f2b14c0d4c94239af9f4948a",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/reviewed_unmatched_records.dta",
+      "bytes": 317433,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "641be359c9efff0715b95c63092000186ef0bac0c52046714ed6d55a139043c4",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/asif_card_manual_review_20261117/data/reviewed_unmatched_records.rds",
+      "bytes": 283365,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "b3db02d16af590b19432c6cbd3c77b5343b960670eb40322aef35d229049e1b3",
+      "pin_source": "output/asif_card_manual_review_20261117/summary.json"
+    },
+    {
+      "path": "output/stage3_accepted_links_20261118/data/all_pair_decisions.dta",
+      "bytes": 400683,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "fb71ebc4365dbd78ebebc081468127e0706705f33a1b9e37534d1354d26788cc",
+      "pin_source": "output/stage3_accepted_links_20261118/summary.json"
+    },
+    {
+      "path": "output/stage3_accepted_links_20261118/data/component_members.dta",
+      "bytes": 60399,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "05af1c416ee891d28d328883a772fe54b1fc1dccb9c27cc45ef94a0616e08a75",
+      "pin_source": "output/stage3_accepted_links_20261118/summary.json"
+    },
+    {
+      "path": "output/stage3_accepted_links_20261118/data/component_overlaps.dta",
+      "bytes": 6631,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "cd2719c2fdde960245358d735f28fa6d74183c7dbe3b6a9d16870b0c0f881511",
+      "pin_source": "output/stage3_accepted_links_20261118/summary.json"
+    },
+    {
+      "path": "output/stage3_overlap_decisions_20261118/data/preferred_rows.dta",
+      "bytes": 25027,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "aea63c478971841999341d81691b351981baee0edff9b395c14f693e28be76df",
+      "pin_source": "output/stage3_overlap_decisions_20261118/summary.json"
+    },
+    {
+      "path": "output/stage3_overlap_decisions_20261118/data/nonpreferred_alternatives.dta",
+      "bytes": 16005,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "e0a70c753d87b503b169b0a1e5b4d11f816b3f74074f1c5b9ee26e49a22f938c",
+      "pin_source": "output/stage3_overlap_decisions_20261118/summary.json"
+    },
+    {
+      "path": "output/stage3_overlap_decisions_20261118/data/selected_overlap_records.dta",
+      "bytes": 4145,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "02f254d87167a6b61e3f630f8c19e3176f294f99747f6c356e8b5688384250bb",
+      "pin_source": "output/stage3_overlap_decisions_20261118/summary.json"
+    },
+    {
+      "path": "output/same_GY_year_exclusions_20261118/data/all_row_decisions.dta",
+      "bytes": 362779,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "59e6c89930a61237e238c813113407602dbcb9a5bed483a2bb0e4633ecadb918",
+      "pin_source": "output/same_GY_year_exclusions_20261118/summary.json"
+    },
+    {
+      "path": "output/same_GY_year_exclusions_20261118/data/retained_histories.dta",
+      "bytes": 317779,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "e7ecb6d2f7f06c0021b3c29511e1edc3e5abcac0732f1e002cba2342fd06bf3f",
+      "pin_source": "output/same_GY_year_exclusions_20261118/summary.json"
+    },
+    {
+      "path": "output/same_GY_year_exclusions_20261118/data/excluded_records.dta",
+      "bytes": 177975,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "f9faa6ff491af7e930fadbffc6824894f49961db09def821ab669776599b3c67",
+      "pin_source": "output/same_GY_year_exclusions_20261118/summary.json"
+    },
+    {
+      "path": "output/same_GY_year_exclusions_20261118/data/case_counts.dta",
+      "bytes": 4315,
+      "phases": [
+        "authentication-present-exports"
+      ],
+      "reasons": [
+        "Driver authenticates this present export; preserve accepted release"
+      ],
+      "sha256": "801c8d051f22812fe4de3720a0976c5b3dadb09bc6a09c94ca6c242e78118278",
+      "pin_source": "output/same_GY_year_exclusions_20261118/summary.json"
+    },
+    {
+      "path": "output/asif9813_card_GY_current_20261114/append_metadata.dta",
+      "bytes": 1046761829,
+      "phases": [
+        "independent-verification"
+      ],
+      "reasons": [
+        "Outside-cohort DTA truth catalogue"
+      ],
+      "sha256": "1f71250606f64b196302fad1f38f90b4ba4c4c0852e24fb57a2971b90cbbf042",
+      "pin_source": "output/asif9813_card_GY_current_20261114/append_inputs_verified.json"
+    },
+    {
+      "path": "output/asif9813_card_GY_current_20261114/source_firm_map.dta",
+      "bytes": 31820603,
+      "phases": [
+        "independent-verification"
+      ],
+      "reasons": [
+        "Outside-cohort DTA truth catalogue"
+      ],
+      "sha256": "aecf1231b2df8d91d150e3060dcc0bacfc1bf7de89f2679809ebceff70a1faa8",
+      "pin_source": "output/asif9813_card_GY_current_20261114/append_inputs_verified.json"
+    },
+    {
+      "path": "output/asif9813_card_GY_current_20261114/append_inputs_verified.json",
+      "bytes": 338,
+      "phases": [
+        "independent-verification"
+      ],
+      "reasons": [
+        "Authenticates both implicit outside catalogues"
+      ],
+      "sha256": "9b20866fc6d355026bec67afef156f5845a369c05e6431bcc84be8e22987144d",
+      "pin_source": "fresh small-file SHA256"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/sources.json",
+      "bytes": 11019,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "Startup compares exact bytes with baseline Git object; no KL identity is used"
+      ],
+      "sha256": "62689fde7038aa5c31304c0fc8ec69ac60f1b750a4b99f0aff7f2922a8292e65",
+      "pin_source": "fresh small-file SHA256"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_fullname_export.py",
+      "bytes": 10495,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "da34d1e858425739ae8c808a3633337cf8ca235a7141ecd1a9c8382ab9d94d0a",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_kl_global_export.py",
+      "bytes": 16007,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "3fab1535728e4451f868897865669350c0dc489ba1ea25f860f08f07e0d6111a",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_panel_final_build.py",
+      "bytes": 16725,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "50697f5255f579a27b1f6ec4f8155b5a7d36fdce9a3a0d150ad3500e847558ef",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/Stata/kl_global_priority/00_master.do",
+      "bytes": 2482,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "62e84c9d956497b001bae417993d11281d3385bfd5def6b61abdfde797ae564d",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_fullname_graph.py",
+      "bytes": 9775,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "385f39dcf6b99ca71c763c75fba59819af40330f8f89e190f99f1a8f4818350c",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_fullname_binary.py",
+      "bytes": 4644,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "65c57311165b066247bff361467d660a6d262d7978a5ccbe1d80a2c6aaccc7bf",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/export_fullname_evidence.R",
+      "bytes": 4373,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "10fa369778ee155838340be5c133ed35d3ba8acaa577a092a1fe4bde61bb2554",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/apply_fullname_code_only.R",
+      "bytes": 6873,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "823716df0c9bca5beecaba1181b46f803bda2f0dab9b50091df42e986eebaf94",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_kl_graph.cpp",
+      "bytes": 3760,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "453f5ceff57c59231325f92cdfc99f4a3fd64ef14afeced0bd707ca0f1723bc5",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/test_fullname_code_only.R",
+      "bytes": 2256,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "1654cc4c6ded50505a407cca0b06672ee55366b13762ee95383ec73e58df8bd8",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/fullname_code_only_helpers.R",
+      "bytes": 1314,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "fbeeea7df42725d797a43a0847c1561ad50144e5197074e6f8588c98f8ff6502",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/registry_duplicate_helpers.R",
+      "bytes": 4236,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "d58bf06e5a8b00d11ca130a0fc6195bf461d06bffc9dbc218e51a4ee12e543bd",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/guarded_identity_helpers.R",
+      "bytes": 5490,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "0a76a6a284bbcd48f623c74e2457b17239a5ebc0fe7049f4e483880d6290d9e8",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/screen_fullname_code_only.R",
+      "bytes": 7282,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "67c2dc8d4cd8d741c406f9425d2c50ab8543e6728dfcd07c7ec4eb044137f4b3",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/Stata/asif_analysis/use_analysis_panel.do",
+      "bytes": 506,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "e6e8b604de42c69a44695dd8e0b1f6c8d0d24cd714f6161ac327a3313756e438",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_name_date_checked_export.py",
+      "bytes": 10464,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "b668d8f0ddc77efcd2f7fa79d591923c5d13f94fdc56153c4c1d8b818f0e71bc",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_name_date_checked_graph.py",
+      "bytes": 10379,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "53747833421e1c7403b9d505eb239888b0780053fa50898986be6ace10b19d03",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_name_date_checked_binary.py",
+      "bytes": 4653,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "5863492ca49cf3bfd8b46db7bd49c4aeece543bec653721a5a7a23d5c85495f4",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/export_name_date_continuity_checked.R",
+      "bytes": 4716,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "d5215a2871517e674cf0eb3ebf07f0c0415c873e256f4120dce1650b6b34d474",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/screen_name_date_continuity_checked.R",
+      "bytes": 9232,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "a8818f43961f796b04a7e8119d9cd6532a416cafb236f64893da0fdc827a60da",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/name_date_continuity_checked_helpers.R",
+      "bytes": 1029,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "e2582b4eb7cafc78666cba2007b61e49821c542adfd25e9867fc0965c63ab69d",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/screen_name_date_continuity.R",
+      "bytes": 8523,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "02d4857a2bf77895472d93a76e26a6a9da9411638a2d580012426d2a94675b7d",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/name_date_continuity_helpers.R",
+      "bytes": 775,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "096f42b427685009721b98d03d9e946bea4ebf41f59743185322c203ba625d22",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/apply_name_date_continuity_checked.R",
+      "bytes": 7593,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "dcb012344f4b50eda6a85bcdbf75819529e06e2c740929b3ec6d52f1bb890eef",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/test_name_date_continuity_checked.R",
+      "bytes": 2290,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "3269dd1383c5980fce42a255dfdc93e5cd032dc512cebb945e11f5eaaa59940e",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_guarded_export.py",
+      "bytes": 10379,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "2163c74deab6b208b51c5ccc8700e552b3e15e9119ec6b6508dfa3f2fe987387",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_guarded_graph.py",
+      "bytes": 5246,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "5374047d3d5ea7e977a6a2022a3557099bbb322d34eb81508ee854fab343b0ad",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/verify_guarded_binary_fast.py",
+      "bytes": 4641,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "f8d583d52fe77601470c4e36cfe388ecdd68e881b0c58d2d71f9943449caa47f",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/export_guarded_tables.R",
+      "bytes": 3731,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "1c980b048339e075c7a7c946597a5b02b0a468049d3f70dc6011e90b5209bafb",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/match_guarded_asif.R",
+      "bytes": 10083,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "3d87c3cc0e27891fd96f2e3b889e76d6538552bb0877a894b762c5022885c136",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/asif_kl_guarded_graph.cpp",
+      "bytes": 14398,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "d869a8ce36bd89a528a8f471b154082e49244a1ca16bbcbe30b096b232f7a61b",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/test_guarded_asif.R",
+      "bytes": 3039,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "98e9ba91ae7a4d5ecf6c7bc267d898beb4cba6a797599e17780420f0ba76b5f5",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/prepare_guarded_asif.R",
+      "bytes": 10674,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "0867e9839d3bfb5a5f9acec26b328d8003852432e6435b33860a566b8819095c",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/guarded_extract_registration.py",
+      "bytes": 2618,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "57c9382498d46ddcb7208765dde62ead523ae3f36d4a8b61f4b589c7e072cf10",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/kl_card_rebuild_helpers.R",
+      "bytes": 2573,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "c668f68b79a722cd4b5c60754bfd4de00664f057bd63c703ad07cacd387a73ba",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/unique_registry_merge_helpers.R",
+      "bytes": 7319,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "735f59a330421879685303061375fd5820d67a2f8f744d118351afd59937f2cf",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/prematched_dta_reader.cpp",
+      "bytes": 3077,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "4bfa0f0a33b7571da0c5969d36652a9a6ca978e9042ae272262b45593447d483",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/prematched_dta_decode.h",
+      "bytes": 3598,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "dbbf585182db39db0db6479d56f46cf749a978ba7f4f3177d20490303918ace1",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/registry_strl_reader.cpp",
+      "bytes": 5523,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "9b4642204b18e00cb1bcda816171f3e5515017ca2d131b6db7b92c56a899ec8f",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/asif_card_linkage.R",
+      "bytes": 10709,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "76ea1cd7d52df06ddbfcbe89d77c70fa0fdea1fac063ff2e2fc95b82d0f62f2b",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/42_probe_asif_card_exit.R",
+      "bytes": 7432,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "4c8e3767ded2214b4b3401c983095a33d35e156970fde065f2fed830c4dbaf1f",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "scripts/asif_card/stage1_asif/accepted_sources/scripts/R/asif_card_reader.cpp",
+      "bytes": 13645,
+      "phases": [
+        "preservation-only"
+      ],
+      "reasons": [
+        "One of 42 legacy frozen source files; preserve at original path"
+      ],
+      "sha256": "5efdaa0a475b2030831f1caeeee6f5eda16bb6ebec64ef687d74fee74d70957e",
+      "pin_source": "baseline sources.json"
+    },
+    {
+      "path": "quality_reports/session_logs/2026-10-24_industry_2002_audit.md",
+      "bytes": 259087,
+      "phases": [
+        "checkpoint-only"
+      ],
+      "reasons": [
+        "Startup copies this existing session log; not a scientific data input"
+      ],
+      "sha256": null,
+      "pin_source": null
+    }
+  ]
+}

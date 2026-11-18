@@ -1,10 +1,15 @@
-Current ASIF–CARD linkage — fresh exact-full-name-history rematch, 2026-11-10
-D:/my-project/output/asif_card_fullname_20261110/firm_registry_links.dta
+Final GY-only ASIF-CARD linkage - verified 2026-11-18
+D:/my-project/Data/ASIF_CARD_final.dta
 
-PAIR ONLY WITH: D:/my-project/Data/ASIF1998_2013_KL_analysis_fullname_20261110.dta
-Histories: 740,971 matched; 14,796 ambiguous; 120,430 unmatched.
-Observations: 3,570,360 matched; 54,070 ambiguous; 329,683 unmatched.
-Registry dictionary/payloads unchanged: 908929 entities / 920945 supplier IDs.
-Complete-source year sharing and protected code claims retained.
-Guide: D:/my-project/output/asif_card_fullname_20261110/README.md
-Earlier releases and exit results preserved; no regression rerun.
+3,977,346 source rows; 921,430 final GY-based identities.
+Matched observations: 3,673,398. Unmatched observations: 303,948.
+Final identities with any matched row: 813,389; with none: 108,041.
+Links and registry profiles are observation-level. Never propagate one firm-wide
+status from a shared CARD group or a cross-GY identity merge.
+Manual overrides, donor fills, missing dates and mixed profiles remain explicit.
+Guide: D:/my-project/docs/asif_card_gy_final/REPRODUCTION.md
+Proof: D:/my-project/output/asif_card_gy_final_20261118/delivery_verified.json
+
+Retained original-GY outside reference: output/asif9813_card_GY_current_20261114.
+Historical KL pairing remains output/asif_card_fullname_20261110 with its original
+KL analysis base; never attach it by numeric IDs to the final GY files.

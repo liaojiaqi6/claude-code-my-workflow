@@ -1,0 +1,54 @@
+{
+  "version": "GY-final-20261118",
+  "source": "Data/ASIF9813_raw.dta",
+  "source_sha256": "431150f9a4a1399c74d53bf14f1d80c5b1abf749d8cca196959423dec7961c5d",
+  "run": "output/asif_card_gy_final_20261118",
+  "staging": "C:/Users/liaoj/AppData/Local/CodexResearchStaging/GY_final_20261118_174324",
+  "outputs": {
+    "ASIF_final": "Data/ASIF_final.dta",
+    "ASIF_CARD_final": "Data/ASIF_CARD_final.dta"
+  },
+  "reserve_bytes_per_drive": 10000000000,
+  "inputs": {
+    "baseline_links": "output/asif9813_card_GY_current_20261114/firm_registry_links.rds",
+    "baseline_rows": "output/asif9813_card_GY_current_20261114/source_row_links.rds",
+    "baseline_seal": "output/asif9813_card_GY_current_20261114/matching_verified.rds",
+    "fill_provenance": "output/asif9813_card_GY_current_20261114/fill_provenance.rds",
+    "stage1": "output/asif_card_boundary_approved_20261116/data/approved_identity_crosswalk.rds",
+    "cohort": "output/asif_card_manual_review_20261117/data/cohort_registry_data.rds",
+    "manual_card": "output/asif_card_manual_review_20261117/data/manual_decisions.rds",
+    "registry_records": "Data/asif_card_inputs/registry/source_records.rds",
+    "registry_entities": "Data/asif_card_inputs/registry/entities.rds",
+    "registry_groups": "output/asif_card_GY_conflicts_scoped_20261115/final/registry_group_members.rds",
+    "registry_seal": "output/asif_card_GY_conflicts_scoped_20261115/final/preparation_verified.rds",
+    "accepted": "output/stage3_accepted_links_20261118/data/accepted_links.dta",
+    "no_links": "output/stage3_accepted_links_20261118/data/no_link_pairs.dta",
+    "overlap_preferences": "output/stage3_overlap_decisions_20261118/data/all_row_decisions.dta",
+    "exclusions": "output/same_GY_year_exclusions_20261118/data/exclusion_crosswalk.dta"
+  },
+  "expected": {
+    "rows": 3977346,
+    "original_variables": 204,
+    "original_GYs": 917394,
+    "stage1_histories": 922041,
+    "split_GYs": 4647,
+    "accepted_pairs": 611,
+    "no_link_pairs": 125,
+    "final_firms": 921430,
+    "matched_rows": 3673398,
+    "unmatched_rows": 303948,
+    "manual_profile_overrides": 104,
+    "excluded_rows": 20,
+    "nonpreferred_overlap_rows": 14,
+    "preferred_rows": 3977312
+  },
+  "policy": {
+    "identity": "Approved GY splits and accepted cross-GY links only",
+    "all_source_rows": true,
+    "registration_information": "Observation-level approved payload, never propagated by final firm ID",
+    "manual_endpoints": "Exact reviewed supplier record overrides automatic profile review where explicitly approved",
+    "outside_profiles": "Preserve accepted baseline payload and field-level fill provenance",
+    "no_KL_inputs": true,
+    "no_rematching": true
+  }
+}

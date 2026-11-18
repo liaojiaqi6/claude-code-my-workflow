@@ -1,67 +1,60 @@
 # Environmental Regulations and Firm Behavior
 
-Research project on SO₂ and COD regulation under China's 11th Five-Year Plan,
+Research on SO2 and COD regulation under China's 11th Five-Year Plan,
 Renmin University of China, Department of Economics.
 
-## ASIF–CARD matching
+## Final GY-only ASIF and ASIF-CARD workflow
 
-Start with [the matching README](docs/asif_card/README.md). It describes the two
-stages, exact accepted rules, inputs, execution and reproduction limitations.
-The [provenance guide](docs/asif_card/PROVENANCE.md) distinguishes the accepted
-November 10 KL release, the separate retained November 14 GY enrichment, and
-the withdrawn identity-split experiment.
+Use [the GY production guide](docs/asif_card_gy_final/README.md) and
+[the reproduction contract](docs/asif_card_gy_final/REPRODUCTION.md).
+`Data/ASIF_final.dta` and `Data/ASIF_CARD_final.dta` retain all 3,977,346 source
+rows and 204 original variables, with 921,430 final GY-based firm identities.
+The CARD file has 3,673,398 matched and 303,948 unmatched observations.
+Registration links remain observation-level; identity merges do not propagate
+one registration status across a firm history.
 
-Accepted analysis: 3,954,113 observations / 876,197 histories.
-CARD: 740,971 matched / 14,796 ambiguous / 120,430 unmatched histories;
-matched observations: 3,570,360.
-
-The separate GY release is `Data/ASIF9813_CARD_GY_current_20261114.dta`, using
-industrial enterprise identifier 工业企业标识码. It retains 3,977,346 rows /
-917,394 GYs: 780,363 matched / 29,096 ambiguous / 107,935 unmatched GYs;
-matched observations: 3,428,958. It does not replace the KL analysis pair.
-
-The identity-split release reporting 779,330 matched corrected histories was
-withdrawn and rolled back on 2026-11-15. Its files are held only in external
-rollback backups; do not use its old publication statements as current guidance.
+The workflow replays the approved 4,647 splits, 611 links and 125 no-links.
+`analysis_preferred==1` selects 3,977,312 unique firm-years after the approved
+duplicate/overlap preferences; all source rows remain in the delivered files.
 
 ```powershell
-.\scripts\asif_card\00_master.ps1
-.\scripts\asif_card\00_master.ps1 -Mode plan
+.\scripts\asif_card_gy_final\00_master.ps1 -Mode plan
 ```
 
-The default validates data and writes receipts; it is not a strictly read-only
-command. All 15 configured annual `Data/pkugq*.dta` files are present; their
-sizes, timestamps and file identities match the historical configuration and
-external pre-baseline snapshot. Large input hashes were not repeated. The code
-baseline does not certify a raw-only rebuild. Full matching requires separate
-approval and an explicit execution switch.
+This default only prints the phase order. Execution requires approval and fresh
+run/staging/output paths. Do not rerun phases against the certified release.
+The private inputs are recorded in `config/asif_card_gy_final.inputs.json`;
+Git contains code and compact provenance, not research datasets or row ledgers.
 
-Datasets, generated outputs and backup archives remain outside Git. Narrow
-exceptions track two navigation text files and 13 sealed source dependencies.
-See the matching guide for exact workflow boundaries and checkpoint practice.
+## Historical workflows and results
 
-## Local Git baseline
+The November 10 KL release and November 14 original-GY enrichment remain
+preserved historical references. Their separate guide is
+[docs/asif_card/README.md](docs/asif_card/README.md), with lineage in
+[PROVENANCE.md](docs/asif_card/PROVENANCE.md). KL identifiers and datasets do not
+enter the final GY identity pipeline. The old matching master can write receipts
+and must not be used as a read-only check of the final GY release.
 
-Reference branch: `codex/asif-card-baseline-20261115`. Its commits separate
-repository policies, accepted KL sources, retained GY sources, confirmed
-retirements, the equivalent capital-stock rename, and current documentation.
-The external snapshot at
-`D:/codex-baseline-backups/20261115_170027_asif_card_git_baseline` contains the
-literal 119-file allowlist, pre-baseline files/history bundle, and complete
-pre-commit diffs and verification records. Future task branches should start
-from a recorded checkpoint; unrelated dirty files require separate preservation.
-Use the [task checkpoint and targeted rollback procedure](docs/asif_card/README.md#git-baseline-and-future-checkpoints)
-for branch setup, pre/post checks and recovery without rewriting baseline history.
+The withdrawn global identity-split experiment remains withdrawn. The accepted
+GY final release uses the separately approved scoped Stage 1-3 decisions.
+Historical exit estimates in `output/exit_KL_20261105` have not been refit on
+the final GY identities. Existing paper, slides, CESD, geography, industry and
+other research results remain preserved.
 
-## Other research components
+## Git and retention
 
-- `Paper/main.tex`: authoritative paper source.
-- `Slides/`: Beamer presentation sources.
-- `scripts/R/00_master.R`, `scripts/Stata/00_master.do`: existing research analysis
-  pipelines; separate from the new matching master.
-- `output/exit_KL_20261105`: historical exit estimates, not rerun during matching
-  cleanup. CESD, geography, industry and intensive-margin results remain unchanged.
-- `AGENTS.md`: concise project rules; `MEMORY.md`: current reusable decisions.
+The protected reference branch is `codex/asif-card-baseline-20261115`; current
+work uses a separate task branch. Follow the
+[checkpoint and targeted rollback procedure](docs/asif_card/README.md#git-baseline-and-future-checkpoints).
+Preserve all 42 checksum-bound sources, accepted releases and external backups.
+The Git baseline snapshot is
+`D:/codex-baseline-backups/20261115_170027_asif_card_git_baseline`.
+Only literal reviewed paths may be staged. No directory-wide add, normalization,
+automatic data cleanup, history rewrite or remote push is part of finalization.
+The [consolidation guide](docs/asif_card_gy_final/CONSOLIDATION.md) separates
+runtime dependencies from conditional archive candidates.
 
-The previous generic workflow-template README is preserved in
-`quality_reports/asif_card_cleanup_20261110/before/README.md`.
+`Paper/main.tex` and Beamer `.tex` files remain authoritative research sources.
+`scripts/R/00_master.R` and `scripts/Stata/00_master.do` are separate analysis
+pipelines, not GY replay entry points. The original generic README is preserved
+in `quality_reports/asif_card_cleanup_20261110/before/README.md`.
