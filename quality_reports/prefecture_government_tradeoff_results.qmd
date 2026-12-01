@@ -1,0 +1,455 @@
+---
+title: "Local Government Responses to Environmental and Economic Pressure"
+subtitle: "Prefecture-level exploratory results for the 11th Five-Year Plan"
+author: "Jiaqi Liao"
+date: "2026-11-20"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    smooth-scroll: true
+    theme: cosmo
+    html-math-method: plain
+    code-fold: true
+    code-summary: "Show replication code"
+    fig-cap-location: bottom
+    link-external-newwindow: true
+execute:
+  echo: false
+  warning: false
+  message: false
+editor: source
+---
+
+```{=html}
+<style>
+:root {
+  --report-navy: #17324d;
+  --report-blue: #245b91;
+  --report-red: #a33b32;
+  --report-amber: #8a6300;
+  --report-green: #27734d;
+  --report-gray: #5d6872;
+  --report-light: #f4f6f8;
+  --report-border: #d9e0e6;
+}
+
+body { color: #202a33; }
+h1, h2, h3 { color: var(--report-navy); }
+h2 { border-bottom: 1px solid var(--report-border); padding-bottom: 0.3rem; }
+.report-kicker {
+  color: var(--report-gray);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.finding {
+  background: var(--report-light);
+  border-left: 4px solid var(--report-blue);
+  padding: 1rem 1.15rem;
+  margin: 1rem 0 1.4rem 0;
+}
+.finding strong { color: var(--report-navy); }
+.gate-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.4rem 0;
+}
+.gate-box {
+  border: 1px solid var(--report-border);
+  padding: 0.85rem 0.95rem;
+  background: #fff;
+}
+.gate-name { font-size: 0.82rem; color: var(--report-gray); margin-bottom: 0.25rem; }
+.gate-status { font-weight: 700; font-size: 1.05rem; }
+.gate-fail, .gate-no { color: var(--report-red); }
+.gate-pass { color: var(--report-green); }
+.gate-not-run { color: var(--report-amber); }
+.small-note { color: var(--report-gray); font-size: 0.86rem; }
+table { font-size: 0.91rem; }
+thead { background: var(--report-light); }
+.quarto-figure { margin-top: 1.2rem; margin-bottom: 1.6rem; }
+.callout.callout-style-default { border-radius: 0; }
+@media (max-width: 760px) {
+  .gate-strip { grid-template-columns: 1fr; }
+}
+</style>
+```
+
+```{r}
+#| label: setup
+library(data.table)
+library(knitr)
+
+options(knitr.kable.NA = "")
+
+project_root <- normalizePath(file.path(getwd(), ".."), winslash = "/")
+result_root <- file.path(
+  project_root, "output", "prefecture_so2_cod", "tradeoff_current_v2"
+)
+table_dir <- file.path(result_root, "tables")
+figure_dir <- file.path(result_root, "figures")
+
+scientific_gates <- fread(file.path(table_dir, "scientific_gates.csv"))
+samples <- fread(file.path(table_dir, "estimation_samples.csv"))
+outcome_dictionary <- fread(file.path(table_dir, "outcome_dictionary.csv"))
+static <- fread(file.path(table_dir, "static_coefficients.csv"))
+pretrends <- fread(file.path(table_dir, "pretrend_tests.csv"))
+heterogeneity <- fread(file.path(table_dir, "heterogeneity_coefficients.csv"))
+heterogeneity_pretrends <- fread(file.path(
+  table_dir, "heterogeneity_pretrend_tests.csv"
+))
+wastewater <- fread(file.path(
+  table_dir, "wastewater_sensitivity_coefficients.csv"
+))
+verification <- fread(file.path(
+  result_root, "verification", "verification_summary.csv"
+))
+
+main_static <- static[
+  sample == "balanced_support_provisional" & inference == "cluster_city"
+]
+main_static <- merge(
+  main_static,
+  outcome_dictionary[, .(outcome, label, unit, first_year, last_year)],
+  by = "outcome", all.x = TRUE
+)
+
+main_joint_leads <- pretrends[
+  sample == "balanced_support_provisional" & target == "SO2+COD"
+]
+lead_wide <- dcast(
+  main_joint_leads,
+  outcome ~ inference,
+  value.var = "p_value"
+)
+setnames(
+  lead_wide,
+  c("cluster_city", "cluster_province"),
+  c("City-clustered lead p", "Province-clustered lead p")
+)
+
+fmt <- function(x, digits = 3) formatC(x, digits = digits, format = "f")
+p_fmt <- function(x) ifelse(x < 0.001, "<0.001", fmt(x, 3))
+```
+
+<div class="report-kicker">Current-data baseline · Exploratory only</div>
+
+This report asks how prefecture governments responded when assigned stricter
+SO~2~ and COD reduction targets while also facing incentives to preserve growth,
+employment, and the industrial tax base. It uses a common joint-target design
+for environmental effort and economic outcomes.
+
+::: {.callout-important title="Bottom line"}
+The analysis is **mechanically complete but not scientifically approved for
+causal or publication use**. No primary coefficient survives the prespecified
+Holm correction, and the parallel-trend gates fail. The estimates below are
+diagnostic associations—not evidence that local governments did or did not
+balance environmental and economic objectives.
+:::
+
+## Scientific status
+
+```{r}
+#| label: gate-strip
+#| results: asis
+gate_class <- function(status) {
+  switch(
+    status,
+    "PASS" = "gate-pass",
+    "FAIL" = "gate-fail",
+    "NOT_RUN" = "gate-not-run",
+    "YES" = "gate-pass",
+    "NO" = "gate-no",
+    ""
+  )
+}
+
+cat('<div class="gate-strip">')
+for (i in seq_len(nrow(scientific_gates))) {
+  gate <- scientific_gates[i]
+  readable_name <- gsub("_", " ", gate$gate)
+  cat(sprintf(
+    paste0(
+      '<div class="gate-box">',
+      '<div class="gate-name">%s</div>',
+      '<div class="gate-status %s">%s</div>',
+      '</div>'
+    ),
+    tools::toTitleCase(readable_name),
+    gate_class(gate$status),
+    gate$status
+  ))
+}
+cat('</div>')
+```
+
+```{r}
+#| label: gate-evidence
+gate_table <- scientific_gates[, .(
+  Gate = tools::toTitleCase(gsub("_", " ", gate)),
+  Status = status,
+  Evidence = evidence
+)]
+kable(gate_table, format = "html", escape = TRUE, align = c("l", "c", "l"))
+```
+
+The pipeline separately records:
+
+```{r}
+#| label: verification-status
+verification_display <- verification[, .(
+  Dimension = tools::toTitleCase(gsub("_", " ", dimension)),
+  Status = status,
+  Interpretation = interpretation
+)]
+kable(verification_display, format = "html", align = c("l", "c", "l"))
+```
+
+## Design and estimand
+
+For outcome `Y_ct`, the primary static model is
+
+```text
+Y_ct = city_FE + province×year_FE
+       + beta_S(SO2Dose_c × Post_t)
+       + beta_C(CODDose_c × Post_t)
+       + baseline covariates × year_FE + error_ct.
+```
+
+Larger target doses mean stricter assigned reduction requirements. Coefficients
+are reported for a **10-percentage-point tighter target**. All primary outcome
+samples require at least two observed pre-policy and two post-policy years per
+city. City fixed effects, province-by-year fixed effects, and baseline covariate-
+by-year controls are included.
+
+The design estimates conditional target-dose associations. It does not identify
+the national effect of introducing the 11th Five-Year Plan.
+
+## Outcomes and sample coverage
+
+```{r}
+#| label: sample-table
+sample_display <- merge(
+  samples,
+  outcome_dictionary[, .(outcome, label, family, unit, status)],
+  by = "outcome", all.x = TRUE
+)[, .(
+  Family = family,
+  Outcome = label,
+  Window = paste0(first_year, "–", last_year),
+  Cities = cities,
+  Observations = observations,
+  `Pre observations` = pre_observations,
+  `Post observations` = post_observations,
+  Status = status
+)]
+kable(sample_display, format = "html", align = c("l", "l", "c", "r", "r", "r", "r", "l"))
+```
+
+The two monetary tax variables describe above-scale industrial firms. They are
+**industrial tax-base proxies**, not tax revenue retained by the prefectural
+government. The public-budget revenue field in the supplied panel is populated
+only in 2010 and therefore cannot support a panel estimate.
+
+## Primary associations
+
+```{r}
+#| label: primary-table
+main_display <- main_static[, .(
+  Outcome = label,
+  Window = paste0(first_year, "–", last_year),
+  Target = target,
+  Estimate = fmt(estimate, 4),
+  `Clustered SE` = fmt(std_error, 4),
+  `95% CI` = paste0("[", fmt(conf_low, 4), ", ", fmt(conf_high, 4), "]"),
+  `Raw p` = p_fmt(p_value),
+  `Holm p` = p_fmt(p_value_holm),
+  Unit = unit
+)]
+setorder(main_display, Outcome, Target)
+kable(main_display, format = "html", align = c("l", "c", "c", "r", "r", "c", "r", "r", "l"))
+```
+
+<div class="finding">
+<strong>Multiplicity-adjusted result.</strong>
+`r sum(main_static$p_value_holm < 0.05)` of `r nrow(main_static)` primary
+target-outcome coefficients have Holm-adjusted <em>p</em> &lt; 0.05. This is not
+a causal null result because the scientific gates fail.
+</div>
+
+```{r}
+#| label: response-vector
+#| fig-cap: "Current-data association vector. Points are standardized by each outcome's pre-policy standard deviation; intervals are city-clustered. Windows differ across outcomes. Source: prefecture tradeoff package, 2001–2010."
+#| out-width: 100%
+knitr::include_graphics(file.path(figure_dir, "current_response_vector.png"))
+```
+
+## Dynamic patterns and parallel trends
+
+```{r}
+#| label: event-figure
+#| fig-cap: "Joint continuous-target event studies with 2005 as the reference year. Panels have different coverage windows. Source: prefecture tradeoff package, 2001–2010."
+#| out-width: 100%
+knitr::include_graphics(file.path(figure_dir, "current_outcome_event_studies.png"))
+```
+
+```{r}
+#| label: lead-table
+lead_display <- merge(
+  lead_wide,
+  outcome_dictionary[, .(outcome, Outcome = label)],
+  by = "outcome", all.x = TRUE
+)[, .(
+  Outcome,
+  `City-clustered joint-lead p` = p_fmt(`City-clustered lead p`),
+  `Province-clustered joint-lead p` = p_fmt(`Province-clustered lead p`),
+  `City gate` = ifelse(`City-clustered lead p` < 0.05, "Reject", "Do not reject"),
+  `Province gate` = ifelse(`Province-clustered lead p` < 0.05, "Reject", "Do not reject")
+)]
+kable(lead_display, format = "html", align = c("l", "r", "r", "c", "c"))
+```
+
+All four primary outcomes reject their joint lead test under province
+clustering. Environmental investment also rejects under city clustering. The
+large city/province inference disagreement makes province-level trends and
+cluster leverage a first-order identification issue.
+
+## Economic-pressure heterogeneity
+
+Heterogeneity is estimated using 2005 secondary-sector dependence and the
+winsorized mean of industrial VAT/GDP during 2001–2004. The latter predates the
+policy year, but it remains closely related to the tax-base outcomes and is
+therefore exploratory.
+
+```{r}
+#| label: heterogeneity-summary
+hetero_main <- heterogeneity[sample == "balanced_support_provisional"]
+hetero_summary <- hetero_main[, .(
+  Tests = .N,
+  `Raw p < 0.05` = sum(p_value < 0.05),
+  `Holm p < 0.05` = sum(p_value_holm < 0.05),
+  `Minimum raw p` = p_fmt(min(p_value)),
+  `Minimum Holm p` = p_fmt(min(p_value_holm))
+), by = inference]
+hetero_summary[, Inference := fifelse(
+  inference == "cluster_city", "Clustered by city", "Clustered by province"
+)]
+hetero_summary[, inference := NULL]
+setcolorder(hetero_summary, c(
+  "Inference", "Tests", "Raw p < 0.05", "Holm p < 0.05",
+  "Minimum raw p", "Minimum Holm p"
+))
+kable(hetero_summary, format = "html", align = c("l", "r", "r", "r", "r", "r"))
+```
+
+```{r}
+#| label: heterogeneity-leads
+hetero_joint <- heterogeneity_pretrends[
+  sample == "balanced_support_provisional" & target == "SO2+COD"
+]
+hetero_lead_summary <- hetero_joint[, .(
+  `Joint lead tests` = .N,
+  `Reject at 5%` = sum(p_value < 0.05),
+  `Rejection share` = paste0(fmt(100 * mean(p_value < 0.05), 1), "%")
+), by = inference]
+hetero_lead_summary[, Inference := fifelse(
+  inference == "cluster_city", "Clustered by city", "Clustered by province"
+)]
+hetero_lead_summary[, inference := NULL]
+setcolorder(hetero_lead_summary, "Inference")
+kable(hetero_lead_summary, format = "html", align = c("l", "r", "r", "r"))
+```
+
+No heterogeneous coefficient survives the 16-test Holm family within an
+inference/sample. The heterogeneous lead tests reject frequently, so the
+interactions cannot currently be interpreted as differential causal responses
+to economic pressure.
+
+## Wastewater measurement sensitivities
+
+Recorded wastewater-treatment zeros spike to 98 cities in 2003 and 36 in 2006.
+The table below treats the three checks as sensitivities—not as substitutes for
+a source-level audit.
+
+```{r}
+#| label: wastewater-table
+wastewater_display <- wastewater[inference == "cluster_city", .(
+  Sensitivity = fifelse(
+    sensitivity == "suspect_zeros_missing", "Suspect zeros set to missing",
+    fifelse(
+      sensitivity == "years_2003_2006_excluded", "Exclude 2003 and 2006",
+      "Positive treatment-rate indicator (LPM)"
+    )
+  ),
+  Target = target,
+  Estimate = fmt(estimate, 4),
+  `Clustered SE` = fmt(std_error, 4),
+  `Raw p` = p_fmt(p_value),
+  `Holm p` = p_fmt(p_value_holm),
+  Cities = cities,
+  Observations = observations
+)]
+kable(wastewater_display, format = "html", align = c("l", "c", "r", "r", "r", "r", "r", "r"))
+```
+
+None of these sensitivity coefficients survives multiplicity adjustment.
+Because the meaning of the anomalous zeros is unresolved, the wastewater
+measurement gate remains failed.
+
+## Interpretation
+
+::: {.callout-note title="What the current package contributes"}
+It establishes a reproducible outcome system, shows that average environmental-
+effort and industrial-tax-base coefficients are small relative to their
+uncertainty, and reveals that province-level pretrends are the central empirical
+problem. It also prevents isolated nominally significant interactions from
+being presented as robust evidence.
+:::
+
+::: {.callout-warning title="What it does not establish"}
+The package does not recover government preference weights, a causal economic
+cost of emission reduction, or evidence of a successful/failed balancing
+strategy. Regressing growth on realized pollution reduction would not solve
+this problem because both are endogenous government outcomes.
+:::
+
+## Next steps while work reports are collected
+
+1. **Audit wastewater sources.** Determine whether the 2003/2006 zeros mean
+   true zero treatment, missing data, or a reporting-regime change.
+2. **Resolve province-level inference.** Add fixed-seed wild-cluster-bootstrap
+   inference and province influence diagnostics.
+3. **Assess alternative trend designs.** Examine target-specific baseline
+   trends, matching/reweighting, and outcome-specific designs without choosing
+   specifications merely because a pretrend test passes.
+4. **Add environmental performance.** Merge verified emissions or ambient
+   pollution so effort is separated from actual compliance.
+5. **Code work reports consistently.** Record numeric GDP targets,
+   environmental commitments, enforcement actions, industrial support,
+   subsidies, infrastructure, land/credit measures, document availability, OCR
+   quality, and source provenance.
+
+The work reports provide the missing policy-choice layer. They can reveal
+whether governments lowered growth ambitions, intensified environmental
+language or enforcement, or offered compensatory economic support—choices that
+cannot be inferred reliably from realized economic outcomes alone.
+
+## Reproducibility
+
+The underlying analysis contains 83 serialized model objects, exact model-file
+inventory checks, and SHA-256 hashes for inputs and the estimation script.
+Mechanical verification passes 18/18 checks. The separate scientific decision
+remains **FAIL**, with causal/publication authorization set to **NO**.
+
+Key sources:
+
+- `scripts/R/prefecture_government_tradeoff_estimate.R`
+- `scripts/R/prefecture_government_tradeoff_verify.R`
+- `output/prefecture_so2_cod/tradeoff_current_v2/`
+- `quality_reports/prefecture_government_tradeoff_current_20261120.md`
+- `quality_reports/prefecture_government_tradeoff_estimate_r_review.md`
