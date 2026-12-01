@@ -1,0 +1,548 @@
+% Source of truth for the joint-target advisor presentation.
+% Aggregate tables: scripts/build_joint_target_v4_tables.mjs.
+% CESD OLS evidence: script 28, 160 verified cached fits plus 100 new fits.
+% ASIF evidence: scripts 19--21 and 27, unchanged.
+\RequirePackage{fix-cm}
+\documentclass[aspectratio=169,10pt]{beamer}
+% Reference styling: Slides/results_DDD.tex (Madrid / Beaver).
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\usepackage{fontspec}
+\IfFontExistsTF{Lato}{\setsansfont{Lato}\setmainfont{Lato}}
+{\setsansfont{TeX Gyre Heros}\setmainfont{TeX Gyre Heros}}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{rucblue}{HTML}{003E74}
+\definecolor{rucred}{HTML}{BF3131}
+\definecolor{wred}{RGB}{213,94,0}
+\definecolor{muted}{HTML}{5D6770}
+\definecolor{teal}{HTML}{167D8D}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{titlelike}{fg=white,bg=rucred}
+\setbeamercolor{frametitle}{fg=rucred}
+\setbeamerfont{title}{family=\rmfamily,series=\bfseries}
+\setbeamerfont{frametitle}{family=\rmfamily,size=\normalsize,series=\bfseries}
+\setbeamercolor{structure}{fg=rucred}
+\setbeamercolor{alerted text}{fg=wred}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{--}
+\setbeamercolor{itemize item}{fg=rucblue}
+\setbeamercolor{itemize subitem}{fg=rucblue}
+\setbeamercolor{enumerate item}{fg=rucblue}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{block title}{bg=rucred!15,fg=rucred}
+\setbeamercolor{block body}{bg=rucred!5}
+\setbeamercolor{section number projected}{bg=rucblue,fg=white}
+\setbeamersize{text margin left=1em,text margin right=1em}
+
+\newcommand{\so}{SO$_2$}
+\newcommand{\take}[1]{\par\medskip\textcolor{wred}{\textbf{#1}}\par}
+\newcommand{\slidefoot}[1]{\vfill{\scriptsize\color{muted}#1\par}}
+\newcommand{\sym}[1]{\textsuperscript{#1}}
+\newcommand{\starnote}{\slidefoot{Stars use raw city-clustered tests: * $p<.10$, ** $p<.05$, *** $p<.01$.
+Holm adjustment is separate, with stated families spanning both definitions.}}
+\newcommand{\rawstarnote}{\slidefoot{Stars use raw city-clustered tests:
+* $p<.10$, ** $p<.05$, *** $p<.01$.
+Models 1a--3b are exploratory benchmarks. No Holm-adjusted inference is reported here for these models.}}
+\newcommand{\tbl}[1]{\begin{center}\small\input{generated/joint_targets_v4/#1}\end{center}}
+\newcommand{\densetbl}[1]{\begin{center}\small\renewcommand{\arraystretch}{.94}\input{generated/joint_targets_v4/#1}\end{center}}
+\newcommand{\modelref}[1]{\hyperlink{model-#1}{\textcolor{rucblue}{Model #1 equation}}}
+\newcommand{\tocsection}[2]{\section{#1}
+\begin{frame}[label=#2]{#1}\tableofcontents[currentsection,hideothersubsections]\end{frame}}
+\setbeamertemplate{navigation symbols}{%
+\hyperlink{contents}{\scriptsize\textcolor{rucblue}{Contents}}\hspace{1em}%
+\hyperlink{models}{\scriptsize\textcolor{rucblue}{Models}}\hspace{1em}}
+\newcommand{\eventpanel}[4]{\input{generated/joint_targets_v4/event_#1_#2_axis.tex}\begin{tikzpicture}
+\begin{axis}[width=.96\linewidth,height=4.8cm,title={#4},
+ymin=\eventymin,ymax=\eventymax,
+title style={font=\small},xmin=2000.7,xmax=2009.3,xtick={2001,2003,2005,2007,2009},
+scaled ticks=false,xticklabel style={/pgf/number format/1000 sep={}},
+yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+tick label style={font=\scriptsize},axis lines=left,xmajorgrids,ymajorgrids,
+grid style={gray!15}]
+\addplot[gray,dashed,forget plot] coordinates{(2001,0)(2009,0)};
+\draw[gray,densely dotted] (rel axis cs:.5581395,0) -- (rel axis cs:.5581395,1);
+\addplot[rucblue,mark=*,mark size=1.5pt,mark options={fill=rucblue},
+error bars/.cd,y dir=both,y explicit]
+table[x=year,y=b,y error plus=high,y error minus=low]
+{generated/joint_targets_v4/event_#1_#3_#2.dat};
+\end{axis}\end{tikzpicture}}
+\newcommand{\eventpage}[5]{%
+% Source: output/four_term_comparison/tables/coefficients.csv, Six/dynamic.
+\begin{frame}[label=event-#2-#3-#4]{#4: Model 4 event study, #1, group #3}
+\small #5\par\medskip
+\begin{columns}[c]
+\column{.48\textwidth}\eventpanel{#2}{so2_#3}{#4}{SO$_2$ target $\times$ #3}
+\column{.48\textwidth}\eventpanel{#2}{cod_#3}{#4}{COD target $\times$ #3}
+\end{columns}
+\slidefoot{Pointwise 95\% city-clustered intervals. 2005 is normalized to zero.
+Dotted divider separates 2001--2005 from 2006--2009.
+Vertical scales vary by panel but match across I1/I3. \hyperlink{results-#4}{Back to #4 results}.}
+\end{frame}}
+% Historical unused PPML plotting helper, retained only as inactive source.
+% No current table/chart invokes this helper; current OLS charts use vfourplot.
+\newcommand{\emissionplot}[2]{\begin{center}\begin{tikzpicture}
+\begin{axis}[width=.94\textwidth,height=4.8cm,ymin=.5,ymax=6.5,
+ytick={1,2,3,4,5,6},yticklabels={$T^C B$,$T^C C$,$T^C S$,$T^S B$,$T^S C$,$T^S S$},
+xlabel={Percent conditional-mean differential per 10 target units},
+tick label style={font=\small},label style={font=\small},axis lines=left,enlarge x limits=.05,
+xmajorgrids,grid style={gray!15}]
+\addplot[gray,dashed,forget plot] coordinates{(0,.5)(0,6.5)};
+\addplot[only marks,mark=*,rucblue,error bars/.cd,x dir=both,x explicit]
+table[x=b,y=y,x error plus=high,x error minus=low]
+{generated/joint_targets_v4/#1_#2.dat};
+\end{axis}\end{tikzpicture}\end{center}}
+\title[SO$_2$ and COD regulation]{Separating \texorpdfstring{SO$_2$}{SO2} and COD Regulation Effects on Firms}
+\subtitle{Joint targets and industry exposure: CESD OLS revision}
+\author[Jiaqi Liao]{Jiaqi Liao}
+\institute[RUC]{Department of Economics\quad Renmin University of China}
+\date[23 October 2026]{\textrm{23 October 2026}}
+
+\newcommand{\vfourplot}[6]{\input{generated/joint_targets_v4/v4_axis_#1_#4_#5.tex}%
+\begin{tikzpicture}\begin{axis}[at={(.9cm,.35cm)},anchor=south west,
+scale only axis,width=\dimexpr\linewidth-1.05cm\relax,height=1.65cm,title={#6},
+title style={font=\scriptsize},ymin=\eventymin,ymax=\eventymax,
+xmin=2000.6,xmax=\eventxmax,xtick={2001,2003,2005,2007,2009},
+scaled ticks=false,xticklabel style={/pgf/number format/1000 sep={}},
+yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+tick label style={font=\scriptsize},axis lines=left,xmajorgrids,ymajorgrids,
+grid style={gray!15}]
+\addplot[gray,dashed,forget plot] coordinates{(2001,0)(2009,0)};
+\draw[gray,densely dotted] (axis cs:2005.5,\eventymin)--(axis cs:2005.5,\eventymax);
+\addplot[rucblue,mark=*,mark size=1pt,error bars/.cd,y dir=both,y explicit]
+table[x=year,y=b,y error plus=high,y error minus=low]
+{generated/joint_targets_v4/v4_event_#1_#2_#3_#4_#5.dat};
+\end{axis}\pgfresetboundingbox
+\path[use as bounding box] (0,0) rectangle (\linewidth,2.65cm);
+\end{tikzpicture}}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\begin{figure}
+\centering
+\includegraphics[width=0.15\linewidth]{pic/Renmin_Univ_Logo.eps}
+\end{figure}
+\end{frame}
+\begin{frame}[label=contents]{Table of contents}
+\tableofcontents[hideallsubsections]
+\slidefoot{Click a section to navigate. Contents and Models links are available on every slide.}
+\end{frame}
+\section{Motivation, data and industry groups}
+% Source / original note: Project research design. Current estimates use continuous city targets and a 2006 policy onset.
+\begin{frame}{The research question}
+Cities face both air- and water-pollution reduction targets. Manufacturing
+industries differ in exposure to each pollutant.
+\par\bigskip
+\begin{itemize}\setlength\itemsep{0.7em}
+\item How do firm responses differ across the two target dimensions?
+\item What assumptions enter when we study one target, or add only one pooled control?
+\item Can disjoint industry groups help us interpret the joint response?
+\end{itemize}
+\take{The goal is credible separation of responses, with explicit assumptions.}
+
+\end{frame}
+
+% Source / original note: Saved ASIF benchmarks, industry ladder and event studies, scripts 19--21. Current CESD and restricted
+% ASIF comparisons, scripts 26--27; current CESD OLS and inference, script 28.
+\begin{frame}{Current assessment}
+\begin{enumerate}\setlength\itemsep{1em}
+\item Adding the second pooled target changes the initial ASIF estimates little.
+\item CESD OLS: one of 120 six-term slopes survives Holm adjustment, versus four of 80 restricted-four slopes.
+\item CESD full-model lead tests reject in 17 of 20 cases after Holm adjustment.
+Changing estimator has not resolved pre-policy differences.
+\end{enumerate}
+\take{Clean causal effects remain unresolved. The expanded results show where the assumptions need scrutiny.}
+\end{frame}
+
+
+% Source / original note: Verified specification register, 21 October 2026. Working-paper and published versions remain
+% distinguished.
+\begin{frame}{Positioning relative to the literature}
+\small
+\begin{itemize}\setlength\itemsep{0.7em}
+\item Liao and Zhang (2024): provincial \so\ target DDD.
+The robustness analysis adds a pooled COD exposure interaction.
+\item Fan et al. (2025): firm responses to stricter environmental regulation.
+Our verified COD specification comes from the \emph{2019 working paper}.
+\item Huang et al. (2023): direct prior work on simultaneous water and air regulation.
+The final equation and sample details still require inspection.
+\end{itemize}
+\par\medskip
+Our focus: city-level target support, disjoint industry comparisons, and transparent
+tests of pooled and cross-zero restrictions.
+\take{Current benchmarks are city-target adaptations. Faithful replications are pending.}
+
+\end{frame}
+
+% Source / original note: Prepared panels and outcome coverage audits. Target provenance accepted as researcher-confirmed.
+\begin{frame}{Data and policy timing}
+\small Eleventh Five-Year Plan (2006--2010); COD = chemical oxygen demand.\par\medskip
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Regulation and exposure}
+\begin{itemize}\setlength\itemsep{0.5em}
+\item City-level \so\ and COD reduction targets.
+% Targets were researcher-collected from official sources and disclosure responses.
+\item Both targets enter as continuous measures.
+\item 2005 industry emissions and output.
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Firm outcomes}
+\begin{itemize}\setlength\itemsep{0.5em}
+\item ASIF: economic behavior.
+\item CESD: emissions and pollution-control outcomes.
+\item Separate panels, rather than a common matched-firm sample.
+\end{itemize}
+\end{columns}
+\par\bigskip
+Pre-policy: 2001--2005. Post-policy: 2006--2009. Event reference: 2005.\\
+ASIF value added ends in 2007.
+
+\end{frame}
+
+% Source / original note: City target table and joint-support diagnostics. No trimming or zero-flooring. One regression unit
+% is ten stored target units; the physical-unit convention is not revalidated in this deck.
+\begin{frame}{Joint target support}
+\begin{columns}[c]
+\column{0.60\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=.96\linewidth,height=5.1cm,xlabel={SO$_2$ target (stored units)},
+ylabel={COD target (stored units)},tick label style={font=\scriptsize},
+label style={font=\small},axis lines=left,enlarge x limits=.04,enlarge y limits=.05,
+grid=major,grid style={gray!15}]
+\addplot[only marks,mark=*,mark size=1.2pt,rucblue,opacity=.65]
+table[x=so2,y=cod]{generated/joint_targets_v4/target_support.dat};
+\end{axis}
+\end{tikzpicture}
+\column{0.37\textwidth}
+\textbf{305 cities}\par\medskip
+Raw correlation: 0.295.\\
+Within-province correlation: 0.164.
+\par\medskip
+\small National median split:\par
+{\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\toprule
+& COD low & COD high\\\midrule
+\so\ low &96&57\\
+\so\ high&58&94\\\bottomrule
+\end{tabular}}
+\par\medskip
+\small Median cells describe support. Regressions retain continuous signed targets.
+\end{columns}
+
+\slidefoot{Signed continuous targets, divided by ten in regressions. No trimming or zero-flooring.
+Stored target units are not revalidated as percentage points here.}
+\end{frame}
+
+% Source / original note: 2005 two-digit industry classification, top-quartile cutoffs. $N$ is the reference group in the six-term
+% model.
+\begin{frame}{Four mutually exclusive industry groups}
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{lcc}\toprule
+& COD below high cutoff & COD above high cutoff\\\midrule
+\so\ below high cutoff & $N$: neither-high & $C$: COD-high only\\
+\so\ above high cutoff & $S$: \so-high only & $B$: both-high\\\bottomrule
+\end{tabular}
+\end{center}
+\par\medskip
+Under I1, food processing is in $C$, petroleum refining in $S$, and paper in $B$.
+\take{Below the high-exposure cutoff does not mean zero emissions or no regulation.}
+
+\end{frame}
+
+% Source / original note: Industry crosswalk and stored quartiles. Full code lists appear in the appendix.
+\begin{frame}{I1 and I3 measure different dimensions of exposure}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\textbf{I1: emission intensity}\par
+\par\medskip
+Top quartile of 2005 industry emissions per unit of output.
+\par\medskip
+Relates pollution to the scale of production.
+\column{0.47\textwidth}
+\textbf{I3: total emissions}\par
+\par\medskip
+Top quartile of 2005 industry emission totals.
+\par\medskip
+Captures the industry's contribution to aggregate pollution.
+\end{columns}
+\par\bigskip
+Four industries change groups: textiles, pharmaceuticals, chemical fibres and
+ferrous metals.
+\par\medskip
+Example: pharmaceuticals move from $C$ under I1 to $N$ under I3.
+\take{Treat the definitions as distinct exposure measures. Neither is selected by its p-values.}
+
+\end{frame}
+
+% Source / original note: ASIF sample audits. 305 cities. No CESD match or emissions-positivity requirement. Full-period stayer
+% selection may condition on policy responses.
+\begin{frame}{ASIF sample restrictions}
+\begin{itemize}\setlength\itemsep{0.55em}
+\item Manufacturing, 2001--2009, matched to targets and industry classification.
+\item Inherited cleaning selects firms first observed by 2004 and through at least 2007,
+with at least four observations and no gaps in the original observed span.
+\item Exclude the entire available history for any observed two-digit industry or
+harmonized-prefecture change.
+\item Require both targets and a usable outcome. All $S/C/B/N$ groups remain.
+\end{itemize}
+\par\medskip
+\begin{center}\begin{tabular}{lrr}\toprule
+& Firm-years & Firms\\\midrule
+Employment, output, sales, profit &839,292&120,218\\
+Value added, 2001--2007 &661,343&120,217\\\bottomrule
+\end{tabular}\end{center}
+
+\slidefoot{305 cities. No CESD match or emissions-positivity requirement.
+Full-period stayer selection may condition on policy responses.
+Profit and value added retain dataset real monetary units. Currency scale and price base are not revalidated.}
+\end{frame}
+
+% Source / original note: Script 26 actual full-joint samples, same for I1/I3. Generated pollution, removal shares and facility
+% outcomes retain their original validated values.
+\begin{frame}{CESD sample and the current zero-reading rule}
+Base: 318,926 firm-years, 48,048 firms and 305 cities.
+\begin{itemize}\setlength\itemsep{.65em}
+\item Keep existing manufacturing, stayer and base-panel pre/post requirements.
+\item Zero emitted COD and SO$_2$ readings become missing independently.
+\item No additional outcome-specific pre/post filter after recoding.
+\item Logs of generation require positive generation. Shares and facilities retain valid zeros.
+\end{itemize}
+\take{Outcome-specific samples remain selected on reported pollution and data availability.}
+\slidefoot{Current valid positive emission readings: COD 231,611 and SO$_2$ 244,589 before fixed-effect exclusions.
+Actual OLS samples for all ten outcomes appear in each definition section.}
+\end{frame}
+
+
+\input{separating_so2_cod_models}
+\input{separating_so2_cod_I1}
+\input{separating_so2_cod_I3}
+\tocsection{Conclusions and next steps}{conclusions}
+% Source / original note: Current untrimmed design. Different CESD and ASIF populations prevent a direct emissions-to-profit
+% mechanism claim.
+\begin{frame}{What the evidence supports so far}
+\begin{itemize}\setlength\itemsep{.8em}
+\item \textbf{ASIF:} pooled-target estimates change little. Group-specific results and the restricted I3 profit result
+require the existing pretrend caveats.
+\item \textbf{CESD:} the clearest adjusted static associations involve the SO$_2$ target in group $B$.
+No removal-share or facility slope survives Holm adjustment in 4 or 4R.
+\item \textbf{Pretrends:} 17/20 CESD tests reject for all 24 leads in 4;
+3/20 for the retained 16 in the same fit; 6/20 after the 4R refit (Holm-adjusted).
+Changing the tested subset or fitted model does not validate identification.
+\item \textbf{Interpretation:} log outcomes, removal shares and facility probabilities answer different questions.
+Different ASIF/CESD populations prevent a direct emissions-to-profit mechanism claim.
+\end{itemize}
+\take{Neither statistical significance nor a pretrend non-rejection alone establishes a clean regulation effect.}
+\end{frame}
+
+% Source / original note: Research agenda. No new trimming, respecification or mechanism claim is selected from current
+% significance patterns.
+\begin{frame}{Decisions for the next stage}
+\begin{enumerate}\setlength\itemsep{0.65em}
+\item \textbf{Define the estimand.} Differential responses relative to $N$, or an additional
+interaction between the two targets?
+\item \textbf{Diagnose pre-policy differences.} Examine magnitude, timing, industry paths
+and high-leverage cities before choosing a remedy.
+\item \textbf{Revisit selection.} Pre-policy assignment can retain movers.
+It does not undo inherited survivor selection.
+\item \textbf{Resolve CESD zeros.} Distinguish true zero emissions from reporting problems.
+Keep alternative sample rules explicit.
+\end{enumerate}
+\par\medskip
+Which outcome and exposure definition should anchor the next analysis?\\
+What evidence would make the identifying assumptions credible?
+
+\end{frame}
+\section{Technical appendix}
+\begin{frame}[label=appendix]{Technical appendix}
+\tableofcontents[currentsection,hideothersubsections]
+\end{frame}
+\subsection{Samples and inference}
+% Source / original note: Industry-definition crosswalk. The original statistical-publication source behind the stored industry
+% data remains to be fully documented.
+\begin{frame}{Industry crosswalk: all exposed groups}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}\toprule
+Group & I1: intensity & I3: total emissions\\\midrule
+$C$ &13, 14, 15, 27&13, 14, 15\\
+$S$ &25, 31, 32, 33&25, 31, 33\\
+$B$ &22, 26, 28&17, 22, 26, 32\\
+$N$ &Remaining manufacturing codes&Remaining manufacturing codes\\\bottomrule
+\end{tabular}\end{center}
+\par\medskip
+Changes: textiles (17), $N\to B$; pharmaceuticals (27), $C\to N$;\\
+chemical fibres (28), $B\to N$; ferrous metals (32), $S\to B$.
+\par\medskip
+Both definitions use the stored 2005 quartiles. Neither is reconstructed from
+the outcome-specific CESD estimation sample.
+
+\end{frame}
+
+% Source / original note: Verified replication register;
+% Liao and Zhang (2024); Fan et al. (2019 working paper);
+% Huang et al. (2023). Current
+% harmonized benchmarks are not exact replications.
+\begin{frame}{What a faithful literature replication still requires}
+\small
+\textbf{Liao and Zhang (2024)}\par\medskip
+Provincial targets; exposure based on 2003--2005 average industry emission totals;
+province-year, industry-year and province-industry effects; province-industry
+clustering and baseline controls. Table 4(4) adds the pooled COD interaction.
+\par\bigskip
+\textbf{Fan et al. (2019 working paper)}\par\medskip
+Constructed COD reduction amounts and 2005 industry COD shares; firm and year
+effects; city clustering. These differ from our signed city-target
+variables and binary industry groups.
+\par\bigskip
+\textbf{Huang et al. (2023)}\par\medskip
+Direct simultaneous water/air-regulation predecessor. Retrieve the final equation,
+sample and identification details before defining our incremental contribution.
+
+\end{frame}
+
+% Source / original note: ASIF cleaning and sample audits. Industry stability is at two digits; location stability is at
+% harmonized-prefecture level. Final merges need not preserve pre/post support for every firm.
+\begin{frame}{ASIF sample flow and inherited selection}
+\begin{center}\begin{tabular}{lrr}\toprule
+Stage & Firm-years & Firms\\\midrule
+Corrected prepared panel &1,051,068&148,425\\
+Remove industry/location switchers &842,936&120,758\\
+Require complete target pair &839,292&120,218\\
+Value-added coverage &661,343&120,217\\\bottomrule
+\end{tabular}\end{center}
+\par\medskip
+27,667 switchers account for 208,132 excluded firm-years.
+\par\medskip
+Upstream cleaning includes employment of at least 30, key financial/accounting
+checks and outcome winsorization at 0.5/99.5 percentiles.
+Targets are not winsorized in the current design.
+\take{Dropping full-period movers and selecting surviving firms can remove policy responses.}
+
+\end{frame}
+
+% Source / original note: CESD sample audits and scripts 25--26. This deck's current estimates use version 3; earlier versions are
+% not combined with them.
+\begin{frame}{CESD sample rules: keep the versions separate}
+\begin{enumerate}\setlength\itemsep{0.75em}
+\item \textbf{Entire-history exclusion:} drop a firm if either pollutant has a zero
+or missing reading in any observed year. Most restrictive rule.
+\item \textbf{Joint observation exclusion:} require both raw readings to be nonmissing
+and nonzero, then retain pre/post firm support. Previously: 153,580 firm-years and 24,815 firms.
+\item \textbf{Current independent zero-to-missing rule:} retain usable COD even
+when \so\ is missing, and vice versa. No extra outcome-specific pre/post filter.
+\end{enumerate}
+\par\medskip
+Current valid positive readings before estimator exclusions:\\
+COD 231,611; \so\ 244,589. Actual regression counts are slightly smaller.
+\take{Results from these versions answer questions about different selected populations.}
+
+\end{frame}
+
+% Source: Ten OLS outcomes, script 28 outcome manifest. Samples vary by outcome; do not compare coefficients as if
+% they came from a common matched panel.
+\begin{frame}{CESD outcomes and estimators}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}\toprule
+Outcome family & Transformation & Table / chart unit\\\midrule
+COD and SO$_2$ emitted & Natural log, positive readings & Log points\\
+COD and SO$_2$ intensity & Log(emissions / output) & Log points\\
+COD and SO$_2$ generated & Natural log, positive readings & Log points\\
+COD and SO$_2$ removal & Removed / generated, levels & Percentage points\\
+Wastewater / exhaust facility & Indicator, levels & Percentage points\\\bottomrule
+\end{tabular}\end{center}
+\small All ten outcomes use OLS. Shares and indicator estimates/SEs are multiplied by 100 for display only.
+Intensity uses current-price output. Exhaust facilities are not specific to SO$_2$.
+\slidefoot{Generated-pollution zeros excluded from logs: COD 83,741 and SO$_2$ 73,714.
+Valid zero removal shares and facility indicators remain. Plain logs, without adding one.}
+\end{frame}
+
+
+% Source / original note: Holm (1979); applied multiplicity motivation in List et al. (2019). The example is
+% the model 4R I3 COD $\times$ C profit result.
+\begin{frame}{What a Holm-adjusted p-value means}
+Testing many hypotheses creates more chances for at least one false rejection.
+Holm controls this familywise error for a stated family, assuming valid underlying tests.
+\par\medskip
+For ordered raw values $p_{(1)}\le\cdots\le p_{(m)}$:
+\[
+\widetilde p_{(i)}=\min\!\left\{1,\max_{j\le i}(m-j+1)p_{(j)}\right\}.
+\]
+\par\medskip
+Example: the smallest raw $p=.000433$ in a 40-test family becomes approximately
+$40\times.000433=.0173$.
+\take{This adjustment addresses multiple testing, not parallel trends or sample selection.}
+
+\end{frame}
+
+% Source: ASIF inference from script 27; current CESD OLS inference from script 28.
+% Family choice is a substantive reporting decision, not a universal
+% DDD requirement. Retain estimates, uncertainty and raw p-values alongside adjustment.
+\begin{frame}{Multiplicity families used in this deck}
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lrr}\toprule
+Static coefficient family & Six terms & Four terms\\\midrule
+ASIF: 5 outcomes $\times$ 2 definitions &60&40\\
+CESD OLS: 10 outcomes $\times$ 2 definitions &120&80\\\bottomrule
+\end{tabular}\end{center}
+\par\medskip
+Pretrend and restriction tests: separate families of ten (ASIF) or twenty (CESD) for each test version.
+\par\medskip
+CESD families now cover all ten OLS outcomes together. Earlier PPML/secondary families do not apply to this version.
+\take{Within-run exploratory adjustment does not cover the full historical specification search.}
+\end{frame}
+
+
+% Source / original note: Historical exploratory scripts and slide decks retained in the repository. No historical
+% preferred-specification label is carried into these results.
+\begin{frame}{How earlier exploratory work fits into the project}
+\begin{itemize}\setlength\itemsep{0.8em}
+\item Earlier work considered binary targets, trimming, winsorization,
+negative-target exclusions and separate pollutant arms.
+\item Some trimmed designs reported more favorable lead tests.
+They used different samples or specifications from the present joint design.
+\item The current question is how to identify and interpret separate responses,
+not how to find a specification that crosses a pretrend p-value threshold.
+\end{itemize}
+\take{Earlier pretrend passes cannot validate the current untrimmed six-term model.}
+
+\end{frame}
+
+
+\begin{frame}{Open data and assignment questions}
+County-verified Guangxi corrections have been incorporated.
+\par\bigskip
+A broader prefecture split/merge review remains deferred.
+\par\bigskip
+% Source provenance is researcher-confirmed. The original statistical-publication
+% source behind the stored 2005 industry data still requires complete documentation.
+The current sample excludes firms that change industry or location.
+Freezing assignment before the policy is a planned comparison.
+\par\bigskip
+CESD zeros still require interpretation: true abatement and reporting problems imply different sample choices.
+\end{frame}
+\input{separating_so2_cod_events}
+
+% Bibliographic source keys retained as comments only:
+% Liao2024_environmental_employment, Fan2025_going_green, Huang2023_coordination, Fan2019_going_green_working, holm1979sequential, list2019multiple
+% Liao, J. and Zhang, N. (2024). Environmental regulation and manufacturing
+% employment: Evidence from China's Eleventh Five-Year Plan.
+% China Economic Review, 87:102226.
+% Fan, H., Graff Zivin, J., Kou, Z., Liu, X., and Wang, H. (2019).
+% Going green in China: Firms' responses to stricter environmental regulations.
+% NBER Working Paper 26540. The verified COD specification uses this version.
+% Fan, H., Graff Zivin, J., Kou, Z., Liu, X., and Wang, H. (2025).
+% Going green in China: Firms' responses to stricter environmental regulations.
+% Canadian Journal of Economics, 58(1):385--410.
+% Huang, Y., Jiang, M., Bai, Y., Zhao, P., and Wang, Q. (2023).
+% Coordination or contradiction: Evidence from water and air pollution
+% regulation in China. Energy Economics, 127:107048.
+% Holm, S. (1979). A simple sequentially rejective multiple test procedure.
+% Scandinavian Journal of Statistics, 6(2):65--70.
+% List, J.A., Shaikh, A.M., and Xu, Y. (2019).
+% Multiple hypothesis testing in experimental economics.
+% Experimental Economics, 22(4):773--793.
+\end{document}
+

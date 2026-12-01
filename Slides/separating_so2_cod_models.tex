@@ -1,0 +1,181 @@
+% Sources: scripts/R/19_stable_firm_benchmarks.R (broad),
+% scripts/R/20_industry_ladder_joint.R (ASIF ladder),
+% scripts/R/25_cesd_restricted_steps.R + 26_cesd_zero_missing_estimation.R,
+% scripts/R/27_four_term_estimation.R (restricted comparison).
+% Current CESD OLS fits and inference: scripts/R/28_cesd_ols_presentation.R.
+% Presentation labels map to specification names, not script step numbers.
+\tocsection{Regression models and sample comparisons}{models}
+\subsection{Notation and comparison map}
+\begin{frame}{Common regression notation}
+\[
+ F_{cjt}=\alpha_{ct}+\delta_{jt}+\gamma_{cj},\qquad
+ P_t=\mathbf{1}\{t\ge2006\}.
+\]
+\begin{itemize}\setlength\itemsep{.6em}
+\item $i$: firm, $c$: city, $j$: two-digit industry, $t$: year.
+\item $T_c^S$ and $T_c^C$: signed city SO$_2$ and COD targets divided by ten.
+\item $S_j,C_j,B_j,N_j$: mutually exclusive industry-group indicators.
+\item $F_{cjt}$ includes city-year, industry-year and city-industry fixed effects.
+\end{itemize}
+\par\medskip
+All displayed regressions use OLS: $Y_{icjt}=\eta_{icjt}+\varepsilon_{icjt}$.
+For CESD, $Y$ is a log outcome, removal share, or facility indicator.
+\take{Identification requires comparable absent-policy industry-gap changes across target levels.}
+\slidefoot{Every equation below defines $\eta$. ASIF and CESD both use OLS in this version.
+City-clustered uncertainty throughout. No firm fixed effects or province trends.}
+\end{frame}
+
+\begin{frame}{Model sequence and industry samples}
+\small\renewcommand{\arraystretch}{1.35}
+\begin{center}\begin{tabular}{llll}\toprule
+Model & Target structure & SO$_2$ arm / full sample & COD arm\\\midrule
+\hyperlink{model-1a}{1a} & One target, pooled exposure &$S+B$ vs. $C+N$&$C+B$ vs. $S+N$\\
+\hyperlink{model-1b}{1b} & Both targets, pooled exposure &All $S,C,B,N$&Same full sample\\
+\hyperlink{model-2}{2} & One target, remove other-only &$S+B$ vs. $N$&$C+B$ vs. $N$\\
+\hyperlink{model-3a}{3a} & One target, exclusive industries &$S$ vs. $N$&$C$ vs. $N$\\
+\hyperlink{model-3b}{3b} & Both targets, exclusive industries &$S$ vs. $N$&$C$ vs. $N$\\
+\hyperlink{model-4}{4} & Both targets, six group slopes &All $S,C,B,N$&Same full sample\\
+\hyperlink{model-4R}{4R} & Four slopes, cross-zero restriction &All $S,C,B,N$&Same as model 4\\\bottomrule
+\end{tabular}\end{center}
+\take{1a, 2 and 3a change the sample. 3a versus 3b holds the sample fixed.}
+\slidefoot{Pooled means one slope shared by exclusive and both-high industries.
+It does not mean removing other-only controls. Each model is estimated separately under I1 and I3.}
+\end{frame}
+
+\subsection{Numbered regression equations}
+\begin{frame}[label=model-1a]{1a. One target at a time}
+\textbf{Full sample: $S,C,B,N$. Separate regressions for the two arms.}
+\begin{align*}
+\text{SO$_2$ arm:}\quad \eta_{icjt}&=F_{cjt}+\theta_S T_c^S P_t(S_j+B_j),\tag{1a-S}\\[.8em]
+\text{COD arm:}\quad \eta_{icjt}&=F_{cjt}+\theta_C T_c^C P_t(C_j+B_j).\tag{1a-C}
+\end{align*}
+\begin{itemize}\setlength\itemsep{.6em}
+\item SO$_2$: compare $S+B$ with $C+N$.
+\item COD: compare $C+B$ with $S+N$.
+\end{itemize}
+\take{The other target is absent. The reference pool includes other-only industries.}
+\slidefoot{Example: a paper firm in $B$ receives the broad exposure indicator in either arm.
+The shared coefficient pools its response with the respective exclusive group.}
+\end{frame}
+
+\begin{frame}[label=model-1b]{1b. Both targets with pooled industry interactions}
+\textbf{Full sample: $S,C,B,N$, unchanged from model 1a.}
+\begin{equation*}
+\eta_{icjt}=F_{cjt}+\theta_S T_c^S P_t(S_j+B_j)
+                   +\theta_C T_c^C P_t(C_j+B_j).\tag{1b}
+\end{equation*}
+\begin{itemize}\setlength\itemsep{.7em}
+\item A firm in $B$ receives both target interactions.
+\item The SO$_2$ slope is common to $S$ and $B$.
+\item The COD slope is common to $C$ and $B$.
+\end{itemize}
+\take{Adding the other pooled interaction leaves restrictive assumptions about industry responses.}
+\slidefoot{The later model 4 permits both cross responses and different own-target slopes in exclusive and $B$ industries.}
+\end{frame}
+
+\begin{frame}[label=model-2]{2. Remove other-only controls}
+\begin{align*}
+\text{SO$_2$, keep $S,B,N$:}\quad \eta_{icjt}&=F_{cjt}+\theta_S T_c^S P_t(S_j+B_j),\tag{2-S}\\[.8em]
+\text{COD, keep $C,B,N$:}\quad \eta_{icjt}&=F_{cjt}+\theta_C T_c^C P_t(C_j+B_j).\tag{2-C}
+\end{align*}
+\begin{itemize}\setlength\itemsep{.6em}
+\item SO$_2$: drop $C$, compare $S+B$ with $N$.
+\item COD: drop $S$, compare $C+B$ with $N$.
+\item The equation has the same form as model 1a, but the sample changes.
+\end{itemize}
+\take{Both-high industries remain pooled with the exclusive group.}
+\slidefoot{These saved regressions include the own target only. They do not carry the second target from model 1b.}
+\end{frame}
+
+\begin{frame}[label=model-3a]{3a. Exclusive industries, one target}
+\begin{align*}
+\text{SO$_2$, keep $S,N$:}\quad \eta_{icjt}&=F_{cjt}+\theta_S T_c^S P_t S_j,\tag{3a-S}\\[.8em]
+\text{COD, keep $C,N$:}\quad \eta_{icjt}&=F_{cjt}+\theta_C T_c^C P_t C_j.\tag{3a-C}
+\end{align*}
+\begin{itemize}\setlength\itemsep{.7em}
+\item Remove $B$ in addition to the other-only group.
+\item Compare exclusive high-exposure industries with $N$.
+\end{itemize}
+\take{An exclusive exposure label does not guarantee insensitivity to the other target.}
+\slidefoot{Example: pharmaceuticals belong to $C$ under I1 and enter the COD arm.
+This classification does not assert that their response to SO$_2$ regulation is zero.}
+\end{frame}
+
+\begin{frame}[label=model-3b]{3b. Exclusive industries, both targets}
+\begin{align*}
+\text{Keep $S,N$:}\quad \eta_{icjt}&=F_{cjt}+P_t S_j
+ (\beta_{SS}^{E}T_c^S+\beta_{CS}^{E}T_c^C),\tag{3b-S}\\[.8em]
+\text{Keep $C,N$:}\quad \eta_{icjt}&=F_{cjt}+P_t C_j
+ (\beta_{SC}^{E}T_c^S+\beta_{CC}^{E}T_c^C).\tag{3b-C}
+\end{align*}
+\begin{itemize}\setlength\itemsep{.6em}
+\item Same actual estimation rows as model 3a, within each arm and outcome.
+\item On $S+N$, add COD target $\times S\times P$.
+\item On $C+N$, add SO$_2$ target $\times C\times P$.
+\end{itemize}
+\take{This is a same-sample check of cross-target responses.}
+\slidefoot{Superscript $E$ denotes the exclusive-industry sample. First coefficient subscript: target.
+Second subscript: industry group. These slopes need not equal the full-sample slopes in model 4.}
+\end{frame}
+
+\begin{frame}[label=model-4]{4. Full six-term joint model}
+\textbf{Restore all four groups: $S,C,B,N$.}
+\begin{equation*}\begin{split}
+\eta_{icjt}=F_{cjt}+P_t\big[&\beta_{SS}T_c^S S_j+\beta_{SC}T_c^S C_j+\beta_{SB}T_c^S B_j\\
+                         +&\beta_{CS}T_c^C S_j+\beta_{CC}T_c^C C_j+\beta_{CB}T_c^C B_j\big].
+\end{split}\tag{4}\end{equation*}
+\begin{itemize}\setlength\itemsep{.6em}
+\item Example, $\beta_{SC}$: compare pre/post changes in $C-N$ gaps
+across cities ten stored SO$_2$-target units apart, holding COD fixed.
+\item Compare gaps in the stated outcome: logs, monetary levels, shares or indicators.
+\item Cross responses: SO$_2$ in $C$ ($\beta_{SC}$), COD in $S$ ($\beta_{CS}$).
+\item $B$ has its own slope for each target.
+\end{itemize}
+\take{The model is additive in the two targets. It contains no target-product interaction.}
+\slidefoot{$N$ is the reference group. Target $\times P$ alone is absorbed by city-year effects.
+The model cannot recover an absolute city-wide effect or establish target synergy.}
+\end{frame}
+
+\begin{frame}[label=model-4R]{4R. Restricted four-term comparison}
+\textbf{Same $S,C,B,N$ estimation rows as model 4. Impose $\beta_{SC}=\beta_{CS}=0$.}
+\begin{equation*}\begin{split}
+\eta_{icjt}=F_{cjt}+P_t\big[&\beta_{SS}T_c^S S_j+\beta_{SB}T_c^S B_j\\
+                         +&\beta_{CC}T_c^C C_j+\beta_{CB}T_c^C B_j\big].
+\end{split}\tag{4R}\end{equation*}
+\par\medskip
+Model 1b adds two further restrictions:
+\[
+\beta_{SS}=\beta_{SB},\qquad \beta_{CC}=\beta_{CB}.
+\]
+\take{4R retains both-high firms. It is a restricted comparison, not a preferred estimator.}
+\slidefoot{The earlier specification that dropped $B$ is different.
+The 4 versus 1b test jointly tests both cross-zero restrictions and both own-slope equalities.}
+\end{frame}
+
+\begin{frame}{Model 4 event study and pretrend tests}
+\small Replace $P_t$ with year indicators, omitting 2005:
+\[
+\eta_{icjt}=F_{cjt}+\sum_{k\ne2005}\mathbf{1}\{t=k\}
+\sum_{g\in\{S,C,B\}}\mathbf{1}\{j\in g\}
+ (\beta_{Sg,k}T_c^S+\beta_{Cg,k}T_c^C).
+\]
+\begin{itemize}\setlength\itemsep{.65em}
+\item \textbf{4, all leads:} test all 24 coefficients for 2001--2004.
+\item \textbf{4, retained leads:} test the 16 own-target leads in the same unrestricted fit.
+\item \textbf{4R, all leads:} refit with both cross paths zero in every year, then test 16 leads.
+\end{itemize}
+\take{A different test or fitted model can change the p-value without improving identification.}
+\slidefoot{Pointwise 95\% city-clustered intervals in event plots. 2005 is normalization, not an estimate.
+Static cross-zero tests concern post averages. Dynamic cross-zero tests cover all non-reference years.}
+\end{frame}
+
+\begin{frame}{Reading results and significance stars}
+\begin{itemize}\setlength\itemsep{.8em}
+\item Each result title identifies I1 or I3 and the presentation model number.
+\item Table labels $T^S\times C$, for example, suppress $P_t$ and denote the corresponding group indicator.
+\item Parentheses contain city-clustered standard errors. Brackets contain pointwise 95\% intervals.
+\item Coefficients are per ten stored target units, relative to the stated comparison group. CESD shares and facilities are displayed in percentage points.
+\end{itemize}
+\take{Stars show raw-test significance. They do not imply Holm significance or causal identification.}
+\starnote
+\end{frame}

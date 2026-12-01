@@ -1,0 +1,451 @@
+% ASIF inference is unchanged; CESD OLS uses script 28 and ten-outcome families.
+% Current CESD source: output/cesd_ols_presentation/tables/.
+% Sources: output/stable_firm_benchmarks/tables/coefficients.csv, model_samples.csv;
+% output/industry_ladder_joint/tables/coefficients.csv, model_samples.csv, wald_tests.csv;
+% output/cesd_zero_missing_steps/tables/coefficients.csv;
+% output/four_term_comparison/tables/static_coefficients.csv, pretrends.csv, restriction.csv.
+\tocsection{I3: total emissions results}{results-I3}
+\subsection{Industry definition}
+\begin{frame}{I3: Total emissions exposure}
+High exposure means the top quartile of 2005 industry total emissions.
+\begin{center}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ll}\toprule
+Group & Two-digit industry codes\\\midrule
+$C$: COD-high only & 13, 14, 15\\
+$S$: SO$_2$-high only & 25, 31, 33\\
+$B$: Both-high & 17, 22, 26, 32\\
+$N$: Neither-high & Remaining manufacturing industries\\\bottomrule
+\end{tabular}\end{center}
+\take{All results in this section use I3. Models and outcome rules stay unchanged.}
+\slidefoot{The exposure classification uses stored 2005 industry quartiles. It is not recomputed within each outcome sample.
+Targets remain continuous, signed and untrimmed.}
+\end{frame}
+\subsection{ASIF economic behavior}
+\begin{frame}[label=asif-I3-1a]{I3: 1a, ASIF one target at a time}
+\tbl{asif_model_1a_I3.tex}
+\small Separate regressions for the SO$_2$ and COD arms. Both use all $S,C,B,N$ groups.
+\par\smallskip
+\small All regressors include $Post$. City-clustered SEs in parentheses.
+Profit and value added retain dataset real monetary units.
+
+\par\smallskip\modelref{1a}
+\rawstarnote
+\end{frame}
+\begin{frame}[label=asif-I3-1b]{I3: 1b, ASIF both pooled targets}
+\tbl{asif_model_1b_I3.tex}
+\small Both target interactions enter the same regression. All $S,C,B,N$ groups.
+\par\smallskip
+\small All regressors include $Post$. City-clustered SEs in parentheses.
+Profit and value added retain dataset real monetary units.
+
+\par\smallskip\modelref{1b}
+\rawstarnote
+\end{frame}
+\begin{frame}[label=asif-I3-pooled]{I3: 1a versus 1b, pooled coefficients}
+\tbl{asif_pooled_I3.tex}
+\small Panel A: $T^S\times Post\times(S+B)$. Panel B: $T^C\times Post\times(C+B)$.
+Same rows within each outcome. City-clustered SEs in parentheses.
+\take{The second pooled target changes these coefficients little.}
+\rawstarnote
+\end{frame}
+\begin{frame}[label=asif-I3-2]{I3: 2, ASIF remove other-only controls}
+\tbl{asif_model_2_I3.tex}
+\small Separate regressions. SO$_2$: drop $C$. COD: drop $S$. Each includes only its own target.
+\par\smallskip
+\small All regressors include $Post$. City-clustered SEs in parentheses.
+Profit and value added retain dataset real monetary units.
+
+\par\smallskip\modelref{2}
+\rawstarnote
+\end{frame}
+\begin{frame}[label=asif-I3-3a]{I3: 3a, ASIF exclusive industries, own target}
+\tbl{asif_model_3a_I3.tex}
+\small Separate regressions on $S+N$ and $C+N$. Each includes only its own target.
+\par\smallskip
+\small All regressors include $Post$. City-clustered SEs in parentheses.
+Profit and value added retain dataset real monetary units.
+
+\par\smallskip\modelref{3a}
+\rawstarnote
+\end{frame}
+\begin{frame}[label=asif-I3-3b]{I3: 3b, ASIF exclusive industries, both targets}
+\tbl{asif_model_3b_I3.tex}
+\small Separate regressions on $S+N$ and $C+N$, on the same rows as 3a.
+Both targets enter each regression. All regressors include $Post$.
+City-clustered SEs in parentheses.
+\rawstarnote
+\end{frame}
+\begin{frame}[label=asif-I3-ladder-SO2]{I3: 1a, 2, 3a and 3b, SO$_2$ target coefficients}
+\tbl{asif_ladder_I3_SO2.tex}
+\small Own-target coefficients. City-clustered SEs in parentheses.
+Models 1a, 2 and 3a change the industry sample and fixed-effect weighting.
+Model 3b adds the other target on the same rows as 3a.
+\par\smallskip\modelref{1a}\quad\modelref{2}\quad\modelref{3a}\quad\modelref{3b}
+\take{Sample changes alone cannot isolate omitted-target bias.}
+\rawstarnote
+\end{frame}
+\begin{frame}[label=asif-I3-ladder-COD]{I3: 1a, 2, 3a and 3b, COD target coefficients}
+\tbl{asif_ladder_I3_COD.tex}
+\small Own-target coefficients. City-clustered SEs in parentheses.
+Models 1a, 2 and 3a change the industry sample and fixed-effect weighting.
+Model 3b adds the other target on the same rows as 3a.
+\par\smallskip\modelref{1a}\quad\modelref{2}\quad\modelref{3a}\quad\modelref{3b}
+\take{Sample changes alone cannot isolate omitted-target bias.}
+\rawstarnote
+\end{frame}
+\begin{frame}[label=asif-I3-4]{I3: 4, ASIF full six-term results}
+
+\tbl{asif_Six_I3.tex}
+\small Standard errors in parentheses. Log employment, output and sales.
+Profit and value added use real monetary outcome units.
+\par\medskip
+\modelref{4}\qquad All $S,C,B,N$ groups. No slope survives the 60-slope Holm family.
+
+\starnote
+\end{frame}
+\begin{frame}[label=asif-I3-4R]{I3: 4R, ASIF restricted four-term results}
+
+\tbl{asif_Four_I3.tex}
+\small Same estimation rows as model 4. Set SO$_2$ $\,\times C$ and COD $\,\times S$ to zero.
+Profit and value added remain level outcomes. Standard errors in parentheses.
+\par\medskip\modelref{4R}
+
+\starnote
+\end{frame}
+\begin{frame}{I3: 4, SO$_2$ target responses in group C}
+
+\tbl{asif_cross_I3.tex}
+All rows estimate $\beta_{SC}$, relative to $N$, holding the COD target fixed.
+\par\bigskip
+Both output and sales slopes have raw $p<.01$, but neither survives the original 60-slope Holm family.
+\take{These cross-target associations challenge a zero-response assumption, subject to the pretrend problem.}
+
+\starnote
+\end{frame}
+\begin{frame}{I3: 4 versus 1b, tests of pooled restrictions}
+
+\[
+\beta_{SC}=\beta_{CS}=0,\qquad \beta_{SS}=\beta_{SB},\quad\beta_{CC}=\beta_{CB}.
+\]
+\tbl{pooled_wald_I3.tex}
+\take{Output and sales reject the pooled restrictions at nominal 5\%.}
+
+\slidefoot{Joint Wald tests in model 4. Raw p-values, unadjusted across the ten outcome-definition tests.
+This test concerns restrictions on response patterns, not causal validity.}
+\end{frame}
+\begin{frame}{I3: 4 versus 4R, COD and operating profit}
+
+\tbl{asif_profit_I3.tex}
+The negative COD-target association is larger in $C$ than in $B$.
+\par\medskip
+The restricted COD $\times C$ slope survives the 40-slope ASIF Holm family ($p=.017$).
+\take{The stronger restricted coefficient does not resolve identification.}
+
+\starnote
+\end{frame}
+\begin{frame}{I3: 4 and 4R, ASIF pretrend tests}
+
+\tbl{pre_ASIF_I3.tex}
+Model 4 tests 24 leads. Model 4R refits the restricted model and tests 16 leads.
+\par\medskip
+All five model 4 tests reject at nominal 5\%. Fewer rejections under 4R do not establish improved identification.
+\par\medskip
+Event paths: \hyperlink{events-ASIF-I3}{all five outcomes}; \hyperlink{event-rprofit-S-I3}{profit S},
+\hyperlink{event-rprofit-C-I3}{C},
+\hyperlink{event-rprofit-B-I3}{B};
+\hyperlink{event-lnemp-S-I3}{employment S},
+\hyperlink{event-lnemp-C-I3}{C},
+\hyperlink{event-lnemp-B-I3}{B}.
+
+\slidefoot{2001--2004 leads, 2005 reference. Separate ten-test Holm family for each test version,
+including both I1 and I3. City-clustered joint Wald tests.}
+\end{frame}
+\begin{frame}{I3: Profit, three different pretrend hypotheses}
+
+\begin{center}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{llr}\toprule
+Fitted event model & Pre-policy null & Raw $p$\\\midrule
+4, unrestricted & All 24 leads zero & 0.000257\\
+4, unrestricted & Retained 16 leads zero & 0.012429\\
+4R, restricted & All 16 leads zero & 0.066179\\\bottomrule
+\end{tabular}\end{center}
+The first change narrows the tested subset. The second also refits the model,
+imposing zero cross paths in every year.
+\take{Crossing the 5\% threshold does not demonstrate better parallel trends.}
+
+
+\end{frame}
+\begin{frame}{I3: 4 versus 4R, ASIF cross-zero restrictions}
+
+\tbl{rest_ASIF_I3.tex}
+Static: test $\beta_{SC}=\beta_{CS}=0$ in the post-average model.\\
+Dynamic: test both cross paths in every non-reference year.
+\take{Static non-rejection does not justify restricted event paths.}
+
+\slidefoot{All entries are p-values. Separate ten-test Holm families.
+Dynamic tests cover pre and post years. Value added ends in 2007.}
+\end{frame}
+\subsection{CESD OLS pollution behavior}
+\begin{frame}{I3: CESD OLS outcome coverage}
+\small
+\begin{itemize}\setlength\itemsep{.8em}
+\item \textbf{Emissions and intensity:} natural logs of COD and SO$_2$ emissions,
+and natural logs of each pollutant's emissions-to-current-price-output ratio.
+\item \textbf{Generation and removal:} log COD/SO$_2$ generated, and the two removed/generated shares.
+\item \textbf{Facilities:} wastewater-treatment and exhaust-treatment indicators in levels.
+\end{itemize}
+\take{Each model presents all ten outcomes before its comparison slides.}
+\slidefoot{All CESD estimates in this version use OLS. Zero emitted readings remain missing independently.
+Log generation uses positive values. Valid zero shares and facility indicators remain in the regressions.}
+\end{frame}
+\begin{frame}[label=cesd-I3-1a-emissions_intensity]{I3: 1a, CESD Emissions / intensity}
+\tbl{cesd_ols_I3_1a_emissions_intensity.tex}
+\small Separate SO$_2$ and COD regressions, each on all groups.\\
+All four outcomes are natural logs. Intensity uses current-price output.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-1a-generation_removal]{I3: 1a, CESD Generation / removal}
+\tbl{cesd_ols_I3_1a_generation_removal.tex}
+\small Separate SO$_2$ and COD regressions, each on all groups.\\
+Generation: natural logs. Removal: percentage-point changes in removed/generated.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-1a-facilities]{I3: 1a, CESD Facilities}
+\tbl{cesd_ols_I3_1a_facilities.tex}
+\small Separate SO$_2$ and COD regressions, each on all groups.\\
+Linear probability models. Coefficients are percentage-point changes in facility presence.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-1b-emissions_intensity]{I3: 1b, CESD Emissions / intensity}
+\tbl{cesd_ols_I3_1b_emissions_intensity.tex}
+\small Both pooled interactions enter the same regression on all groups.\\
+All four outcomes are natural logs. Intensity uses current-price output.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-1b-generation_removal]{I3: 1b, CESD Generation / removal}
+\tbl{cesd_ols_I3_1b_generation_removal.tex}
+\small Both pooled interactions enter the same regression on all groups.\\
+Generation: natural logs. Removal: percentage-point changes in removed/generated.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-1b-facilities]{I3: 1b, CESD Facilities}
+\tbl{cesd_ols_I3_1b_facilities.tex}
+\small Both pooled interactions enter the same regression on all groups.\\
+Linear probability models. Coefficients are percentage-point changes in facility presence.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}{I3: 1a versus 1b, CESD Emissions / intensity}
+\tbl{cesd_ols_I3_pooled_emissions_intensity.tex}
+\small Same rows within each outcome. Panel A: SO$_2$ pooled exposure. Panel B: COD pooled exposure.\\
+All four outcomes are natural logs. Intensity uses current-price output.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}{I3: 1a versus 1b, CESD Generation / removal}
+\tbl{cesd_ols_I3_pooled_generation_removal.tex}
+\small Same rows within each outcome. Panel A: SO$_2$ pooled exposure. Panel B: COD pooled exposure.\\
+Generation: natural logs. Removal: percentage-point changes in removed/generated.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}{I3: 1a versus 1b, CESD Facilities}
+\tbl{cesd_ols_I3_pooled_facilities.tex}
+\small Same rows within each outcome. Panel A: SO$_2$ pooled exposure. Panel B: COD pooled exposure.\\
+Linear probability models. Coefficients are percentage-point changes in facility presence.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-2-emissions_intensity]{I3: 2, CESD Emissions / intensity}
+\tbl{cesd_ols_I3_2_emissions_intensity.tex}
+\small Separate regressions: SO$_2$ drops $C$; COD drops $S$. Own target only.\\
+All four outcomes are natural logs. Intensity uses current-price output.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-2-generation_removal]{I3: 2, CESD Generation / removal}
+\tbl{cesd_ols_I3_2_generation_removal.tex}
+\small Separate regressions: SO$_2$ drops $C$; COD drops $S$. Own target only.\\
+Generation: natural logs. Removal: percentage-point changes in removed/generated.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-2-facilities]{I3: 2, CESD Facilities}
+\tbl{cesd_ols_I3_2_facilities.tex}
+\small Separate regressions: SO$_2$ drops $C$; COD drops $S$. Own target only.\\
+Linear probability models. Coefficients are percentage-point changes in facility presence.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-3a-emissions_intensity]{I3: 3a, CESD Emissions / intensity}
+\tbl{cesd_ols_I3_3a_emissions_intensity.tex}
+\small Separate $S+N$ and $C+N$ regressions, each with its own target.\\
+All four outcomes are natural logs. Intensity uses current-price output.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-3a-generation_removal]{I3: 3a, CESD Generation / removal}
+\tbl{cesd_ols_I3_3a_generation_removal.tex}
+\small Separate $S+N$ and $C+N$ regressions, each with its own target.\\
+Generation: natural logs. Removal: percentage-point changes in removed/generated.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-3a-facilities]{I3: 3a, CESD Facilities}
+\tbl{cesd_ols_I3_3a_facilities.tex}
+\small Separate $S+N$ and $C+N$ regressions, each with its own target.\\
+Linear probability models. Coefficients are percentage-point changes in facility presence.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-3b-emissions_intensity]{I3: 3b, CESD Emissions / intensity}
+\densetbl{cesd_ols_I3_3b_emissions_intensity.tex}
+\small
+All four outcomes are natural logs. Intensity uses current-price output.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-3b-generation_removal]{I3: 3b, CESD Generation / removal}
+\densetbl{cesd_ols_I3_3b_generation_removal.tex}
+\small
+Generation: natural logs. Removal: percentage-point changes in removed/generated.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-3b-facilities]{I3: 3b, CESD Facilities}
+\densetbl{cesd_ols_I3_3b_facilities.tex}
+\small
+Linear probability models. Coefficients are percentage-point changes in facility presence.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}{I3: 1a, 2, 3a, 3b, SO$_2$ target, Emissions / intensity}
+\tbl{cesd_ols_I3_ladder_SO2_emissions_intensity.tex}
+\small Own-target coefficients. Samples change from 1a to 2 to 3a. Model 3b adds the other target on the same rows as 3a.\\
+All four outcomes are natural logs. Intensity uses current-price output.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}{I3: 1a, 2, 3a, 3b, SO$_2$ target, Generation / removal}
+\tbl{cesd_ols_I3_ladder_SO2_generation_removal.tex}
+\small Own-target coefficients. Samples change from 1a to 2 to 3a. Model 3b adds the other target on the same rows as 3a.\\
+Generation: natural logs. Removal: percentage-point changes in removed/generated.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}{I3: 1a, 2, 3a, 3b, SO$_2$ target, Facilities}
+\tbl{cesd_ols_I3_ladder_SO2_facilities.tex}
+\small Own-target coefficients. Samples change from 1a to 2 to 3a. Model 3b adds the other target on the same rows as 3a.\\
+Linear probability models. Coefficients are percentage-point changes in facility presence.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}{I3: 1a, 2, 3a, 3b, COD target, Emissions / intensity}
+\tbl{cesd_ols_I3_ladder_COD_emissions_intensity.tex}
+\small Own-target coefficients. Samples change from 1a to 2 to 3a. Model 3b adds the other target on the same rows as 3a.\\
+All four outcomes are natural logs. Intensity uses current-price output.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}{I3: 1a, 2, 3a, 3b, COD target, Generation / removal}
+\tbl{cesd_ols_I3_ladder_COD_generation_removal.tex}
+\small Own-target coefficients. Samples change from 1a to 2 to 3a. Model 3b adds the other target on the same rows as 3a.\\
+Generation: natural logs. Removal: percentage-point changes in removed/generated.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}{I3: 1a, 2, 3a, 3b, COD target, Facilities}
+\tbl{cesd_ols_I3_ladder_COD_facilities.tex}
+\small Own-target coefficients. Samples change from 1a to 2 to 3a. Model 3b adds the other target on the same rows as 3a.\\
+Linear probability models. Coefficients are percentage-point changes in facility presence.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. Models 1a--3b are exploratory, without Holm adjustment.}
+\end{frame}
+\begin{frame}[label=cesd-I3-4-emissions_intensity]{I3: 4, CESD Emissions / intensity}
+\densetbl{cesd_ols_I3_4_emissions_intensity.tex}
+\small
+All four outcomes are natural logs. Intensity uses current-price output.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. CESD Holm families: 120 slopes in 4, 80 in 4R.}
+\end{frame}
+\begin{frame}[label=cesd-I3-4-generation_removal]{I3: 4, CESD Generation / removal}
+\densetbl{cesd_ols_I3_4_generation_removal.tex}
+\small
+Generation: natural logs. Removal: percentage-point changes in removed/generated.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. CESD Holm families: 120 slopes in 4, 80 in 4R.}
+\end{frame}
+\begin{frame}[label=cesd-I3-4-facilities]{I3: 4, CESD Facilities}
+\densetbl{cesd_ols_I3_4_facilities.tex}
+\small
+Linear probability models. Coefficients are percentage-point changes in facility presence.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. CESD Holm families: 120 slopes in 4, 80 in 4R.}
+\end{frame}
+\begin{frame}[label=cesd-I3-4R-emissions_intensity]{I3: 4R, CESD Emissions / intensity}
+\tbl{cesd_ols_I3_4R_emissions_intensity.tex}
+\small Same rows as 4. SO$_2$ $\times C$ and COD $\times S$ slopes set to zero.\\
+All four outcomes are natural logs. Intensity uses current-price output.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. CESD Holm families: 120 slopes in 4, 80 in 4R.}
+\end{frame}
+\begin{frame}[label=cesd-I3-4R-generation_removal]{I3: 4R, CESD Generation / removal}
+\tbl{cesd_ols_I3_4R_generation_removal.tex}
+\small Same rows as 4. SO$_2$ $\times C$ and COD $\times S$ slopes set to zero.\\
+Generation: natural logs. Removal: percentage-point changes in removed/generated.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. CESD Holm families: 120 slopes in 4, 80 in 4R.}
+\end{frame}
+\begin{frame}[label=cesd-I3-4R-facilities]{I3: 4R, CESD Facilities}
+\tbl{cesd_ols_I3_4R_facilities.tex}
+\small Same rows as 4. SO$_2$ $\times C$ and COD $\times S$ slopes set to zero.\\
+Linear probability models. Coefficients are percentage-point changes in facility presence.
+\slidefoot{City-clustered SEs in parentheses. * $p<.10$, ** $p<.05$, *** $p<.01$ (raw tests).
+All interactions include $Post$. CESD Holm families: 120 slopes in 4, 80 in 4R.}
+\end{frame}
+\begin{frame}{I3: 4 versus 1b, CESD pooled restrictions}
+\small $\beta_{SC}=\beta_{CS}=0$, $\beta_{SS}=\beta_{SB}$, and $\beta_{CC}=\beta_{CB}$.
+\tbl{cesd_ols_I3_pooledtests.tex}
+\slidefoot{Joint city-clustered Wald tests in model 4. Holm across 20 outcome-definition tests.
+Rejection concerns response restrictions, not causal validity.}
+\end{frame}
+\begin{frame}{I3: 4 and 4R, CESD pretrend tests}
+\tbl{cesd_ols_I3_pre.tex}
+\small 4: all 24 leads. 4 kept: 16 retained leads in the same unrestricted fit.
+4R: 16 leads after the restricted refit. Separate 20-test Holm families.
+\par\smallskip\hyperlink{events-CESD-I3}{\textcolor{rucblue}{All ten outcomes: event-study figures for models 4 and 4R}}
+\slidefoot{2001--2004 leads relative to 2005. All entries are p-values.
+Non-rejection does not establish parallel trends; restrictions can change the fitted paths.}
+\end{frame}
+\begin{frame}{I3: 4 versus 4R, CESD cross-zero restrictions}
+\tbl{cesd_ols_I3_restriction.tex}
+\small Static: average post-policy cross slopes. Dynamic: both cross paths in all eight non-reference years.
+\slidefoot{City-clustered joint Wald tests. Separate 20-test Holm families for static and dynamic restrictions.
+All entries are p-values. Static non-rejection cannot establish zero event paths.}
+\end{frame}
+\begin{frame}{I3: CESD OLS estimation samples}
+\tbl{cesd_ols_I3_sample.tex}
+\small These are model 4 samples. Model 4R and both joint event models use identical rows within each outcome.
+\slidefoot{Samples vary across outcomes. Neither shares/facilities nor generation requires a valid emitted-pollution reading.}
+\end{frame}
+% Source: script 28 coefficients.csv and wald_tests.csv; Holm families span I1/I3.
+\begin{frame}{I3: CESD OLS findings and limits}
+\small
+\begin{itemize}\setlength\itemsep{.8em}
+\item \textbf{Model 4:} no I3 slope survives Holm adjustment in the 120-slope family.
+\item \textbf{Model 4R:} SO$_2$ target $\times B$ predicts lower log SO$_2$ intensity
+($-0.0167$; Holm $p=.047$). No other I3 slope survives in the 80-slope family.
+\item \textbf{Pretrends:} 8/10 full-model and 2/10 restricted-model lead tests reject
+after Holm adjustment. Full-model COD emissions and COD generation do not reject.
+\item \textbf{Cross-zero restrictions:} no static joint rejection survives adjustment;
+4/10 dynamic tests do. A restricted fit is not evidence that the omitted paths are zero.
+\end{itemize}
+\take{The apparent improvement in restricted lead tests is model-dependent.}
+\slidefoot{5\% adjusted threshold. No removal-share or facility slope survives Holm in either static joint model.
+Non-rejection is not proof of parallel trends or no effect.}
+\end{frame}
