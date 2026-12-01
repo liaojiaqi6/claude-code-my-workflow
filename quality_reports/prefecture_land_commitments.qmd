@@ -1,0 +1,193 @@
+---
+title: "Did cities use land to raise revenue or attract industry?"
+subtitle: "Municipal commitments under the Eleventh Five-Year Plan’s SO₂ and COD targets"
+date: "2026-11-29"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+    theme: default
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+library(data.table)
+library(knitr)
+library(ggplot2)
+folder <- "../output/prefecture_work_reports/land_pledges"
+rd <- function(f) fread(file.path(folder,f),encoding="UTF-8")
+d <- rd("coded_panel.csv")
+ledger <- rd("passages.csv")
+b <- rd("estimates_coefficients.csv")
+p <- rd("estimates_pretrends.csv")
+support <- rd("model_support.csv")
+checks <- rd("independent_rule_comparison.csv")
+independent <- rd("independent_readings.csv")
+obs <- rd("observed_land_estimates.csv")
+op <- rd("observed_land_pretests.csv")
+primary <- c("revenue","industrial","industrial_minus_revenue")
+labels <- c(revenue="Raise public funds with land",industrial="Attract industrial investment",
+            industrial_minus_revenue="Industrial minus fiscal pledge",revenue_cash="Explicit land receipts",
+            eligibility="Programme can be coded")
+land_labels <- c(ratio_pp="Multi-province land revenue / budget revenue (pp)",grant_value="Henan grant value (%)",
+                 grant_area="Henan hectares granted (%)",grant_count="Henan number of grants (%)")
+pol <- c(SO2="SO₂", COD="COD")
+nf <- function(x,k=2) formatC(x,format="f",digits=k)
+n <- function(x) format(x,big.mark=",",trim=TRUE)
+ci <- function(l,h,k=2) paste0("[",nf(l,k),", ",nf(h,k),"]")
+effect <- function(x,k=2) paste(nf(x$estimate,k),ci(x$ci_low,x$ci_high,k))
+pv <- function(x) ifelse(x<.001,"< 0.001",nf(x,3))
+pooled <- b[model=="pooled"]
+getb <- function(o,k,s="main") pooled[outcome==o & pollutant==k & sample==s]
+jp <- function(o,k="both",s="main") p[outcome==o & pollutant==k & sample==s,p]
+sm <- support[sample=="main" & outcome %in% primary]
+nr <- sm[outcome=="revenue",city_years]
+nc <- sm[outcome=="revenue",cities]
+ng <- sm[outcome=="revenue",provinces]
+stopifnot(nrow(d)==282*7,!anyDuplicated(d,by=c("city_code_2005","year")),length(nr)==1L,
+  all(sm$city_years==nr), all(sm$cities==nc), all(sm$provinces==ng))
+```
+
+**Tighter SO₂ assignments were associated with more pledges to attract industrial investment through land. The evidence does not establish a shift away from raising revenue.** A 10 percentage point tighter SO₂ target predicted a `r nf(getb("industrial","SO2")$estimate)` percentage point increase in the probability of an industrial pledge (95% interval `r ci(getb("industrial","SO2")$ci_low,getb("industrial","SO2")$ci_high)`). That estimate changes sign in the seven-year balanced panel. Neither pollutant clearly predicted a greater probability of pledging to raise funds with land. For COD, the intervals are wide enough to include meaningful changes in either direction.
+
+Of `r n(sum(d$available))` dated sources in the seven study years, **`r n(sum(d$eligible))` city-year programmes** could be coded for both motives. Of these, **`r sum(d$revenue==1,na.rm=TRUE)`** explicitly proposed using land to raise public funds, **`r sum(d$industrial==1,na.rm=TRUE)`** identified land as a way to attract or site industrial investment, and **`r d[revenue==1 & industrial==1,.N]`** contained both. The stricter estimate of cash-raising intent uses **`r sum(d$revenue_cash==1,na.rm=TRUE)`** programmes with an explicit reference to proceeds or a cash-generating land transaction.
+
+## Did stricter assignments predict a change in commitments?
+
+Each coefficient is the **percentage point change in the probability of announcing the policy** per 10 percentage points of tighter assigned pollution reduction. For example, moving from a 5% to a 15% required cut is one unit. Both assignments enter together. The main comparison covers **`r n(nr)` city-years, `r nc` cities and `r ng` provinces**.
+
+```{r}
+main <- pooled[sample=="main" & outcome %in% c(primary,"revenue_cash")]
+main[,value:=effect(.SD),by=.(outcome,pollutant)]
+wide <- dcast(main,outcome~pollutant,value.var="value")
+order_main <- c("revenue","revenue_cash","industrial","industrial_minus_revenue")
+wide <- wide[match(order_main,outcome)]
+kable(wide[,.(Commitment=unname(labels[outcome]),`SO₂ estimate [95% CI]`=SO2,`COD estimate [95% CI]`=COD)])
+```
+
+The last row directly tests whether tighter assignments shifted the balance between the two stated uses. For each city-year it subtracts the fiscal indicator from the industrial indicator. A positive coefficient represents a relative shift toward industrial recruitment. A city can promise both policies in the same speech.
+
+In the estimation sample, **`r sm[outcome=="industrial",positives]` programmes from `r sm[outcome=="industrial",positive_cities]` cities** mentioned an industrial pledge. Its raw frequency changed from `r nf(sm[outcome=="industrial",pre_rate],1)`% before the plan to `r nf(sm[outcome=="industrial",post_rate],1)`% afterward. Explicit fiscal pledges fell from `r nf(sm[outcome=="revenue",pre_rate],1)`% to `r nf(sm[outcome=="revenue",post_rate],1)`%. That decline describes the sample as a whole. The fiscal regression asks whether it differed systematically with the assigned target, and its estimates are imprecise.
+
+We compare **2003–2005 with 2007–2010**, omitting 2006 as the allocation transition. The regressions compare cities within the same province and year and absorb persistent city differences. Each city must have at least one usable annual programme in both periods, and a province-year must contain another comparison city. Confidence intervals use province-clustered standard errors with a *t* reference. The treatment is the assigned reduction for the plan period. Some assignments allowed emissions to grow. The coefficients do not measure actual pollution abatement. [Estimation script](../scripts/R/prefecture_land_commitments.R)
+
+## What the commitments mean in the original speeches
+
+| Programme | What the city said | Coding decision |
+|---|---|---|
+| Zhangzhou, 2003 | The city proposed releasing land for listing or auction in limited batches to increase fiscal proceeds. A separate industrial-zone passage paired land development with bringing in projects. | Both fiscal and industrial. The fiscal instrument was the **timing and quantity of offers**. [Full speech](../output/prefecture_work_reports/priority_2003/round2/coastal_west/3506_peoples_report.txt) |
+| Huizhou, 2004 | Huizhou proposed preparing land in eastern and western Daya Bay so downstream petrochemical projects could locate there. | Industrial. The text names the sites, the sector, and the intended investment. [Passage ledger](../output/prefecture_work_reports/land_pledges/passages.csv) |
+| Jingzhou, 2003 | Jingzhou offered investors preferential land prices and fees. The beneficiaries spanned several sectors. | Investor support in the broad measure. The promise leaves the industrial beneficiary unspecified. [Full speech](../output/prefecture_work_reports/priority_2003/round2/central_west/4210_2003_people_report.txt) |
+| Jiujiang, 2003 | The published abstract linked sale timing, quantity, and tender or auction procedures to a planned increase in land proceeds. | Explicit fiscal evidence. The abstract supplies the positive observation for a sensitivity check. It cannot establish silence on other policies. [Published abstract](../output/prefecture_work_reports/priority_2003/round2/north_south/3604_2003_published_abstract.txt) |
+
+Fiscal commitments require a stated link between public land and raising municipal funds. The cash measure further requires a land sale, lease, collection of proceeds, or identifiable operating receipts. Borrowing against reserves alone, reporting last year’s receipts, or earmarking existing receipts does not establish an intention to raise new land revenue. The broad fiscal measure also records sale and reserve policies whose stated purpose is unclear.
+
+Industrial commitments require an identifiable industrial sector, project or park, a land instrument such as a site, quota, prepared parcel, or preferential price, and wording connecting the instrument to new investment or siting. Construction of ready-built premises, support for incumbents, and investor incentives of uncertain sector can enter the broader measure. A general recruitment pledge is insufficient on its own. The reports identify the city’s declared policy, and rarely identify which firm received a parcel or whether it came from outside the city.
+
+## Timing, uncertainty and alternative definitions
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-alt: "Annual change in the probability of each land pledge relative to 2005, by pollutant, with 95 percent confidence intervals."
+es <- copy(b[model=="event" & sample=="main" & outcome %in% c("revenue","industrial")])
+ref <- unique(es[,.(outcome,pollutant)])[, `:=`(event_year=2005L,estimate=0,ci_low=0,ci_high=0)]
+es <- rbind(es,ref,fill=TRUE)
+es[, outcome:=factor(labels[outcome],levels=labels[c("revenue","industrial")])]
+es[, pollutant:=factor(pol[pollutant],levels=pol)]
+ggplot(es,aes(event_year,estimate))+
+  geom_hline(yintercept=0,colour="grey50")+geom_vline(xintercept=2006,linetype=2,colour="grey75")+
+  geom_linerange(aes(ymin=ci_low,ymax=ci_high),colour="#285b70",linewidth=.65)+
+  geom_point(aes(shape=event_year==2005),colour="#244e62",size=2.2)+
+  scale_shape_manual(values=c("FALSE"=16,"TRUE"=1),guide="none")+
+  scale_x_continuous(breaks=c(2003:2005,2007:2010),labels=c("03","04","05","07","08","09","10"))+
+  facet_grid(outcome~pollutant,scales="free_y")+
+  labs(x="Programme year (2006 omitted)",y="Change in pledge probability (percentage points)")+
+  theme_minimal(base_size=12)+theme(panel.grid.minor=element_blank(),panel.grid.major.x=element_blank(),
+                                    strip.text=element_text(face="bold"))
+```
+
+```{r}
+pre <- dcast(p[sample=="main" & outcome %in% primary],outcome~pollutant,value.var="p")
+kable(pre[,.(Outcome=unname(labels[outcome]),`2003/04 SO₂ leads, p`=pv(SO2),
+             `2003/04 COD leads, p`=pv(COD),`All four leads, p`=pv(both))])
+```
+
+Each point compares the assignment-related difference in that year with the difference already present in 2005. Two pre-policy years provide limited power. Sparse industrial pledges and a few cities with unusual assignments can influence a slope even when most cities record a zero. Change in report availability is itself a separate outcome, estimated on the full eligible roster.
+
+The delete-one-province jackknife interval for SO₂ and industrial pledges excludes zero (*p* = `r pv(getb("industrial","SO2")$jk_p)`). It becomes `r effect(getb("industrial","SO2","baseline_adjusted"))` after allowing baseline industrial structure and income to predict annual changes, and `r effect(getb("industrial","SO2","balanced"))` among the cities with usable programmes in all seven years. Zhangzhou’s 2003, Fangchenggang’s 2003 and Huizhou’s 2004 programmes were influential pre-policy observations. Each city had room to increase SO₂ emissions under its assignment. As a post-estimation influence check, omitting all observations from those three cities reduces the estimate to **+0.09 points** (95% interval [−0.93, +1.11]). The joint industrial pretrend test gives *p* = `r pv(jp("industrial"))`. For fiscal pledges, the COD pretrend test rejects (*p* `r if(jp("revenue","COD")<.001) "< 0.001" else paste("=",pv(jp("revenue","COD")))`), weakening a causal reading of the fiscal comparison. [City-year influence and contributions](../output/prefecture_work_reports/land_pledges/model_city_year_contributions.csv) · [Three-city omission check](../output/prefecture_work_reports/land_pledges/model_influential_city_omissions.csv)
+
+<details><summary>Alternative samples, coding rules and uncertainty</summary>
+
+```{r}
+spec <- c(main="Main comparison",broad="Broad instruments",two_each="At least two years on each side",
+          balanced="All seven years",middle_targets="Middle 80% of both assignments",
+          baseline_adjusted="2005 industry share and income × year",clear_horizon="Exclude mixed-horizon sections",
+          positive_supplement="Include explicit positives from partial sources",rules_only="Text rules before passage review",
+          existing_geography="Stable pre-existing geography")
+rob <- copy(pooled[outcome %in% c("revenue","industrial") & sample %in% names(spec)])
+rob[,value:=effect(.SD),by=.(outcome,sample,pollutant)]
+rob <- dcast(rob,outcome+sample+city_years~pollutant,value.var="value")
+rob[, `:=`(outcome=factor(outcome,levels=primary),sample=factor(sample,levels=names(spec)))]
+setorder(rob,outcome,sample)
+kable(rob[,.(Outcome=unname(labels[as.character(outcome)]),Comparison=unname(spec[as.character(sample)]),
+             `City-years`=n(city_years),`SO₂ [95% CI]`=SO2,`COD [95% CI]`=COD)])
+```
+
+The positive-only sensitivity admits explicitly stated motives from partial sources. Its selection depends on the policy being mentioned. The broad specifications capture a different set of instruments. The trimmed estimates use both assignments’ 10th and 90th percentiles on the original 282-city roster. [Full estimates, including delete-province intervals](../output/prefecture_work_reports/land_pledges/estimates_coefficients.csv) · [Province influence](../output/prefecture_work_reports/land_pledges/model_province_dose_support.csv)
+
+</details>
+
+## Did independently recorded land grants change?
+
+These estimates use the same seven years and both pollution assignments. The multi-province series measures land transfer revenue as a share of budget revenue. Henan’s original yearbooks independently record the nominal grant value, hectares and number of completed grants across all uses. The first comparison uses all available land records. Requiring a usable speech gives a separate check on report selection.
+
+```{r}
+ow <- copy(obs)
+ow[,cell:=effect(.SD,1),by=.(outcome,sample,pollutant)]
+ow <- dcast(ow,outcome+sample+cities+city_years~pollutant,value.var="cell")
+ow[, outcome:=factor(outcome,levels=names(land_labels))]
+setorder(ow,sample,outcome)
+kable(ow[,.(Outcome=unname(land_labels[as.character(outcome)]),Sample=ifelse(sample=="all_land","Full land series","Usable speech"),
+            Cities=cities,`City-years`=n(city_years),`SO₂ [95% CI]`=SO2,`COD [95% CI]`=COD)])
+```
+
+Across `r obs[outcome=="ratio_pp" & sample=="all_land" & pollutant=="SO2",cities]` cities, the estimated change in land revenue relative to budget revenue was `r effect(obs[outcome=="ratio_pp" & sample=="all_land" & pollutant=="SO2"])` percentage points for SO₂ and `r effect(obs[outcome=="ratio_pp" & sample=="all_land" & pollutant=="COD"])` for COD. Neither interval establishes an increase. In Henan, a tighter COD assignment was associated with **`r nf(abs(obs[outcome=="grant_count" & sample=="all_land" & pollutant=="COD",estimate]),1)`% fewer completed grants** (95% interval `r ci(obs[outcome=="grant_count" & sample=="all_land" & pollutant=="COD",ci_low],obs[outcome=="grant_count" & sample=="all_land" & pollutant=="COD",ci_high],1)`%). The estimates for total hectares and grant value have wide intervals. Fewer transactions could also reflect changes in parcel size or composition. These data cannot identify a change in industrial recruitment.
+
+National estimates include city and province-by-year fixed effects and province-clustered uncertainty. Henan estimates include city and year fixed effects and city-clustered uncertainty, with 17 cities in the full land series. The national fiscal ratio can also change through its budget denominator and its published series includes interpolation. Henan’s area and value cover all uses. The project’s parcel data cover completed transactions much better after 2006. A direct pre/post test of industrial land offered, listing prices, or investor take-up still requires comparable pre-policy records by use. [Land definitions and comparability checks](prefecture_land_yearbook_feasibility.html) · [Post-2006 industrial contract analysis](prefecture_land_contract_estimates_2007_2010.html) · [Observed-land pretrend tests](../output/prefecture_work_reports/land_pledges/observed_land_pretests.csv)
+
+## Coverage and validation
+
+```{r}
+cov <- d[,.(Sources=sum(available),`Usable programmes`=sum(eligible),
+            `Fiscal pledges`=sum(revenue,na.rm=TRUE),`Explicit receipts`=sum(revenue_cash,na.rm=TRUE),
+            `Industrial pledges`=sum(industrial,na.rm=TRUE),Both=sum(revenue==1 & industrial==1,na.rm=TRUE)),by=year]
+setorder(cov,year)
+kable(cov,col.names=c("Year","Sources","Usable programmes","Fiscal pledges","Explicit receipts","Industrial pledges","Both"))
+```
+
+We used the programme year and verified file hashes against the frozen speech archive. To support a zero, the source needed an identifiable annual agenda and evidence that it extended to the conclusion, or a direct reading establishing the usable agenda. Zero means the coding found no qualifying pledge in that text. Missing documents and uncertain agendas are left blank. A municipal-establishment committee report in the 2003 Chongzuo file failed the speaker and horizon checks.
+
+Two searches identified candidate passages. One applied rules to individual sentences. Another searched more broadly across nearby clauses and paragraphs and checked the Chinese text for the instrument, purpose, time horizon and beneficiary. Every strict sentence-rule hit was reviewed. The adjudication ledger also records passages downgraded or rejected. Source offsets refer to the normalized text with whitespace removed. A separate reading of five randomly selected reports per year provided a check on what the search could miss.
+
+```{r}
+qa <- checks[selection=="year-stratified random" & outcome %in% c("rev_strict","ind_strict")]
+qab <- qa[,.(`Positive on independent reading`=sum(manual==1,na.rm=TRUE),
+             `Also detected by rules`=sum(manual==1 & rule==1,na.rm=TRUE),
+             `Missed or no rule-eligible agenda`=sum(manual==1 & (is.na(rule)|rule==0),na.rm=TRUE)),by=outcome]
+kable(qab[,outcome:=ifelse(outcome=="rev_strict","Raise public funds","Attract industrial investment")],
+      col.names=c("Strict outcome","Positive on independent reading","Also detected by rules","Missed or lacked rule coverage"))
+```
+
+The comparison is against the frozen sentence rules, before applying the manual readings. The random sample contains few affirmative statements, especially about industry. Manual additions improve coverage, but the number of remaining missed pledges is unknown. We retain the exact text supporting each recorded positive. Future work can extend those readings without turning a missing source into a zero.
+
+## Data and reproduction
+
+- [City-year panel](../output/prefecture_work_reports/land_pledges/coded_panel.csv) · [Chinese passages, source locators and decisions](../output/prefecture_work_reports/land_pledges/passages.csv) · [Dated source manifest](../output/prefecture_work_reports/target_coding/source_manifest.csv)
+- [Independent readings](../output/prefecture_work_reports/land_pledges/independent_readings.csv) · [Passage adjudications](../scripts/work_reports/land_strict_review.csv) · [Fiscal supplements](../scripts/work_reports/land_revenue_supplements.csv) · [Industrial supplements](../scripts/work_reports/land_industrial_supplements.csv)
+- [Pledge regressions](../output/prefecture_work_reports/land_pledges/estimates_coefficients.csv) · [Observations and positive counts by model](../output/prefecture_work_reports/land_pledges/model_support.csv) · [Independent land outcomes](../output/prefecture_work_reports/land_pledges/observed_land_estimates.csv)
+- From the project root, run the [panel builder](../scripts/work_reports/build_land_panel.py), [reading audit](../scripts/work_reports/audit_land_pledges.py), [pledge estimator](../scripts/R/prefecture_land_commitments.R) and [observed-land estimator](../scripts/R/prefecture_pledges_observed_land.R), then render the [Quarto source](prefecture_land_commitments.qmd).

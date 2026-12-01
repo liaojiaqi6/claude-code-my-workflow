@@ -1,0 +1,184 @@
+---
+title: "Did stricter pollution targets change cities’ growth ambitions?"
+subtitle: "Annual GDP and fiscal revenue targets in prefectural government work reports"
+date: "2026-11-29"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    embed-resources: true
+    fig-width: 9
+    fig-height: 5
+    theme: default
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+library(data.table)
+library(knitr)
+library(ggplot2)
+folder <- "../output/prefecture_work_reports/target_coding"
+read_result <- function(name) fread(file.path(folder,name),encoding="UTF-8")
+b <- read_result("estimates_coefficients.csv")
+p <- read_result("estimates_pretrends.csv")
+d <- read_result("coded_panel.csv")
+audit <- read_result("audit_comparison.csv")
+evidence <- read_result("passages.csv")
+support <- read_result("model_province_dose_support.csv")
+primary <- c("gdp","fiscal_consistent")
+titles <- c(gdp="GDP growth",fiscal_consistent="Local fiscal revenue growth",
+            fiscal_local="Explicit local fiscal revenue",fiscal_budget="General-budget revenue",
+            fiscal_total="Total fiscal revenue",fiscal_generic="Unspecified fiscal revenue",
+            report_available="Source available",gdp_coded="GDP rate coded",fiscal_coded="Local fiscal rate coded")
+labels <- c(SO2="SO₂",COD="COD")
+f <- function(x,n=2) formatC(x,format="f",digits=n)
+num <- function(x) format(x,big.mark=",",trim=TRUE)
+pv <- function(x) ifelse(x<.001,"< 0.001",f(x,3))
+ci <- function(lo,hi,n=2) paste0("[",f(lo,n),", ",f(hi,n),"]")
+est <- function(dt) paste0(f(dt$estimate)," ",ci(dt$ci_low,dt$ci_high))
+main <- b[model=="pooled" & sample=="main"]
+getb <- function(o,k) main[outcome==o & pollutant==k]
+gd <- getb("gdp","COD")
+gs <- getb("gdp","SO2")
+fd <- getb("fiscal_consistent","COD")
+fs <- getb("fiscal_consistent","SO2")
+pt <- function(o,k="both") pv(p[sample=="main" & outcome==o & pollutant==k,p])
+stopifnot(nrow(gd)==1L,nrow(fs)==1L,nrow(d)==282*7,!anyDuplicated(d,by=c("city_code_2005","year")))
+```
+
+**Cities assigned tighter COD cuts subsequently announced lower GDP growth targets.** A 10 percentage point tighter COD assignment was associated with a **`r f(abs(gd$estimate))` percentage point lower annual GDP target** after 2006, holding the SO₂ assignment fixed (95% confidence interval `r ci(gd$ci_low,gd$ci_high)`). The GDP association for SO₂ was smaller. Tighter SO₂ assignments also predicted lower announced local fiscal revenue growth. For COD, fiscal targets already showed different pre-policy trends (*p* = `r pt("fiscal_consistent","COD")`), and the main fiscal interval includes zero.
+
+These estimates concern the growth rates announced in each year’s work programme. They cannot establish how much GDP grew, how much revenue cities collected, or what officials privately prioritized.
+
+## Main estimates
+
+Each coefficient measures the change in the annual economic target, in percentage points, associated with a 10 percentage point tighter assigned pollution reduction. For example, a move from a 5% to a 15% required COD cut is one unit of exposure. Both pollutant assignments enter the same regression.
+
+```{r}
+tab <- main[outcome %in% primary]
+knitr::kable(tab[,.(Outcome=unname(titles[outcome]),Assignment=unname(labels[pollutant]),
+                    Estimate=f(estimate,3),`95% CI`=ci(ci_low,ci_high,3),
+                    `Delete-province 95% CI`=ci(jk_low,jk_high,3),
+                    `City-years`=num(city_years),Cities=cities,Provinces=provinces)])
+```
+
+The first interval uses province-clustered standard errors and a *t* reference with the number of contributing provinces minus one degrees of freedom. The second uses the dispersion of estimates after omitting each province in turn. Under both methods, the GDP estimates and the SO₂ fiscal estimate are below zero, while the interval for the COD fiscal estimate spans zero. For fiscal revenue, the SO₂ point estimate is `r f(fs$estimate)` and the COD estimate is `r f(fd$estimate)`.
+
+We compare each city’s annual targets in **2003–2005** with its targets in **2007–2010**. City fixed effects absorb persistent differences across cities. Province-by-year fixed effects absorb shocks shared within each province in a given year. Each contributing city has a coded target on both sides of the policy. The State Council approved the provincial allocations in August 2006, after many annual speeches, and instructed provinces to assign targets locally. We omit the 2006 programme. The regressions use the signed assignments. A negative reduction target permitted emissions to increase. [State Council allocation](https://www.mee.gov.cn/zcwj/gwywj/201811/t20181129_676412.shtml)
+
+## Did the differences emerge after 2006?
+
+The figure estimates a separate association for each year relative to **2005**, holding the other pollutant’s assignment fixed. A negative point means that the tighter-target city’s announced economic target fell relative to the within-province comparison and the 2005 gap. Lines show 95% province-clustered intervals.
+
+```{r}
+#| fig-alt: "Four panels show changes in GDP and local fiscal revenue targets per ten percentage points of tighter SO2 or COD assignment, relative to 2005, with 95 percent confidence intervals."
+events <- copy(b[model=="event" & sample=="main" & outcome %in% primary])
+refs <- unique(events[,.(outcome,pollutant)])[, `:=`(event_year=2005L,estimate=0,ci_low=0,ci_high=0)]
+events <- rbind(events,refs,fill=TRUE)
+events[, outcome := factor(titles[outcome],levels=titles[primary])]
+events[, pollutant := factor(labels[pollutant],levels=labels)]
+ggplot(events,aes(event_year,estimate)) +
+  geom_hline(yintercept=0,color="grey55") + geom_vline(xintercept=2006,linetype="dashed",color="grey72") +
+  geom_linerange(aes(ymin=ci_low,ymax=ci_high),color="#246678",linewidth=.7) +
+  geom_point(aes(shape=event_year==2005),color="#164e60",size=2.3) +
+  scale_shape_manual(values=c("FALSE"=16,"TRUE"=1),guide="none") +
+  scale_x_continuous(breaks=c(2003:2005,2007:2010),labels=c("03","04","05","07","08","09","10")) +
+  facet_grid(outcome~pollutant,scales="free_y") +
+  labs(x="Programme year (2006 omitted)",y="Change in announced target (percentage points)") +
+  theme_minimal(base_size=12) + theme(panel.grid.minor=element_blank(),panel.grid.major.x=element_blank(),
+                                       strip.text=element_text(face="bold"),panel.spacing=grid::unit(1,"lines"))
+```
+
+```{r}
+pre <- dcast(p[sample=="main" & outcome %in% primary],outcome~pollutant,value.var="p")
+kable(pre[,.(Outcome=unname(titles[outcome]),`SO₂ leads`=pv(SO2),`COD leads`=pv(COD),`All four leads`=pv(both))])
+```
+
+The tests ask whether the 2003 and 2004 coefficients equal zero relative to 2005. For fiscal targets, the COD-specific test rejects at 5%. The four-coefficient fiscal test gives *p* = `r pt("fiscal_consistent")` in the main sample and *p* = `r pv(p[sample=="rules_only" & outcome=="fiscal_consistent" & pollutant=="both",p])` using only rule-extracted targets from screened speeches. The joint GDP test gives *p* = `r pt("gdp")`. Two pre-policy contrasts provide limited power. Quotas reflect local conditions, and city-specific shocks can persist after province-by-year adjustment. These limits matter for a causal interpretation.
+
+## Which results survive changes in the sample?
+
+```{r}
+specs <- c(main="Main comparison",rules_only="Text rules on screened speeches",
+           two_coded_each="At least two coded years on each side",candidate_balanced="Source in all seven years",
+           coded_balanced="Same target series coded in all seven years",middle_targets="Central 80% of both assignments",
+           baseline_adjusted="2005 industrial structure and income × year")
+pool <- b[model=="pooled" & outcome %in% primary & sample %in% names(specs)]
+pool[, cell := est(.SD),by=.(outcome,sample,pollutant)]
+wide <- dcast(pool, outcome+sample+city_years+cities~pollutant,value.var="cell")
+wide[, `:=`(outcome=factor(outcome,levels=primary),sample=factor(sample,levels=names(specs)))]
+setorder(wide,outcome,sample)
+kable(wide[,.(Outcome=unname(titles[as.character(outcome)]),Comparison=unname(specs[as.character(sample)]),
+               `City-years`=num(city_years),Cities=cities,`SO₂ estimate [95% CI]`=SO2,`COD estimate [95% CI]`=COD)])
+```
+
+Some cities were permitted large emissions increases. Restricting both assignments to the 10th–90th percentiles of the original roster leaves both GDP estimates negative, with intervals spanning zero. When cities with different 2005 secondary-industry shares and GDP per capita are allowed different annual paths, the COD–GDP association persists and the SO₂–GDP interval spans zero. The SO₂ fiscal estimates remain negative across the displayed comparisons. Balance restrictions change which cities identify the estimates.
+
+```{r}
+province_share <- function(o,k,province_id) support[outcome==o & pollutant==k & province==province_id,share]*100
+omit <- read_result("model_province_omissions.csv")
+```
+
+**Provincial influence matters.** Sichuan accounts for `r f(province_share("gdp","COD",51),0)`% of the residual variation identifying the GDP–COD coefficient and `r f(province_share("fiscal_consistent","COD",51),0)`% for fiscal revenue. Omitting Sichuan gives a GDP–COD estimate of `r f(omit[omitted_province==51 & outcome=="gdp" & term=="post:cod_dose",estimate])` points. Guangdong and Fujian together supply `r f(sum(support[outcome=="fiscal_consistent" & pollutant=="SO2" & province %in% c(44,35),share])*100,0)`% of the residual variation behind the fiscal SO₂ estimate. These shares account for the other pollutant, fixed effects, and regression weights. [Variation by province](../output/prefecture_work_reports/target_coding/model_province_dose_support.csv) · [Leave-one-province estimates](../output/prefecture_work_reports/target_coding/model_province_omissions.csv)
+
+### How fiscal definitions affect the comparison
+
+The primary fiscal estimate combines two named series, **local fiscal revenue** (地方财政收入) and **general-budget revenue** (一般预算收入). Each city is compared across years within the same revenue definition. The pooled model includes city-by-definition and definition-by-year fixed effects alongside province-by-year effects. If a city reports both measures in a year, their weights sum to one. We also estimated each published label separately. Generic fiscal revenue and total fiscal revenue can include different receipts and belong to separate comparisons.
+
+```{r}
+series_tab <- copy(main[outcome %in% c("fiscal_local","fiscal_budget","fiscal_total","fiscal_generic")])
+series_tab[,column:=est(.SD),by=.(outcome,pollutant)]
+series_wide <- dcast(series_tab,outcome+cities+provinces+city_years~pollutant,value.var="column")
+kable(series_wide[,.(`Fiscal series`=unname(titles[outcome]),Cities=cities,Provinces=provinces,`City-years`=num(city_years),
+                    `SO₂ estimate [95% CI]`=SO2,`COD estimate [95% CI]`=COD)])
+```
+
+The negative SO₂ association is visible in general-budget revenue targets. Speeches that explicitly say “local fiscal revenue” without naming the general budget yield an estimate close to zero on a smaller sample from five provinces. The estimate for total fiscal revenue even changes sign. Since each label has its own city sample and accounting scope, the main fiscal result should be read as evidence about comparable local budget targets.
+
+## What we could read
+
+```{r}
+coverage <- d[,.(Roster=.N,Sources=sum(available),GDP=sum(is.finite(gdp)),
+                 `Comparable local fiscal`=sum(is.finite(fiscal_local)|is.finite(fiscal_budget))),by=year]
+kable(rbind(coverage[,year:=as.character(year)],coverage[,c(list(year="All"),lapply(.SD,sum)),.SDcols=-"year"]),
+      col.names=c("Programme year","Eligible cities or city-years","Sources","GDP rate","Local fiscal rate"))
+```
+
+The roster contains 282 cities with both assigned targets. Source dates refer to the year the speech’s programme covers. We checked file hashes, reassigned speeches with clear programme dates, and screened out county speeches and municipal congress standing-committee reports. Three dated 2003 abstracts for Nanjing, Jiujiang and Kunming contribute explicit numbers. Missing reports, unreadable passages and unstated numerical targets remain missing. The regression samples are smaller because each city and fiscal series must span both periods and have a within-province comparison.
+
+For GDP, the code seeks the prospective citywide headline rate. For fiscal revenue, it retains the named budget scope and excludes comparisons to last year’s proposed budget from the primary rates. A goal of “around 12%” or “at least 12%” enters as the printed benchmark of 12, with the qualifier preserved. A separately named stretch goal is recorded when identified. Unresolved ranges, historical achievements, and average annual goals for a five-year term do not supply point observations. The data measure announced benchmarks, including approximate targets and floors.
+
+For example, Zhengzhou’s 2007 work programme promises 13% GDP growth and 15% growth in local fiscal revenue. Tianshui’s 2003 speech sets 9% GDP growth and a separate 10% stretch goal. Its general-budget revenue target is 9.5% on a comparable basis. [Zhengzhou pilot with source locations](../output/prefecture_work_reports/manual_pilot.csv) · [Tianshui speech](../output/prefecture_work_reports/priority_2003/round2/central_west/6205_2003.txt)
+
+### Checks against the Chinese text
+
+We drew six screened reports per year before inspecting the estimates, for 42 reports. A separate reading of each target passage checked the GDP rate and the two local fiscal definitions against the extraction rules. The table gives the comparison **before** directly transcribed additions. Separate spot checks evaluated 70 accepted GDP passages and 45 accepted fiscal passages. They checked agreement with the available transcription. An OCR error in that transcription could still affect a coded rate.
+
+```{r}
+audit_tab <- audit[,.(`Rates found by reading`=sum(!is.na(manual)),`Agreed rate`=sum(comparison=="agree"),
+                       `Missed by rules`=sum(comparison=="missed"),`Different rate`=sum(comparison=="different rate"),
+                       `Extra coded rate`=sum(comparison=="extra coded")),by=series]
+kable(audit_tab[,series:=unname(titles[series])],col.names=c("Outcome","Rates found by reading","Agreed rate","Missed by rules","Different rate","Extra coded rate"))
+```
+
+We added directly verified figures missed by the rules and retained their passages. In the full roster, assignment can predict availability or the probability of coding an annual target. The table below uses a separate 0/100 outcome for each event. Its coefficients are percentage point changes in coverage. Selective availability was already visible before the policy, especially across COD target quartiles. A noisy change in coding coverage cannot establish that missing speeches would yield the same economic results. [Earlier coverage audit](prefecture_work_report_coverage.html)
+
+```{r}
+sel <- copy(main[outcome %in% c("report_available","gdp_coded","fiscal_coded")])
+sel[,column:=est(.SD),by=.(outcome,pollutant)]
+sw <- dcast(sel,outcome~pollutant,value.var="column")
+kable(sw[,.(Coverage=unname(titles[outcome]),`SO₂ estimate [95% CI]`=SO2,`COD estimate [95% CI]`=COD)])
+```
+
+## Data and reproduction
+
+The panel includes every eligible city-year in the seven-year comparison, with empty cells for unavailable targets. The passage ledger records accepted numbers, qualifiers, fiscal scope, source and coding method, and includes unresolved candidates for further review. The source manifest identifies the local file or member of the frozen TXT archive.
+
+- [Coded city-year panel](../output/prefecture_work_reports/target_coding/coded_panel.csv) · [Passage-level evidence](../output/prefecture_work_reports/target_coding/passages.csv) · [Source manifest](../output/prefecture_work_reports/target_coding/source_manifest.csv)
+- [42-report comparison](../output/prefecture_work_reports/target_coding/audit_comparison.csv) · [GDP passage checks](../output/prefecture_work_reports/target_coding/gdp_passage_validation.csv) · [Fiscal passage checks](../output/prefecture_work_reports/target_coding/fiscal_passage_spotcheck.csv)
+- [All estimates and confidence intervals](../output/prefecture_work_reports/target_coding/estimates_coefficients.csv) · [Pre-policy tests](../output/prefecture_work_reports/target_coding/estimates_pretrends.csv) · [Model support](../output/prefecture_work_reports/target_coding/model_support.csv)
+- Run the [coding script](../scripts/work_reports/code_announced_targets.py), the [sample check](../scripts/work_reports/audit_announced_targets.py), and the [R estimator](../scripts/R/prefecture_announced_targets.R) in that order from the project root. Render this [Quarto source](prefecture_announced_targets.qmd) to reproduce the HTML.

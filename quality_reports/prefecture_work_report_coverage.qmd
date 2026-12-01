@@ -1,0 +1,220 @@
+---
+title: "What cities promised under the pollution targets"
+subtitle: "Coverage of prefectural government work reports and their link to land finance, 2002–2010"
+date: "2026-11-28"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+    theme: default
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+library(data.table)
+library(knitr)
+base <- "../output/prefecture_work_reports"
+read_table <- function(name) fread(file.path(base, name), encoding = "UTF-8")
+annual <- read_table("annual_coverage.csv")
+all_city <- annual[sample == "all assigned cities"]
+henan <- annual[sample == "Henan land panel"]
+support <- read_table("city_support.csv")
+sel <- read_table("target_selection.csv")
+slopes <- read_table("availability_slopes.csv")
+panel <- read_table("report_land_panel.csv")
+inv <- read_table("screened_inventory.csv")
+receipts <- read_table("recovered/manifest.csv")
+queue <- read_table("collection_queue.csv")
+search03 <- read_table("priority_2003/collection_status.csv")
+docs03 <- read_table("priority_2003/manifest.csv")
+round2 <- read_table("priority_2003/round2/collection_results.csv")
+main_years <- c(2003:2005, 2007:2010)
+fmt <- function(n) format(n, big.mark = ",", trim = TRUE)
+pct <- function(n, d) sprintf("%.1f%%", 100 * n/d)
+```
+
+[2003 collection results for the 26 priority cities](#early-collection)
+
+**Start with 2003–2005 and 2007–2010.** Across the 282 cities with both assigned targets, `r support[n_pre0305 >= 2 & n_post >= 2, .N]` have candidate reports in at least two years on each side. The strongest immediate test is in Henan, where the yearbooks independently record land grants for all 17 prefectures. The reports supply the public commitments. The yearbooks show what happened to granted area and grant revenue. A national 2002 collection can wait. [City-year data with land outcomes](../output/prefecture_work_reports/report_land_panel.csv)
+
+## Did cities lower their growth targets or change how they pursued them? {#research-question}
+
+Two cities can promise the same pollution cut and make different economic choices. One can restrict new polluting projects. Another can keep courting industrial investors and promise wastewater treatment or factory retrofits. A city can also use land for different fiscal purposes. In 2003, Zhangzhou proposed limiting how much land it listed or auctioned in each batch to raise proceeds. Jingzhou proposed preferential land prices and fees to attract firms and described industrialization as a source of local revenue. Both policies were available before the Eleventh Five-Year Plan. We can test whether cities changed their use of them as pollution obligations tightened. [Zhangzhou’s 2003 programme](../output/prefecture_work_reports/priority_2003/round2/coastal_west/3506_peoples_report.txt) · [Jingzhou’s 2003 programme](../output/prefecture_work_reports/priority_2003/round2/central_west/4210_2003_people_report.txt)
+
+| Question | What to record | What we can learn |
+|---|---|---|
+| Did mayors revise economic ambitions? | Record annual GDP and fiscal revenue growth targets separately, retaining the fiscal definition. For SO₂ and COD, record whether the mayor announced an annual cut and its size when stated. | A decline in comparable GDP or fiscal targets as pollution obligations tighten would show a change in public priorities. Use confidence intervals to assess how large a revision the data allow. |
+| How did mayors propose to meet competing goals? | Code specific forward-looking pledges on project entry or closure, factory retrofits, public treatment infrastructure, industrial land concessions, and the timing or volume of land sales. Preserve the named industry, land use and payer when the speech identifies them. | We can see whether cities preserved growth targets while changing what they asked firms to do, what they undertook to finance, or how they proposed to raise revenue. A city can choose several measures in the same year. |
+| Did land grants change under the same pressure? | Compare independently recorded hectares, number of grants and total consideration across Henan’s 17 prefectures. In the main years, `r henan[year %in% main_years, sum(available)]` of 119 city-years also have a report candidate. | Hectares and consideration can move in opposite directions. The yearbooks measure completed grants across all land uses. Establishing changes in industrial listings would require offer-level data with comparable pre-policy coverage. |
+
+Start with annual GDP and fiscal targets and the presence of an annual commitment for each pollutant. Then test whether cities with a larger industrial tax base before 2005 responded differently. For example, if those cities maintained ambitious GDP targets while increasingly promising both pollution treatment and continued industrial recruitment, that pattern would support the idea that they sought to protect future tax receipts. Independent growth, revenue and land records can show whether outcomes moved alongside those commitments. The national coding is prospective research. The hand-coded pilot currently covers three Zhengzhou reports. [Pilot passages](../output/prefecture_work_reports/manual_pilot.csv) · [Estimation and coverage checks](#how-to-estimate-the-government-response)
+
+## What the reports can measure
+
+Zhengzhou’s **2007** report promised **13% GDP growth**, **15% local fiscal revenue growth**, a **4.2% SO₂ cut** and a **4.0% COD cut**. Its review of **2006**, in the same document, claimed reductions of 3.3% and 1.7%, respectively. Counting both passages as 2007 commitments would put the wrong numbers on both pollutants. [Coded passages with text offsets](../output/prefecture_work_reports/manual_pilot.csv)
+
+| Zhengzhou report | Annual GDP growth goal | Annual fiscal revenue growth goal | Annual environmental goal identified in the pilot |
+|---|---:|---|---|
+| 2005 | 13% | Local fiscal revenue +14% | Grade II or better ambient air on at least 75% of urban days |
+| 2007 | 13% | Local fiscal revenue +15% | SO₂ −4.2%, COD −4.0% |
+| 2010 | 13% | Total local fiscal revenue +11%, general-budget revenue +14% | SO₂ −3.36%, COD −3.87% |
+
+The city kept its stated GDP growth goal at 13% across these three reports while announcing numerical pollution cuts in the two later excerpts. The 2005 air-quality goal measures ambient conditions. Its presence says nothing about whether the city promised a specific reduction for either pollutant elsewhere. The 2010 report also uses a different fiscal revenue label. These entries illustrate what a reader can verify before comparing cities. [All 16 pilot entries](../output/prefecture_work_reports/manual_pilot.csv)
+
+## How much of the sample is available?
+
+The project roster has 287 prefectures. Five lack a complete pair of targets, leaving 282 eligible cities and 2,538 possible report-years. We matched the city name against its four-digit 2005 code and the distributor’s six-digit code. The single name bridge is Simao to Pu’er. Some early city-years refer to later-formed units and carry a geography flag in the panel. [Roster](../output/prefecture_so2_cod/preflight/tables/city_samples.csv) · [Yunnan legislature on the name change](https://www.ynrd.gov.cn/html/2007/jueyijueding_0330/224.html?show=2025new)
+
+```{r}
+t <- all_city[, .(Year = year, `Archive files` = file_present, `Held for review` = flagged_original,
+                   `Verified additions` = public_recovery + reassigned_archive, `Available / 282` = available,
+                   `Coverage` = pct(available, eligible))]
+t[, `Henan / 17` := henan$available]
+kable(t, align = c("l", rep("r", 6)))
+```
+
+“Available” includes archive candidates that passed the checks below and verified additions filed under the delivery year. One addition in 2002 is an existing Zhangye speech reassigned from the archive’s 2003 folder. Local archive candidates still require human checks before coding absences or quoting a number. The checks were closer for Henan, where each candidate received a city and year review and selected endings were examined. [Annual counts](../output/prefecture_work_reports/annual_coverage.csv) · [File-level decisions](../output/prefecture_work_reports/screened_inventory.csv)
+
+Across the country, **`r all_city[year %in% 2003:2005, sum(available)]` of 846** city-years have a candidate for 2003–2005 and **`r all_city[year %in% 2007:2010, sum(available)]` of 1,128** for 2007–2010. **`r support[n_pre0305 == 3 & n_post == 4, .N]` cities** have one in all seven years. Requiring a balanced panel changes the population. In particular, the availability gap across COD targets was already present before the policy. [City support](../output/prefecture_work_reports/city_support.csv) · [Province coverage](../output/prefecture_work_reports/province_coverage.csv)
+
+```{r}
+kable(sel[, .(Pollutant = fifelse(target == "so2_target", "SO₂", "COD"),
+              `Assigned reduction` = group, Cities = cities,
+              `2003–05 coverage` = sprintf("%.1f%%", pre_pct),
+              `2007–10 coverage` = sprintf("%.1f%%", post_pct))])
+```
+
+These are national quartiles of the signed assigned reduction. The percentage is the share of all possible city-years in that group with an available report. A separate city-level regression holds province and the other pollutant’s target fixed. In 2003–2005, a 10 percentage point tighter COD target goes with a `r sprintf("%+.1f", slopes[period=="pre" & target=="cod_dose", estimate])` percentage point difference in availability (95% interval `r sprintf("%.1f to %.1f", slopes[period=="pre" & target=="cod_dose", ci_low], slopes[period=="pre" & target=="cod_dose", ci_high])`). The within-province comparisons are imprecise. They use 275 cities in 23 provinces with multiple cities and province-clustered uncertainty. Neither check establishes that the remaining documents are representative. [Quartile counts and cutoffs](../output/prefecture_work_reports/target_selection.csv) · [All four conditional estimates](../output/prefecture_work_reports/availability_slopes.csv)
+
+## Which reports are worth collecting?
+
+**First, repair the Henan comparison.** We have **`r henan[year %in% 2003:2005, sum(available)]` of 51** pre-policy and **`r henan[year %in% 2007:2010, sum(available)]` of 68** later report candidates. The first nine records in the collection queue address the gaps in those seven years. [Prioritized collection queue](../output/prefecture_work_reports/collection_queue.csv)
+
+| City and report year | What the collection needs |
+|---|---|
+| 信阳 Xinyang, 2003 | The 2003 *Xinyang Statistical Yearbook* indexes Mayor Wang Tie’s report to the first session of the second city congress. The full report pages are still missing. [Yearbook entry](https://lscangku.com/book_detail?id=110161) · [City statistics bureau’s access guide](https://tjj.xinyang.gov.cn/2023/09-05/100627.html) |
+| 安阳 Anyang, 2005 | The file reviews 2005 and belongs to 2006. Retrieve Mayor Dong Yong’an’s report to the second session of the eleventh city congress. Verify the delivery page because adjacent yearbooks both list his reports. [2005 yearbook entry](https://lscangku.com/book_detail?id=111694) · [Anyang municipal archives](https://www.aysdag.com/Contact) |
+| 商丘 Shangqiu, 2005 | The last sentence is cut off. Check the complete edition before calculating whole-report shares. |
+| 驻马店 Zhumadian, 2009 | The file reviews 2009 and describes the 2010 work programme. Retrieve the speech covering the 2009 programme. |
+| 安阳 Anyang, 2008 and 漯河 Luohe, 2007–2010 | These five files stop during a policy agenda. Compare the remaining sections with a gazette or yearbook so that an omitted passage cannot be counted as policy silence. |
+
+### Which early years should we collect? {#early-collection}
+
+The first search covered 26 cities and verified Zhangye’s December 2003 speech. The second followed the 21 remaining cities, starting with the 18 that already had leads. Across both searches, national coverage for the 2003 delivery year rose from 150 to **`r all_city[year == 2003, available]` of 282**. **`r support[n_pre0305 >= 2 & n_post >= 2, .N]` cities** now have at least two candidate reports in 2003–2005 and two in 2007–2010, up from 171 before these searches. [Original 26 cities](../output/prefecture_work_reports/priority_2003/original_26.csv) · [Second search, city-by-city evidence](../output/prefecture_work_reports/priority_2003/round2/collection_results.csv)
+
+#### What the second search recovered {#second-search}
+
+[Download the full reports verified in this search, with their source documents (ZIP)](../output/prefecture_work_reports/priority_2003/round2/recovered_documents.zip)
+
+Of the 21 cities revisited, **`r docs03[city_code_2005 %in% round2$city_code_2005 & report_year == 2003, .N]`** now have a verified complete speech delivered in 2003. The archive also includes **`r docs03[city_code_2005 %in% round2$city_code_2005 & report_year != 2003, .N]`** complete speeches from adjacent delivery years. The table gives both the year of delivery and the year the mayor was planning for.
+
+| City | Evidence recovered | How it enters the study |
+|---|---|---|
+| 上饶 Shangrao | Mayor 余小平 delivered the report on **5 January 2003** to the fifth session of the first municipal people's congress. The dated municipal publication and its July mirror have the same 67 body paragraphs. A 7 January newspaper account independently confirms the sitting. | The speech sets the **2003 programme** and was delivered in **2003**. [Full transcript](../output/prefecture_work_reports/priority_2003/round2/central_west/3611_2003_government_report.txt) · [Source comparison](../output/prefecture_work_reports/priority_2003/round2/central_west/3611_sources.md) |
+| 漳州 Zhangzhou | Mayor 郑道溪 reported to the fourth session of the thirteenth municipal congress. The newspaper record is dated **11 February 2003**. | The city targeted **10% GDP growth** and **8% growth in local fiscal revenue** on a comparable basis. It planned to limit how much land it listed or auctioned in each batch to increase fiscal proceeds. Its 2002 review puts the value of publicly listed land transfers at **RMB 1.5 billion**. [Full report](../output/prefecture_work_reports/priority_2003/round2/coastal_west/3506_peoples_report.txt) · [Dating and transcription](../output/prefecture_work_reports/priority_2003/round2/coastal_west/3506_peoples_sources.md) |
+| 荆州 Jingzhou | Mayor 应代明 delivered the report on **1 April 2003**, the opening day of the fifth session of the second municipal congress. The *荆州日报* text covers the 2002 review, the 2003 programme and the closing address. | The city described industrialization as a source of local fiscal revenue and sought to attract firms with preferential land prices and fees. The text also discusses financing urban wastewater projects. [Full report](../output/prefecture_work_reports/priority_2003/round2/central_west/4210_2003_people_report.txt) · [Source and transcription notes](../output/prefecture_work_reports/priority_2003/round2/central_west/4210_sources.md) |
+| 天水 Tianshui | Mayor 赵春 delivered the report on **9 April 2003** to the fourth session of the fourth municipal people's congress. *天水经济年鉴 2003* prints the entire speech on pp. 16–26. | The speech sets the **2003 programme**. On p. 20 the city targeted **9% GDP growth** and sought 10%. It targeted **10% growth in broad fiscal revenue** and **9.5% growth in general-budget revenue** on a comparable basis. These figures were checked against the scan. Other OCR figures need checking before use. [Eleven original pages](../output/prefecture_work_reports/priority_2003/round2/central_west/6205_2003_speech_pp16-26.pdf) · [Searchable transcript](../output/prefecture_work_reports/priority_2003/round2/central_west/6205_2003.txt) |
+| 益阳 Yiyang | The city reported that acting mayor 刘国湘 delivered the speech on **30 December 2003**. We checked the archive transcript against the city’s contemporary coverage of the opening and its separately published sections. | One speech delivered in **2003**, setting the **2004 programme**. The copies filed under both 2003 and 2004 represent the same speech. [Municipal opening report](../output/prefecture_work_reports/priority_2003/round2/north_south/4309_2185.html) |
+| 葫芦岛 Huludao | The city’s original report identifies Mayor 刘铭, the fourth session of the second congress and **24 December 2002**. Its report index dates the following annual speech to **7 January 2004**. | Code commitments for **2003**, with delivery in **2002**. [Full transcript](../output/prefecture_work_reports/priority_2003/round2/north_south/2114_2003_programme.txt) · [Municipal report dated on its original page](../output/prefecture_work_reports/priority_2003/round2/north_south/2114_scroll.html) |
+| 娄底 Loudi | Mayor 刘云柱’s speech to the fifth session of the first municipal congress appeared in a newspaper record dated **30 December 2002**. | The **2003 programme** targeted **8.5% growth in both GDP and fiscal revenue**. It called for a land reserve, unified land supply, and tenders and auctions to fund urban construction. [Full report](../output/prefecture_work_reports/priority_2003/round2/north_south/4313_peoples_report.txt) · [Dating and transcription](../output/prefecture_work_reports/priority_2003/round2/north_south/4313_peoples_sources.md) |
+| 九江 Jiujiang | The city yearbook prints the complete speech of **28 February 2004** on pp. 8–13. It matches both supplied copies. The archived congress website also preserves the published **摘要** of acting mayor 蔡晓明’s earlier speech, delivered **15 March 2003** and approved **18 March**. | Count the full transcript once in **2004**. Use the dated 2003 abstract for explicit commitments. The complete March 2003 speech remains open. [Six original 2004 pages](../output/prefecture_work_reports/priority_2003/round2/central_west/3604_2004_speech_pp8-13.pdf) · [2003 sources](../output/prefecture_work_reports/priority_2003/round2/north_south/3604_2003_portal_evidence.csv) |
+
+For **Yiyang’s 2003 programme**, the earlier speech to seek is the report from Mayor 蔡力峰’s term at the fifth session of the second municipal congress. The city announced the opening on **27 December 2002** and reported that delegates discussed the work report on **28 December**. The congress adopted the resolution on the report and closed on **1 January 2003**. The full text and exact delivery date remain unverified. [Municipal news index](../output/prefecture_work_reports/priority_2003/round2/north_south/4309_previous_page2.html) · [Delegates’ discussion](../output/prefecture_work_reports/priority_2003/round2/north_south/4309_previous_debate.html) · [Municipal closing account](../output/prefecture_work_reports/priority_2003/round2/north_south/4309_previous_closing.html)
+
+**Jiujiang’s land and fiscal commitments.** The March 2003 abstract sets annual growth targets of **15% each** for GDP, total fiscal revenue and local budget revenue. The city said it would control the timing and scale of land sales, use tender, auction or listing for all *经营性用地*, and raise land proceeds. It also wanted each industrial park to attract one or two projects with investment above RMB 100 million. These are pre-policy commitments. For the land analysis, the stated sale methods apply to the named land category. The industrial-park pledge concerns project investment, with no area specified. The 2002 review in the same speech reports RMB 199 million in municipal-level land proceeds. [March 2003 abstract, paragraphs on the annual targets and land policy](../output/prefecture_work_reports/priority_2003/round2/north_south/3604_2003_published_abstract.txt)
+
+**Nanjing and Tangshan.** On printed p. 32 of its 2003 gazette, 浙江政报社 announced a forthcoming collection titled *《2003年政府工作报告选编》*. The notice names both cities, describes a bound volume and accompanying disc, and says it was intended for internal government circulation. The publisher’s January 2025 imprint repeats the office number given in the notice, **0571-87053687**. The two chapters remain outstanding. [Publisher’s announcement](../output/prefecture_work_reports/priority_2003/references/2003_anthology_notice.pdf#page=29) · [Publisher, archive and newspaper references](../output/prefecture_work_reports/priority_2003/round2/anthology/references.csv)
+
+For **Nanjing**, *南京日报* dates Mayor 罗志军’s speech to **18 January 2003**. The congress approved it on 23 January. The newspaper published two installments labelled **摘登**. Its abstract in 人民数据库 gives annual targets of **12% GDP growth, 13% fiscal revenue growth and 15% fixed investment growth**. It discusses the land reserve centre, lawful land transfers and accelerated construction of sewage treatment plants. These commitments can be coded from the abstract. A whole-speech word count still requires the complete text. [Preserved abstract](../output/prefecture_work_reports/priority_2003/round2/anthology/3201_2003_peoples_database_abstract.txt) · [First newspaper installment](../output/prefecture_work_reports/priority_2003/round2/anthology/3201_excerpt1.html) · [Second installment](../output/prefecture_work_reports/priority_2003/round2/anthology/3201_excerpt2.html)
+
+We searched WiseSearch through Renmin University Library for **18 January through 7 February 2003, inclusive**. Searching only *南京日报* titles for `政府工作报告` returned **five items**. The 19 January upper installment (上) and 20 January lower installment (下) contain **3,053 and 4,344 字**, respectively, as counted by the database. The other three items cover the 20 January debate, the congress resolution printed on 24 January and a national item on 28 January. A full-text search across all sources for `罗志军 AND 政府工作报告` returned **22 press items**. None reproduced the complete speech. [Search log and indexed titles](../output/prefecture_work_reports/priority_2003/round2/anthology/3201_wisesearch.md) · [Renmin University Library’s WiseSearch record](https://libproxy.ruc.edu.cn/ermsClient/eresourceInfo.do?rid=65)
+
+For **Tangshan**, acting mayor 张耀华 reported to **唐山市十二届人大一次会议**, held **23–28 April 2003**. A WiseSearch search for his name across sources from 20 April through 15 May returned three unrelated newspaper articles. The source directory yielded no entry under either 唐山劳动日报 or 唐山日报. The municipal archives received records spanning these years. The accession notice leaves their contents unspecified. [Congress chronicle](../output/prefecture_work_reports/priority_2003/references/1302_congress_chronicle.html) · [WiseSearch log](../output/prefecture_work_reports/priority_2003/round2/anthology/1302_wisesearch.md) · [National Archives Administration accession notice](https://www.saac.gov.cn/daj/c100174/202111/c92d4a10cc164c8cb22b70c37330e711.shtml)
+
+The earliest indexed article in the CNKI newspaper mirror we checked is dated **2 October 2004** for *南京日报* and **4 January 2005** for *唐山劳动日报*. Its provincial papers do reach 2003. A review of the 52 *新华日报* records and 37 *河北日报* records for the relevant publication windows yielded neither municipal report. The broader WiseSearch searches also exposed Shangrao’s January sitting. [CNKI holdings and search windows](../output/prefecture_work_reports/priority_2003/round2/north_south/cnki_newspaper_check.md) · [Cross-city WiseSearch results](../output/prefecture_work_reports/priority_2003/round2/cross_corpus/wisesearch_2003.md)
+
+江苏省方志馆 holds both the 2003 and 2004 editions of *南京年鉴*. Its catalogue confirms that the **2004 edition covers January–December 2003** and includes 特载 and 重要文件. The catalogue directs readers to consult both volumes on site. CNKI exposes a single statistical heading for each Nanjing volume. Its general *唐山年鉴* series begins in 2008. [Official Nanjing holding and access check](../output/prefecture_work_reports/priority_2003/round2/anthology/3201_2004_yearbook_lookup.md) · [CNKI records](../output/prefecture_work_reports/priority_2003/round2/anthology/3201_1302_cnki_yearbooks.md)
+
+Through the university’s 人民数据库 subscription, a title search for `2003年` returned **235 records**. Six matched cities that were still open at the time. Three contained complete speeches (Zhangzhou, Jingzhou and Loudi), and two were labelled abstracts (Nanjing and Kunming). The Jiujiang record was titled as a report, but every one of its 7,072 normalized letters and numerals matched the municipal congress’s published abstract. Searching the same database across years for 唐山市政府工作报告 returned 18 titles, the earliest for 2005. [Search record](../output/prefecture_work_reports/priority_2003/round2/cross_corpus/peoples_database_institutional_access.md) · [Jiujiang text comparison](../output/prefecture_work_reports/priority_2003/round2/central_west/3604_people_abstract_comparison.md)
+
+Two research deposits supplied further leads. The sentence file in the environmental-commitments replication starts in 2013. The resource-based cities study has 2003 observations for Jiujiang, Zhangzhou, Huludao and Jinzhou. Its code names an underlying workbook, `Prefecture-level government work reports.xlsx`. The public release contains the derived indicators and code. The workbook is still a lead for Jiujiang and Jinzhou. The CnOpenData ZIP available locally contains 109 municipal documents for seven other cities. [Research deposits](../output/prefecture_work_reports/priority_2003/round2/cross_corpus/source_checks.csv) · [Matched cities](../output/prefecture_work_reports/priority_2003/round2/cross_corpus/city_coverage.csv) · [CnOpenData comparison](../output/prefecture_work_reports/priority_2003/round2/cross_corpus/cnopendata/source_check.md)
+
+#### Full reports available to read
+
+[Download the complete reports, source copies and ledger (ZIP)](../output/prefecture_work_reports/priority_2003/collected_reports.zip)
+
+For a study of annual commitments, the **programme year** identifies when the mayor promised to act. For a study of what a mayor knew when setting a target, use the **delivery date**. Sanming and Zhangye both set their 2003 programmes in late 2002. Zhangye’s December 2003 speech reviewed that year and set the 2004 programme. Its 2004 archive file reproduces the same speech. The January 2005 original restores the ending missing from the archive copy. [Document dates, provenance and checksums](../output/prefecture_work_reports/priority_2003/manifest.csv)
+
+```{r}
+#| results: asis
+local_link <- function(path) sprintf('<a href="../%s">Read text</a>', path)
+source_link <- function(url, caption) ifelse(is.na(url) | url == "", "", sprintf('<a href="%s">%s</a>', url, caption))
+kable(docs03[, .(City = city_name, Mayor = speaker,
+                 Delivered = fifelse(is.na(delivery_date) | as.character(delivery_date) == "",
+                                     paste(delivery_earliest, "to", delivery_latest),
+                                     as.character(delivery_date)),
+                 `Programme year` = agenda_year, Transcript = local_link(text_path),
+                 Source = source_link(source_url, ifelse(status == "verified_archive",
+                                                         "Corroborating record", "Source publication")))],
+      format = "html", escape = FALSE)
+```
+
+#### Remaining searches
+
+The search for a complete regular speech delivered in 2003 remains open for **`r search03[delivery_search_open == TRUE, .N]` cities**. Sanming and Huludao each have a verified 2003 programme delivered in 2002 and a following annual sitting in 2004. Three prefecture-level municipal governments began operating later (Lüliang, Simao and Zhongwei). A search across all 5,989 TXT files in the supplied 2002–2025 archive found no further candidate among the 21 from out-of-year delivery dates or selected 2003 agenda headings. Reports without those headings can still evade this check. [Open retrieval list](../output/prefecture_work_reports/priority_2003/open_requests.csv)
+
+For **Kunming**, the *昆明日报* abstract dates Mayor 章振国’s speech to **31 March 2003** and records goals of **8% GDP growth, 6% local fiscal revenue growth and at least 12% fixed investment growth**. The Central Party School Library identifies the 2004 edition of *昆明年鉴* as covering 2003 and including a 特载 section. CNKI lists the 2003 and 2004 general yearbooks for Kunming, Xianyang and Hanzhong. The electronic indexes include municipal speeches from later editions but expose no chapters from these six volumes. The printed volumes remain leads. [Kunming abstract](../output/prefecture_work_reports/priority_2003/round2/coastal_west/5301_2003_peoples_database_abstract.txt) · [Kunming library record](https://book.ccps.gov.cn/book/397328) · [Kunming search](../output/prefecture_work_reports/priority_2003/round2/north_south/cnki_yearbook_check_5301.csv) · [Xianyang search](../output/prefecture_work_reports/priority_2003/round2/north_south/cnki_yearbook_check_6104.csv) · [Hanzhong search](../output/prefecture_work_reports/priority_2003/round2/north_south/cnki_yearbook_check_6107.csv)
+
+For **Ankang**, the publisher of a separate text collection explicitly lists `安康市2003.txt` in its public file inventory. The displayed filename establishes a retrieval lead. The speech date and completeness still require the text. [Provider’s file inventory](https://textdata.cn/blog/2023-12-17-gov-anual-report-dataset/#13-文件树目录)
+
+<details>
+<summary>Evidence and next source for each of the 26 priority cities</summary>
+
+```{r}
+#| results: asis
+labels <- c(verified_full_text = "Full 2003 delivery", verified_archive = "Full 2003 delivery, archive copy corroborated", agenda_2003 = "2003 programme delivered in 2002",
+            jurisdiction = "Municipality formed later", lead_only = "Source lead", unresolved = "Open search")
+kable(search03[, .(City = city_name, Result = unname(labels[status]),
+                   Evidence = htmltools::htmlEscape(evidence),
+                   `Next source or use` = htmltools::htmlEscape(next_step),
+                   Source = paste(source_link(source_url, "Reference"), source_link(holding_url, "Library"),
+                                  source_link(ifelse(is.na(reference_path) | reference_path == "", "",
+                                                     paste0("../", reference_path)), "Saved copy")))],
+      format = "html", escape = FALSE)
+```
+
+</details>
+
+**Collect 2002 for Henan first.** There are `r all_city[year == 2002, available]` candidates nationwide and none in the 17-city Henan panel. Looking for the same 17 prefectures gives us an earlier year of GDP, fiscal and land-policy commitments that we can compare with observed land grants. Choose the cities before reading the reports so that a city’s willingness to discuss pollution does not determine whether it enters the study. [Matched city-year data](../output/prefecture_work_reports/report_land_panel.csv)
+
+**Collect 2001 alongside 2002 when the same yearbook series or municipal archive holds both.** The supplied corpus starts in 2002, so the inventory does not establish 2001 coverage. A second early year in those same prefectures would let us check whether cities later assigned tighter targets were already changing their growth goals or industrial-land policies in 2001–2002. I would expand the 2001 search nationally only if this longer pre-policy comparison becomes central to the paper and full reports can be recovered across cities with different target levels.
+
+**Earlier recoveries.** The first six speeches came from Hangzhou (2002–2004) and Wuhan, Shenzhen and Jinan (2002). The Hangzhou municipal gazette supplies the exact pages and machine-readable text. The Jinan text comes from an independent mirror of the city yearbook. [Earlier recovery ledger](../output/prefecture_work_reports/recovered/manifest.csv) · [Hangzhou 2003 gazette pages](../output/prefecture_work_reports/recovered/330100_2003_speech.pdf) · [Wuhan 2002](https://www.wuhan.gov.cn/zwgk/xxgk/ghjh/zfgzbg/202003/t20200316_970135.shtml) · [Jinan 2002 yearbook](https://shandong-chorography.org/database/d1/section/14/article/2/)
+
+```{r, results='asis'}
+receipt_links <- receipts[, .(City = city_name, `Delivered` = report_date,
+                              `Archived speech` = sprintf("[Full text](../%s)", text_path))]
+knitr::kable(receipt_links, format = "pipe")
+```
+
+There is a precedent for backfilling the early years. Chen, Li and Lu searched 4,288 city work reports over 2001–2015 using municipal websites, local statistical yearbooks and newspapers. They studied environmental language and GDP growth targets. That makes the fiscal and land questions particularly relevant here. Did a city tighten project admission, continue allocating industrial sites that could generate future taxes, or rely more heavily on land grants for current revenue? Distinguishing those responses requires land-use-specific records where available. [Chen, Li and Lu, section 5.2](https://cpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/f/3963/files/2018/03/incentives_28Jan2018_Final_manuscript-212gqqw.pdf#page=21)
+
+## How to estimate the government response
+
+1. **Measure what city leaders promised.** For each city and report year, code the presence of an explicit annual SO₂, COD, GDP growth or fiscal revenue target, the stated number, unit and scope, and whether the policy specifies an instrument. For land, distinguish restricting land for high-pollution projects, promising industrial parks or investment projects, and relying on land-sale receipts. Preserve the sentence, section and applicable year. A five-year growth objective, last year’s reported achievement and this year’s target have different meanings. Double-code a sample across years and target levels. Use missing for a missing, truncated or unreadable section. In a complete report, a verified absence can be zero for the **presence** indicator. A numerical target can still be missing.
+
+2. **Estimate changes in public commitments.** For each coded outcome, regress it on the assigned SO₂ and COD targets, each interacted with a 2007–2010 indicator, with city and province-by-year fixed effects. Scale the targets per 10 percentage points of required reduction. For Henan alone, use city and year fixed effects. In the annual event study, use 2005 as the reference and examine 2003 and 2004 separately. Confirm meeting and assignment dates for each city when available. The State Council approved the provincial plan on 5 August 2006 and directed provinces to allocate targets downwards. Many annual reports had already been delivered, so treat 2006 as a transition year. [State Council approval and instructions](https://www.mee.gov.cn/zcwj/gwywj/201811/t20181129_676412.shtml)
+
+3. **Test the growth and fiscal trade-off with observed behavior.** Estimate the same target interactions separately for real GDP growth, consistently defined tax or budget revenue, and land outcomes. In Henan, the usable land outcomes are all-use grant area, amount and count. The broader land series measures grant revenue relative to budget revenue. An industrial-land response still requires verified hectares by use before 2006. For a test of the competing fiscal incentive, interact the two assigned doses and the post indicator with a pre-policy measure such as average 2001–2004 VAT/GDP, including its lower-order interactions. Compare target effects at observed levels of fiscal dependence. A rise in land revenue alone could reflect higher land prices. Compare hectares, grant amounts and revenue definitions before interpreting it as a change in the city’s strategy. [Yearbook outcome definitions and existing estimates](prefecture_land_yearbook_feasibility.html)
+
+Start the land estimates on the full land sample, then repeat on the report-covered city-years as a selection check. Across the seven main years, **`r panel[year %in% main_years & available == TRUE & !is.na(ratio_pp), .N]`** city-years have both a report candidate and the broader fiscal ratio. Treat the mayor’s stated priorities as outcomes of regulation. Conditioning the main land equation on what the mayor promised after assignment can change the effect being estimated. A causal reading also needs parallel pre-policy trends conditional on both targets and the baseline economic structure, enough independent target variation, and attention to contemporaneous land and fiscal reforms. The available Henan series has 17 cities, limiting inference on differences by fiscal dependence. [Joined panel retaining missing reports](../output/prefecture_work_reports/report_land_panel.csv) · [Earlier land estimates and pre-trend checks](prefecture_land_yearbook_feasibility.html)
+
+## What the archive checks cover
+
+The three supplied formats index the same **1,784** city-years. Of those, `r fmt(inv[complete_targets == TRUE, .N])` match cities with both targets. The Stata report field contains only 659–898 nonspace characters. The spreadsheet supplies no additional city-years. TXT is the working edition. The supplementary Word archive duplicates 38 city-years and offers five clearer transcriptions from Yan’an. It contributes no additional observations. [Cross-format inventory](../output/prefecture_work_reports/other_formats.csv) · [Alternative transcriptions and comparison](../output/prefecture_work_reports/local_supplement/comparison.csv)
+
+Across the full archive, 549 headings yielded an explicit congress delivery year, and 33 of those conflicted with the filename. A comparison of text interiors found 28 duplicate groups covering 61 files. For example, the 2003–2010 files assigned to Lijiang, Yunnan, name Lishui, Zhejiang. We retained duplicates only where the date and city could be distinguished in the heading or manual review. Further screens flagged conflicting titles and review years, very short texts, and observed genre, OCR or completeness problems. Missing flags do not establish source authenticity or a complete text. A 2003–2020 collection by Wen and coauthors offers independent sentence-level coding for comparison with the prospective environmental commitments. [File decisions and internal evidence](../output/prefecture_work_reports/screened_inventory.csv) · [Wen et al. replication materials](https://data.mendeley.com/datasets/m5m42p4ytw/1)
