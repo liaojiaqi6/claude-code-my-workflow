@@ -1,0 +1,53 @@
+{
+  "hooks": {
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/pre-compact.py\"",
+            "timeout": 10,
+            "commandWindows": "git -c \"alias.research-hook=!python .codex/hooks/pre-compact.py\" research-hook"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/post-compact-restore.py\"",
+            "timeout": 5,
+            "commandWindows": "git -c \"alias.research-hook=!python .codex/hooks/post-compact-restore.py\" research-hook"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/log-reminder.py\"",
+            "timeout": 10,
+            "commandWindows": "git -c \"alias.research-hook=!python .codex/hooks/log-reminder.py\" research-hook"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/research_log.py\"",
+            "timeout": 5,
+            "commandWindows": "git -c \"alias.research-hook=!python .codex/hooks/research_log.py\" research-hook"
+          }
+        ]
+      }
+    ]
+  }
+}
