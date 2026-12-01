@@ -1,5 +1,7 @@
 # Project memory
 
+[LEARN:target-iv-outcomes] Applying the pollution-target IV exercise to firm exit → evaluate instruments for the assigned SO₂ and COD targets in the firm production and investment analyses.
+
 Authoritative matching guide: docs/asif_card/README.md. Historical memory is
 preserved in quality_reports/asif_card_cleanup_20261110/before/MEMORY.md.
 
