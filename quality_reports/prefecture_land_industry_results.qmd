@@ -1,0 +1,253 @@
+---
+title: "Who received industrial land under stricter pollution targets?"
+subtitle: "Prefecture-by-industry estimates for completed contracts, 2007–2010"
+date: "2026-11-29"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+    theme: default
+    fig-format: png
+    fig-dpi: 150
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+library(data.table)
+library(fixest)
+library(knitr)
+library(ggplot2)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+out <- "../output/prefecture_land_industry"
+load_result <- function(section, name) {
+  fread(file.path(out, section, name), encoding = "UTF-8")
+}
+annual <- load_result("models", "coefficients.csv")
+coverage <- load_result("cells", "city_year_coverage.csv")
+model_samples <- load_result("models", "model_samples.csv")
+group_names <- c(so2_only = "SO₂ only", cod_only = "COD only", both = "Both intensive",
+                 cod_listed = "COD only, divisions 13–15", cod_other = "COD only, division 27")
+target_names <- c(SO2 = "SO₂", COD = "COD")
+outcome_names <- c(contracts = "Contract count", area = "Recorded area")
+fmt_n <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+fmt_signed <- function(x) ifelse(is.finite(x), sprintf("%+.1f", x), "—")
+fmt_p <- function(x) ifelse(is.na(x), "—", ifelse(x < .001, "<0.001", sprintf("%.3f", x)))
+interval <- function(est, low, high) {
+  paste0(fmt_signed(est), "% [", fmt_signed(low), ", ", fmt_signed(high), "]")
+}
+effect_table <- function(dt) {
+  dt <- copy(dt)
+  dt[, measure := outcome_names[outcome]]
+  dt[, label := interval(effect_pct, ci_low_pct, ci_high_pct)]
+  dt[, sector := group_names[group]]
+  dt[, pollutant := target_names[target]]
+  wide <- dcast(dt, year + pollutant + sector ~ measure, value.var = "label")
+  setorder(wide, year, pollutant, sector)
+  kable(wide, col.names = c("Year", "Tighter target", "Manufacturing group",
+                           "Contract count", "Recorded area"))
+}
+main <- annual[spec == "main" & cluster == "city"]
+matched_arm <- main[(target == "SO2" & group == "so2_only") |
+                    (target == "COD" & group == "cod_only")]
+```
+
+## What changed by 2010?
+
+A tighter SO₂ or COD target did not predict a sustained decline in the **number** of contracts going to its corresponding intensive manufacturing group through 2010. The clearest difference was in **area under COD pressure**. Relative to lower-intensity manufacturing, COD-only industries received 20.8% less area in 2008 per ten-point tighter COD target (95% city-clustered interval −33.1% to −6.2%). The estimate was +4.0% in 2009 and −11.1% in 2010. Its 2008 appearance predates the May 2009 land-price change.
+
+For 2008, the city-clustered pointwise *p* is 0.007. Applying Holm’s correction across the twelve matching-target comparisons (two targets × two outcomes × three years) gives *p* = 0.084. With province clustering the adjusted value is 0.504. None of these twelve estimates passes a 5% familywise threshold. The city-clustered 2010 results appear below alongside the earlier years.
+
+Each estimate is the change since 2007 in the ratio of an exposed industry’s expected contracts or area to that of lower-intensity manufacturing, per **10 percentage points of additional assigned reduction** in the relevant pollutant. The other target is held fixed. For example, a value of −10% means the exposed-to-comparison ratio is 10% lower relative to its 2007 level. The target plan was already in force in 2007. These are within-plan allocation differences among observed completed deals.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Changes from 2007 in the relative contract count and recorded area of each target's corresponding intensive group, with city-clustered pointwise 95 percent intervals."
+plot_dt <- copy(matched_arm)
+plot_dt[, arm := factor(target_names[target], levels = c("SO₂","COD"))]
+plot_dt[, measure := factor(outcome_names[outcome], levels = unname(outcome_names))]
+dodge <- position_dodge(width = 0.24)
+effect_plot <- ggplot(plot_dt, aes(x = factor(year), y = effect_pct,
+                                  color = arm, group = arm)) +
+  geom_hline(yintercept = 0, linewidth = 0.4, color = "#788895") +
+  geom_errorbar(aes(ymin = ci_low_pct, ymax = ci_high_pct),
+                width = 0.09, position = dodge, linewidth = 0.65) +
+  geom_point(aes(shape = arm), position = dodge, size = 2.8) +
+  facet_wrap(~measure) +
+  scale_color_manual(values = c("SO₂" = "#1a4f8a", "COD" = "#ad442c"),
+                     labels = expression(SO[2], COD)) +
+  scale_shape_manual(values = c("SO₂" = 16, "COD" = 17), labels = expression(SO[2], COD)) +
+  labs(x = "Contract year", y = "Relative change since 2007 (%)",
+       caption = "Per 10-point tighter reduction target. Bars show city-clustered 95% intervals.",
+       color = "Assigned target", shape = "Assigned target") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank(),
+        strip.text = element_text(face = "bold"))
+fig_dir <- file.path(out, "figures")
+dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
+ggsave(file.path(fig_dir, "matching_targets.png"), effect_plot, width = 8, height = 3.8,
+       dpi = 220, bg = "white")
+ggsave(file.path(fig_dir, "matching_targets.pdf"), effect_plot, width = 8, height = 3.8,
+       device = grDevices::cairo_pdf, bg = "white")
+effect_plot
+```
+
+The points show SO₂ targets in SO₂-only industries and COD targets in COD-only industries. The full model also estimates how either target relates to the other industries. Both panels use the same percentage scale. [Figure as PDF](../output/prefecture_land_industry/figures/matching_targets.pdf)
+
+```{r}
+effect_table(matched_arm)
+```
+
+<details><summary>All pollutant-by-industry effects, including dual-intensive manufacturing</summary>
+
+```{r}
+effect_table(main)
+```
+
+</details>
+
+## Did the 2009 price-floor discounts change the COD result?
+
+**The 2010 COD area estimate changes sign when the potentially eligible divisions are removed**, from −11.1% in the full sample to +11.2% for the remaining COD-only division. Its 95% interval runs from −14.9% to +45.2%. The corresponding count estimates are −4.4% and −2.3%. The composition of the COD group matters for area. The seven-division exclusion also changes the set of lower-intensity industries available as comparators, so we estimated a second model that keeps all divisions and compares the two types of COD-only industry directly.
+
+The May 11 notice allowed local authorities to set the reserve-price floor as low as 70% of the applicable standard for qualifying primary-processing projects. Provincial authorities defined eligible subsectors within divisions **13, 14, 15, 17, 18, 19 and 20**. The first three are COD-only in the project’s 2005 classification. Pharmaceutical manufacturing (27) is the fourth COD-only division and lies outside this particular provision. Other rules covered provincial priority projects meeting land-use criteria and certain undeveloped land. Grant files do not record certification or the floor actually applied. [Ministry notice, §§2–6](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=894)
+
+```{r}
+contrasts <- load_result("models", "contrasts.csv")
+tests <- load_result("models", "joint_tests.csv")
+sector_discount <- annual[year == 2010 & target == "COD" & cluster == "city" &
+  ((spec %in% c("main","exclude_discount") & group == "cod_only") |
+    (spec == "split_cod" & group %in% c("cod_listed","cod_other")))]
+sector_discount[, label := fcase(spec == "main", "All four COD-only divisions",
+   spec == "exclude_discount", "Exclude seven named divisions · 27 remains",
+   group == "cod_listed", "Same model · food and beverages (13–15)",
+   default = "Same model · pharmaceuticals (27)")]
+gap <- contrasts[spec == "split_cod" & contrast == "listed_13_15_minus_27" &
+                 year == 2010 & cluster == "city"]
+gap[, label := "Direct COD slope difference · 13–15 versus 27"]
+discount_wide <- rbindlist(list(sector_discount, gap), use.names=TRUE, fill=TRUE)
+discount_wide[, effect := interval(effect_pct, ci_low_pct, ci_high_pct)]
+discount_wide[, label := factor(label, levels = c("All four COD-only divisions",
+   "Exclude seven named divisions · 27 remains", "Same model · food and beverages (13–15)",
+   "Same model · pharmaceuticals (27)", "Direct COD slope difference · 13–15 versus 27"))]
+kable(dcast(discount_wide, label ~ outcome, value.var = "effect")[, .(label,contracts,area)],
+   col.names=c("2010 relative to 2007 · per 10-point tighter COD target","Contract count","Recorded area"))
+```
+
+Within the same model, a ten-point tighter COD target was associated with a **25.4% lower food-and-beverage-to-pharmaceutical area ratio** in 2010 relative to 2007 (city-clustered interval −44.3% to −0.2%, *p* = 0.049). The corresponding count gap was −4.1% (−20.8% to +16.2%). Comparing the average 2009–2010 log slope gap with its 2008 value gives −17.0% for area (−36.4% to +8.3%, city-clustered *p* = 0.169, province-clustered *p* = 0.028). The before-discount benchmark and choice of clustering matter. All 9,596 industrial contracts linked to divisions 13–15 carry only division-level labels. Project eligibility and receipt of a discount cannot be established from these labels. [Buyer-label detail by division](../output/prefecture_land_industry/cells/discount_label_granularity.csv)
+
+The 2010 divisions 13–15 versus 27 area gap remains negative after trimming both targets, but its interval widens to −88.6% to +116.9% (*p* = 0.351). The full sample supplies much of the precision for this comparison.
+
+**Timing within 2009.** For paid grants, we compared September–December with January–April, allowing May–August for the rule and its implementation. We then subtracted the same seasonal comparison in 2008, comparing divisions 13–15 with division 27 and holding the SO₂ assignment fixed. Of 201 cities meeting the monthly reporting screen, only **25 cities in eight provinces** supplied enough variation after accounting for city-specific seasonality, group changes and province-specific sector shocks. Per ten-point tighter COD assignment, the estimated relative shift was −63.3% for counts (province-clustered 95% interval −89.2% to +25.0%) and −80.6% for area (−97.3% to +36.8%). Dropping Sichuan changes the count estimate to −2.5%. There is too little independent variation here to attribute the annual COD pattern to the discount. [Timing estimates with city and province inference](../output/prefecture_land_industry/discount/discount_timing_estimates.csv) · [Leave-one-city and leave-one-province checks](../output/prefecture_land_industry/discount/discount_timing_influence.csv)
+
+## Paper records and archive coverage
+
+```{r}
+cover_year <- coverage[, .(
+  all = sum(all_contracts, na.rm = TRUE),
+  industrial = sum(industrial_contracts, na.rm = TRUE),
+  mapped = sum(mapped_manufacturing, na.rm = TRUE),
+  paper = sum(paper_alias_contracts, na.rm = TRUE),
+  unknown = sum(unknown_contracts, na.rm = TRUE),
+  area_unknown = 100 * sum(unknown_area_observed, na.rm = TRUE) /
+                    sum(industrial_area_observed, na.rm = TRUE)
+), by = year][order(year)]
+kable(cover_year[, .(year, fmt_n(industrial), fmt_n(mapped), fmt_n(paper),
+                     fmt_n(unknown), sprintf("%.1f%%", area_unknown))],
+      col.names = c("Year", "Industrial-use contracts", "Mapped manufacturing",
+                    "Paper alias recovered", "Unclassified industry", "Unclassified share of recorded industrial area"))
+```
+
+The raw buyer label **造纸及纸质品业** maps to **造纸及纸制品业**, GB/T 4754–2002 division 22 (paper and paper products). The correction recovers 1,804 contracts for the group intensive in both pollutants. Three other documented aliases recover electronics (2,902), leather (1,027) and printing (883). Together they bring manufacturing from 67,877 exact-name matches to **74,493** records. The other industrial-use contracts are 17,149 known nonmanufacturing buyers and 13,095 with unresolved industry. None of those unresolved records enters the lower-intensity comparison group. [Complete buyer-label crosswalk](../output/prefecture_land_industry/cells/industry_crosswalk.csv) · [Official industry dictionary](../Data/reference/industry_2002/gb2002_official_codes.csv)
+
+To isolate the paper correction we repeated the model with the other three aliases in place and omitted the recovered paper contracts. Adding paper changes the 2010 SO₂ slope for the dual-intensive group's area from −7.5% to −6.3% (corrected interval −10.4% to −1.9%). The COD slope for that same group's area moves from +13.3% to +9.3% (−8.0% to +29.7%). The SO₂ estimate for the dual-intensive group also loses precision when both target distributions are trimmed (−10.4%, interval −36.5% to +26.4%).
+
+Reporting also varies with COD pressure. Relative to 2007, ten points of additional COD stringency predicted a **1.37 percentage-point higher** unclassified share of industrial area in 2009 (95% interval +0.25 to +2.49), and a **1.47-point lower** share in 2010 (−2.63 to −0.31). Changes in which buyers can be classified could contribute to the swings in COD-area estimates. The missing labels leave the direction of this bias uncertain.
+
+<details><summary>Did industry coding improve differently in cities with tighter targets?</summary>
+
+For each city-year, we calculate the share of industrial-use contracts with an unclassified buyer industry and the share of recorded industrial area in those contracts. The table gives the change in each share relative to 2007, per ten-point tighter target, in percentage points. Each model includes both target-by-year terms, city effects and province-by-year effects. Each city-year receives equal weight. Intervals use province clustering.
+
+```{r}
+eligible <- coverage[balanced_industry_reporting == TRUE]
+eligible <- eligible[, if (uniqueN(city_code_2005) >= 2) .SD, by = province]
+eligible[, `:=`(so2_10 = so2_target / 10, cod_10 = cod_target / 10,
+               unknown_count_pp = 100 * unknown_contracts / industrial_contracts,
+               unknown_area_pp = 100 * unknown_area_observed / industrial_area_observed)]
+coverage_results <- rbindlist(lapply(c("unknown_count_pp", "unknown_area_pp"), function(y) {
+  eq <- as.formula(paste(y, "~ i(year, so2_10, ref = 2007) + i(year, cod_10, ref = 2007)",
+                         "| city_code_2005 + province^year"))
+  fit <- feols(eq, data = eligible[is.finite(get(y))], vcov = ~province)
+  ci <- confint(fit)
+  term <- names(coef(fit))
+  data.table(measure = y, year = as.integer(sub("year::([0-9]+):.*", "\\1", term)),
+             target = ifelse(grepl("so2", term), "SO₂", "COD"), pp = unname(coef(fit)),
+             low = ci[, 1], high = ci[, 2], cities = uniqueN(eligible$city_code_2005),
+             observations = nobs(fit))
+}))
+stopifnot(nrow(coverage_results) == 12, !anyNA(coverage_results$year))
+diag_dir <- file.path(out, "diagnostics")
+dir.create(diag_dir, recursive = TRUE, showWarnings = FALSE)
+fwrite(coverage_results, file.path(diag_dir, "unclassified_share.csv"), bom = TRUE)
+coverage_results[, label := paste0(fmt_signed(pp), " [", fmt_signed(low), ", ", fmt_signed(high), "]")]
+kable(dcast(coverage_results, year + target ~ measure, value.var = "label"),
+      col.names = c("Year", "Target", "Unclassified area (pp)", "Unclassified count (pp)"))
+```
+
+</details>
+
+## Sample, inference and sensitivity checks
+
+The target roster covers 282 cities. Of those, 272 have a mapped manufacturing contract in each of the four years. We use the **266 cities in 23 provinces** with at least two such cities per province. This yields 31,920 candidate city–industry–year cells (266 × 30 divisions × 4 years). The count fit uses 22,824 cells, including 8,174 recorded zeros. The area fit uses 22,743 cells, including 8,149 zeros. Any cell with a manufacturing parcel that lacks positive finite area is missing for the area outcome (54 cells on the candidate grid). PPML also drops fixed-effect groups with perfect prediction or a single observation. All 266 cities remain in both main fits.
+
+We report proportional changes in recorded area. The three source files do not label the area unit. A common conversion of all parcel areas leaves these proportional effects unchanged. The sensitivity check caps individual parcels at the annual 99th percentile before summing. [Source-unit and coverage audit](prefecture_land_contract_audit_20261121.html)
+
+The regressors are the interactions of each signed target with the 2008, 2009 and 2010 indicators and each of the three exposed groups. Coefficients are transformed as 100 × [exp(β) − 1]. City–industry fixed effects absorb persistent differences in local specialization. City–year effects absorb annual citywide demand and land supply common to industries. Province–industry–year effects allow an industry to face different shocks across provinces. The remaining comparison is between cities in the same province whose industrial mix evolved differently. The more permissive specification uses national industry–year effects. The main intervals use prefecture-clustered standard errors. Province-clustered intervals check sensitivity to shared provincial shocks.
+
+**Target support.** Within provinces, the correlation between the two assigned targets is 0.19. The most permissive assignments allow large increases relative to 2005. Trimming cities outside the 10th–90th percentile range on either target leaves 181 cities and greatly widens the intervals. In that sample the 2010 COD-only area estimate is +25.8% (−40.3% to +165.1%). Consequently the full-sample −11.1% is sensitive to target support. Only 42 of the 266 cities could tighten both targets by 10 points and stay inside their province’s observed two-target range, measured by the convex hull. [Target support by city](../output/prefecture_land_industry/models/target_support_cities.csv)
+
+<details><summary>2010 checks for the two corresponding target–industry pairs</summary>
+
+```{r}
+spec_labels <- c(main = "Main", national_fe = "National industry–year effects",
+  paid = "Paid grant methods", paper_uncorrected = "Omit recovered paper rows",
+  trim_targets = "Central 80% of each target", area_winsor = "Cap individual parcel area")
+st <- annual[year == 2010 & cluster == "city" & spec %in% names(spec_labels) &
+   ((target == "SO2" & group == "so2_only") | (target == "COD" & group == "cod_only"))]
+st[, model := factor(spec_labels[spec], levels = unname(spec_labels))]
+st[, arm := target_names[target]]
+st[, value := interval(effect_pct,ci_low_pct,ci_high_pct)]
+stab <- dcast(st, model + arm ~ outcome, value.var = "value")
+stab[is.na(contracts), contracts := "Shares the main count fit"]
+kable(stab[, .(model,arm,contracts,area)],
+      col.names=c("Specification","Target","Contract count","Recorded area"))
+```
+
+</details>
+
+<details><summary>Joint tests for both targets and changes across years</summary>
+
+Each test below asks whether all six slopes for the two targets across 2008–2010 are zero for the indicated sector group relative to lower-intensity industries. A rejection can arise from a temporary change or from the other pollutant’s slope.
+ 
+```{r}
+jt <- tests[spec == "main" & test == "both_targets_all_years"]
+jt[, `:=`(sector = group_names[group], measure = outcome_names[outcome], value = fmt_p(p_value))]
+kable(dcast(jt, sector + measure ~ cluster, value.var = "value"),
+      col.names=c("Manufacturing group", "Outcome", "City-clustered p", "Province-clustered p"))
+```
+
+[Every joint test](../output/prefecture_land_industry/models/joint_tests.csv) · [Annual contrasts and joint ten-point target increases](../output/prefecture_land_industry/models/contrasts.csv)
+
+</details>
+
+The design measures changes in the mix of completed contracts. Buyer demand, changes in reporting and province-specific application of industrial policy can also affect that mix. A recorded zero represents no recorded contracts for that sector in a covered city-year. Cash land revenue, failed offers and government conditions in preliminary notices are different outcomes. [Research design and institutional background](prefecture_land_transaction_identification.html)
+
+## Data and reproducibility
+
+1. Build the buyer crosswalk, coverage audit, and annual and monthly cells from the three original Stata partitions. [Cell builder](../scripts/prefecture_land_industry_cells.py) · [Input manifest](../output/prefecture_land_industry/cells/input_manifest.json) · [Annual city–industry cells](../output/prefecture_land_industry/cells/city_industry_year.csv)
+2. Fit the two-target PPML models and compute clustered intervals, joint tests and contrasts. [Annual model script](../scripts/R/prefecture_land_industry_models.R) · [All annual estimates](../output/prefecture_land_industry/models/coefficients.csv) · [Sample for every fit](../output/prefecture_land_industry/models/model_samples.csv) · [Industry groups](../output/prefecture_land_industry/models/industry_groups.csv)
+3. Fit the within-year timing comparison and render this report from the saved models. [Timing script](../scripts/R/prefecture_land_industry_discount.R) · [Timing estimates](../output/prefecture_land_industry/discount/discount_timing_estimates.csv) · [Coding-completeness estimates](../output/prefecture_land_industry/diagnostics/unclassified_share.csv) · [Quarto source](prefecture_land_industry_results.qmd)
