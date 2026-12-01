@@ -1,0 +1,135 @@
+---
+title: "Can land data reveal how cities responded to pollution targets?"
+subtitle: "Prefecture land supply and grant revenue during China’s 11th Five-Year Plan"
+date: "2026-11-27"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+    theme: default
+    fig-format: png
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+library(data.table)
+library(knitr)
+library(ggplot2)
+base <- "../output/prefecture_land_yearbooks"
+read_out <- function(name) fread(file.path(base, "analysis", name), encoding = "UTF-8")
+coef <- read_out("coefficients.csv")
+pre <- read_out("pretrend_tests.csv")
+ct <- read_out("henan_count_comparison.csv")
+look <- fread(file.path(base, "national/national_yearbook_table_index.csv"), encoding = "UTF-8")
+amount <- "log_grant_amount"
+area <- "log_grant_area"
+main <- coef[spec == "pooled" & sample %in% c("national", "Henan")]
+labels <- c(ratio_pp = "Multi-province land revenue / budget revenue (pp)",
+            log_grant_amount = "Henan reported grant amount (%)",
+            log_grant_area = "Henan granted area, all uses (%)")
+scale_outcome <- function(x, outcome) fifelse(outcome == "ratio_pp", x, 100 * expm1(x))
+fmt <- function(x) sprintf("%.2f", x)
+ci_label <- function(b, lo, hi) paste0(fmt(b), " [", fmt(lo), ", ", fmt(hi), "]")
+main[, effect := ci_label(scale_outcome(estimate, outcome), scale_outcome(ci_low, outcome),
+                          scale_outcome(ci_high, outcome))]
+main[, target := fifelse(grepl("so2", term), "SO₂ target", "COD target")]
+main <- dcast(main, outcome + cities ~ target, value.var = "effect")
+main[, outcome := labels[outcome]]
+```
+
+## What we can estimate
+
+**Land revenue is usable now.** For 2001–2010, the original Henan statistical yearbooks give annual grant counts, hectares and nominal grant amounts for all 17 prefectures. Every prefecture matches both reduction targets. Across provinces, a published workbook gives land transfer revenue divided by budget revenue for 2003–2010. Its 270 identifying cities provide a broader, shorter comparison. Neither measure shows a precise average change associated with stricter targets. [Henan yearbooks](https://tjj.henan.gov.cn/tjfw/tjcbw/tjnj/) · [Published ratio and definitions](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0327433)
+
+**Industrial land supply remains a local-data question for the pre-policy years.** The national almanac first shows an explicit city-by-use supply table in the checked volumes for **2009**. We located earlier industrial flows in individual cities, including eight annual industrial-grant observations for Xiamen. A national comparison of industrial hectares before and after 2006 still lacks comparable pre-policy city observations. [2009 table](https://www.tjnjdata.com/navipage-n2011120093001812.html) · [Xiamen municipal-source study, Table 1](https://plc.pku.edu.cn/__local/C/FC/67/EFB96CEA5E5D5BD725EE971EA7C_4EA377E6_1074A5.pdf?e=.pdf)
+
+[Download the 170 matched Henan city-years](../output/prefecture_land_yearbooks/analysis/matched_henan_yearbook.csv) · [Download the matched multi-province fiscal panel](../output/prefecture_land_yearbooks/analysis/matched_fiscal_ratio.csv) · [National yearbook table index](../output/prefecture_land_yearbooks/national/national_yearbook_table_index.csv)
+
+## Results for assigned SO₂ and COD reductions
+
+Each entry gives the estimated difference in the change from the pre-plan years to 2006–2010 for a **10-percentage-point stricter assigned reduction**, holding the other pollutant’s target fixed. Brackets give 95% cluster-robust intervals. The multi-province outcome is in percentage points of budget revenue. Henan outcomes are percent differences, computed from log coefficients. Positive changes in the revenue ratio can reflect higher land grant amounts, lower budget revenue, or both.
+
+```{r}
+kable(main[order(match(outcome, unname(labels))), .(outcome, cities, `SO₂ target`, `COD target`)],
+      col.names = c("Outcome", "Cities", "SO₂ target [95% CI]", "COD target [95% CI]"))
+```
+
+For Henan, the SO₂ estimate for reported grant amounts is **+17.4%**, with an interval from **−11.2% to +55.2%**. Economically meaningful gains and losses are both compatible with these data. Area also differs across target groups before the plan (joint pre-policy test *p* = .018). In the multi-province panel, the estimated changes in the fiscal ratio are under one percentage point for both targets. Their apparent precision depends on cities with very permissive targets.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.5
+#| fig-alt: "Annual SO2 and COD target associations with the land revenue to budget revenue ratio, relative to 2005, with province-clustered 95 percent intervals."
+e <- coef[sample == "national" & spec == "annual" & grepl("dose$", term)]
+e[, year := as.integer(sub("year::([0-9]+):.*", "\\1", term))]
+e[, target := fifelse(grepl("so2", term), "SO2 target", "COD target")]
+e <- rbind(e[, .(year, target, estimate, ci_low, ci_high)],
+           data.table(year = 2005L, target = c("SO2 target", "COD target"),
+                      estimate = 0, ci_low = NA_real_, ci_high = NA_real_))
+ggplot(e, aes(year, estimate)) +
+  geom_hline(yintercept = 0, color = "grey55") +
+  geom_vline(xintercept = 2005.5, linetype = "dashed", color = "grey60") +
+  geom_errorbar(aes(ymin = ci_low, ymax = ci_high), width = .15, color = "#24665e",
+                na.rm = TRUE) +
+  geom_point(aes(shape = year == 2005), color = "#174e47", size = 2) +
+  scale_shape_manual(values = c("FALSE" = 16, "TRUE" = 1), guide = "none") +
+  facet_wrap(~target) + scale_x_continuous(breaks = 2003:2010) +
+  labs(x = "Observation year", y = "Change in fiscal ratio (pp)",
+       title = "Annual differences relative to 2005",
+       caption = "Per 10 percentage points of assigned reduction. Bars are pointwise 95% intervals.") +
+  theme_minimal(base_size = 10) + theme(panel.grid.minor = element_blank())
+```
+
+### How much weight to put on these comparisons
+
+- **Variation.** Each model includes both assigned targets, city fixed effects and province-by-year fixed effects. The Henan model therefore compares cities in the same province and year. The published workbook has 281 cities for each of eight years. Exact-name matching gives 277 complete target pairs. Seven cities are the only matched city in their province, leaving 270 cities, 23 provinces and 2,160 observations. The Henan estimates use 170 observations and 17 city clusters. The broader analysis clusters by province. Negative targets allow emissions growth. [City crosswalk](../output/prefecture_land_yearbooks/analysis/city_crosswalk.csv)
+- **Pre-policy differences.** The event studies use 2005 as their reference. With the two available leads in the broader panel, the joint test gives *p* = .206 and the COD-only test gives *p* = .071. Adding 2005 GDP per capita and industrial structure (secondary-sector share), each interacted with year, gives a joint *p* = .035 and an SO₂-only *p* = .015 on 268 cities. The Henan tests with four leads give joint *p* = .241 for amounts and .018 for hectares. These checks limit a causal reading even where the regression has enough observations. [All lead tests](../output/prefecture_land_yearbooks/analysis/pretrend_tests.csv)
+- **Extreme targets.** Conditional on province and SO₂, Jiayuguan supplies 32.3% of the residual variation in COD in the broader sample. Retaining cities within the 10th–90th percentile of **each** target leaves 186 cities in 21 provinces. The fiscal-ratio estimates become −0.08 pp for SO₂ (95% CI −8.52 to +8.37) and +1.48 pp for COD (−5.42 to +8.39). Excluding cities flagged for boundary changes also leaves both intervals spanning zero. [Target variation](../output/prefecture_land_yearbooks/analysis/target_support.csv) · [Full estimates](../output/prefecture_land_yearbooks/analysis/coefficients.csv)
+- **Other policy changes.** China introduced industrial land price floors in January 2007, with differences by land grade. The 2007 fiscal reform also changed which land proceeds entered the treasury. Province-by-year effects absorb common provincial shocks. Local exposure to the land price reform, local demand and the industrial composition used to assign targets can still differ within a province. [Industrial land rules](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=12663) · [Ministry of Finance account of the reform](https://www.mof.gov.cn/zhuantihuigu/czjbqk2010/3czsr/201110/t20111031_603359.htm)
+
+## What each land source measures
+
+**Henan.** The provincial bureau reports all-use paid grants under 出让 and shows rent and administrative allocations separately. The amount column is headed 出让收入. It supports an annual land-bureau grant-value outcome. An amount accruing to the treasury in that fiscal year, compensation and development costs, and the city’s retained surplus each require separate accounts. The yearbooks report nominal 万元 through 2008 and 亿元 to two decimals in 2009–2010. We converted the latter to 万元. Each original province total includes Jiyuan, a county-level unit. The matched panel contains just the 17 prefectures. All ten counts reconcile to the provincial total when Jiyuan is included. Area and amount rounding differences are recorded. [Original rows with PDF and page references](../output/prefecture_land_yearbooks/henan/henan_land_grants.csv) · [Provincial total checks](../output/prefecture_land_yearbooks/henan/henan_total_checks.csv) · [Official 2005 table, PDF p. 190](https://xcoss.henan.gov.cn/typtfile/20250915/d17d27d3aa4843b38e2e4b86c0b92f6e.pdf#page=190)
+
+The yearbook also establishes how little of the pre-plan activity the project’s parcel files record. Across these 17 prefectures, the five pre-policy years contain **16,462 paid grants** in the yearbooks and **51 paid-method records** in the parcel extract. Coverage differences persist in later years and can reverse direction. The following counts compare reporting systems without assuming a one-to-one link between an administrative grant and an archive row. [Annual comparison](../output/prefecture_land_yearbooks/analysis/henan_count_comparison.csv)
+
+```{r}
+kable(ct[year %in% c(2001L, 2005L, 2006L, 2007L, 2010L),
+         .(year = as.character(year), yearbook_paid_grants, recorded_paid_method, observed_cities)],
+      col.names = c("Year", "Yearbook paid grants", "Paid-method parcel records",
+                    "Prefectures with any parcel record (of 17)"), format.args = list(big.mark=","))
+```
+
+**Published fiscal ratio.** Zeng, Peng and Xie supply land transfer revenue divided by each city’s budget revenue. The two revenue categories are distinct, so a ratio above 100% is possible. The authors supplement yearbooks from other sources and interpolate missing entries where needed, without flagging the affected cells. Their negotiated-grant price variable describes a transfer method and cannot measure industrial hectares. [Original workbook](../output/prefecture_land_yearbooks/national/zeng_2025_pone_0327433_s001.xlsx) · [Authors’ definitions and data sources](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0327433)
+
+We checked the denominator against **51 independently transcribed official budget entries** for Henan in 2005, 2007 and 2010. In those cells, the project field labeled 市辖区 agrees with the official whole-prefecture budget within published rounding. In 2010 Zhengzhou’s official budget was 386.80亿元. The field labeled 市辖区 gives 386.804亿元, and the field labeled 全市 gives 296.72亿元. The latter field is empty across the project before 2010. [Official budget comparison with table and page numbers](../output/prefecture_land_yearbooks/henan/henan_official_budget_checks.csv)
+
+Multiplying the published ratio by the field labeled 市辖区 recovers all **102 Henan grant amounts in 2003–2008** to within 0.003%. Only 8 of 17 agree within 5% in 2009 and 13 of 17 in 2010. For Tianshui, the same calculation is within 5% of the gazetteer’s **应收出让金**, or grant fees receivable, in only two of eight years. We therefore use the reported ratio itself for the broader regression and the directly observed grant amounts for Henan. [Cell-level comparison](../output/prefecture_land_yearbooks/analysis/amount_validation_rows.csv) · [Tianshui original source, Table 4-11](https://gsdfszw.org.cn/gssz_58/del_70/tss_242/202011/P020201102569719775461.pdf)
+
+**Hunan.** A published table reproduces almanac totals for state-owned construction land supplied across all uses and methods. We extracted 140 rows (14 prefecture-level units × 10 years). Thirteen units have both targets, supplying 130 matched observations. The printed province totals exceed the sum of the displayed city rows by 126.26 ha in 2002 and 1,334.19 ha in 2003. The other eight years agree within 0.03 ha. These totals can benchmark broad land supply. They do not identify industrial allocations or grant revenue. [Hunan table](https://www.dlyj.ac.cn/article/2017/1000-0585/1000-0585-36-2-267/T2-1000-0585-36-2-267.html) · [Extract with target matches](../output/prefecture_land_yearbooks/analysis/hunan_all_use_coverage.csv) · [Annual reconciliation](../output/prefecture_land_yearbooks/industrial/hunan_all_use_supply_total_check.csv)
+
+## Where to find the national tables
+
+These are observation years. For 2010 outcomes, use the **2011 edition** of 《中国国土资源年鉴》. The catalogue lists city grant tables in all ten editions. Its freely accessible entries establish table titles and fields. The national numerical downloads require access, so we have not verified every prefecture’s cell. For 2003, for example, Table 31 breaks grants down by purpose at the aggregate level. Table 32 lists cities and distinguishes transaction consideration (成交价款) from net proceeds (纯收益). Joining the two tables would incorrectly assign the national land-use mix to each city. [2003 purpose table](https://www.tjnjdata.com/navipage-n2011050382001672.html) · [2003 city table](https://www.tjnjdata.com/navipage-n2011050382001673.html) · [China Geological Library’s almanac record](https://fszl.cgl.org.cn/cxdrmp/index/detail_emlibts.do?RUID=1b809606000c720bce)
+
+```{r}
+tab <- look[startsWith(printed_table_title, "表")]
+tab[, link := paste0("[", sub("^(表[0-9]+).*", "\\1", printed_table_title), "](", index_link, ")")]
+tab <- dcast(tab, data_year + edition ~ table_kind, value.var = "link")
+tab[is.na(land_supply_by_use_city), land_supply_by_use_city := "No city × use table located"]
+kable(tab[, .(data_year, edition, paid_grants_all_uses, land_supply_by_use_city)],
+      col.names = c("Data year", "Almanac edition", "Grants across uses, by city",
+                    "Annual supply by use and city"), format = "pipe")
+```
+
+The 2009 and 2010 city-by-use tables identify **工矿仓储用地**, a category combining industrial, mining and storage land. Separate local series can have narrower definitions. Xiamen’s municipal records show industrial grants of 663 ha in 2005, 1,647 ha in 2006 and 174 ha in 2007. Negotiated transfers accounted for 100% of its industrial grants in 2006, 9% in 2007 and zero in 2008. Using negotiated grants as a proxy for industry would introduce a sharp change in measurement at the policy date. Some other local figures cover municipal districts only. Annual changes in an urban industrial land stock also incorporate conversions and boundary changes. [Xiamen extract](../output/prefecture_land_yearbooks/local_benchmarks/xiamen_industrial_grants.csv) · [Municipal-source study, Table 1](https://plc.pku.edu.cn/__local/C/FC/67/EFB96CEA5E5D5BD725EE971EA7C_4EA377E6_1074A5.pdf?e=.pdf) · [Other purpose-specific observations with scope and units](../output/prefecture_land_yearbooks/industrial/local_industrial_supply_checks.csv)
+
+## What this tells us about the government trade-off
+
+The broader panel can test whether cities under stricter targets became more reliant on land grants for revenue. Henan can test whether the **reported value or acreage of paid grants** changed. The estimates leave the direction of the fiscal response unresolved. To establish that cities protected revenue while constraining polluting investment, the most informative additional outcome is **industrial hectares as a share of all hectares supplied**, measured for the same prefectures before and after 2006. Pair that with comparable grant amounts and, where available, subsequent industrial VAT or tax receipts. A preserved grant amount alongside falling industrial hectares would be consistent with a change in land allocation. Distinguishing shifts toward higher-priced residential land from price changes within each use would require area and consideration by use. None of the recovered series directly observes unsuccessful listings or separates SO₂-intensive from COD-intensive land users. [Fiscal and tax-base results already in the project](prefecture_government_tradeoff_results.html) · [Existing completed-contract study](prefecture_land_contract_estimates_2007_2010.html)
+
+For broader coverage in 2001–2010, the acquisition priority is the **ten all-use city grant tables** listed above, including their continuation pages. Record transaction consideration and net gains as distinct fields, and validate early columns against the Henan rows before pooling editions. For industrial supply, municipal land-bureau yearbooks or registers can extend the pre-period in selected provinces. In those cities, planned allocations, land actually supplied, and paid grants each answer a different question. [Full acquisition index](../output/prefecture_land_yearbooks/national/national_yearbook_table_index.csv) · [Regression and matching code](../scripts/R/prefecture_land_yearbook_feasibility.R)

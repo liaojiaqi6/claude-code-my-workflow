@@ -1,0 +1,201 @@
+---
+title: "Prefecture Land-Supply Data Audit"
+subtitle: "Can the contract records identify local-government responses to 11th-FYP environmental targets?"
+date: "2026-11-21"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    theme: default
+    code-fold: true
+    fig-cap-location: bottom
+---
+
+## Decision
+
+::: {.callout-important}
+The data can support a **provisional descriptive audit of completed land-supply
+contracts**, but not the universe of land listings or a production city-year panel.
+A standard 2006 before/after or event-study design is not credible because
+pre-policy coverage is extremely incomplete. Causal estimation is not authorized
+from these files at this stage.
+:::
+
+The requested `D:/PhDPaper/Data/land.dta` was not present. The apparent source is
+three partitions in `D:/PhDPaper/shared/data`: `land1.dta`, `land2.dta`, and
+`land3.dta`. Together they contain **2,326,047 records and 37 variables**.
+
+## What the records contain
+
+The schema includes contract identifiers, prefecture and county codes, parcel area,
+land source and purpose, supply method, contract price, land-right holder, six
+milestone/contract dates, and coordinates. The `supply` field includes completed
+transfer modes such as 挂牌出让, 协议出让, 划拨, 拍卖出让, and 招标出让.
+
+The data do not contain a complete listing-announcement status field, reserve price,
+bidder count, cancellation, failed listing, or relisting history. Consequently:
+
+- `挂牌出让` is a completed supply method, not proof that all挂牌 announcements are observed;
+- zero observed contracts can mean no supply, no successful transaction, or missing source coverage;
+- contract date is later than the government's initial listing decision and may have an endogenous lag.
+
+## Input and integrity audit
+
+| Audit item | Result |
+|---|---:|
+| Partitions | 3 |
+| Total records | 2,326,047 |
+| Columns per partition | 37 |
+| Valid non-placeholder contract dates | 2,325,995 |
+| `supervise_number` observed | 2,326,039 |
+| Duplicate observed `supervise_number` values | 0 |
+| Duplicate `recorderguid` rows beyond first | 535 |
+| Duplicate `code` rows beyond first | 104,137 |
+| Malformed delimited records quarantined | 8 |
+| Repaired strings retaining replacement characters | 0 |
+
+Chinese text was recoverable after correcting a misdeclared Stata encoding. The
+selected variable names agree across partitions, but storage types differ, including
+for `v1`. The eight malformed rows contain a delimited record payload embedded in
+`v1`; they are exported and excluded pending source-schema reconstruction rather
+than silently dropped. The absence of replacement characters is encouraging but is
+not a full encoding round-trip or vocabulary validation. `supervise_number` is the
+strongest candidate record key, but its official semantics should still be confirmed
+before it is treated as a permanent identifier.
+
+All three immutable source partitions, the target panel, the audit script, and the
+serialized transformation specification are now bound to the checkpoints with
+SHA-256 hashes.
+
+## Time coverage
+
+![](../output/prefecture_land_listing/audit/figures/annual_activity.png){fig-alt="Annual land contract counts, area, and recorded price from 2000 to 2020"}
+
+The apparent historical range is 2000--2020, but the early years do not have stable
+national coverage. The sharp transition around 2006--2007 is a source-coverage
+boundary and coincides with changes in industrial-land transaction disclosure. It
+must not be interpreted as an environmental-policy effect.
+
+Recorded prices also contain exceptional city-year values, especially in 2011 and
+2012. The Stata files contain no variable labels documenting the units of `price`
+and `area`, so price and revenue analysis is blocked pending source documentation.
+
+## Match to the target panel
+
+For 2001--2010, the files contain 531,434 records. Exact four-digit prefecture codes
+match 470,692 records to the validated target panel, a record-weighted match share
+of **88.57%**. The land data contain 347 city codes, of which 281 match the 282
+validated target cities. The unmatched codes are concentrated in autonomous
+prefectures and other units absent from the current target panel; they remain
+unmatched rather than receiving an invented crosswalk.
+
+This is an exact-code coverage result, not a completed geography validation. Code
+changes, the missing Laiwu target code, multiple names attached to some codes, and
+consistency among `city_code`, `landchina_city_code`, province, and names require an
+explicit historical-to-2005 crosswalk. The geography gate therefore remains OPEN.
+
+![](../output/prefecture_land_listing/audit/figures/target_city_coverage.png){fig-alt="Number and share of target cities with at least one land contract by year from 2001 to 2010"}
+
+| Year | Target cities observed | Share | Matched contracts |
+|---:|---:|---:|---:|
+| 2001 | 10 / 282 | 3.5% | 40 |
+| 2002 | 22 / 282 | 7.8% | 82 |
+| 2003 | 42 / 282 | 14.9% | 228 |
+| 2004 | 53 / 282 | 18.8% | 218 |
+| 2005 | 84 / 282 | 29.8% | 388 |
+| 2006 | 192 / 282 | 68.1% | 3,724 |
+| 2007 | 281 / 282 | 99.6% | 96,691 |
+| 2008 | 281 / 282 | 99.6% | 82,237 |
+| 2009 | 281 / 282 | 99.6% | 125,359 |
+| 2010 | 281 / 282 | 99.6% | 161,725 |
+
+This is the decisive identification failure. There is no defensible 2005 baseline
+for most target cities, and a balanced-sample restriction would leave a small,
+selected group of early-reporting cities.
+
+## Supply methods
+
+![](../output/prefecture_land_listing/audit/figures/supply_method_shares.png){fig-alt="Annual share of completed land contracts by supply method"}
+
+Across the full source, the largest categories are 挂牌出让 (852,387), 协议出让
+(654,088), 划拨 (653,191), 拍卖出让 (149,803), and 招标出让 (9,835). The
+composition is useful for a government-policy portfolio, but the early annual
+changes are inseparable from source expansion.
+
+## What can be studied now
+
+### Provisional descriptive 2007--2010 analysis
+
+The defensible immediate analysis is a provisional city-year description of
+completed supply:
+
+1. total contract count and area;
+2. industrial versus residential/commercial count and area shares;
+3. market, negotiated, and administrative-allocation shares;
+4. fourth-quarter and end-of-plan timing;
+5. associations of these outcomes with joint SO2/COD target doses and baseline
+   economic pressure.
+
+Use 2007 as the reference year for target-by-year interactions. Describe results as
+within-plan relative changes or associations, not as the total causal effect of the
+11th Five-Year Plan. Do not promote this to a production panel until the geography,
+encoding, duplicate-contract, date, and classification audits are completed.
+
+### Later-policy causal analysis
+
+The 2007--2020 period can support a conventional pre/post design for later
+environmental interventions, subject to treatment and pretrend validation. Candidate
+settings include the 2013 Air Pollution Action Plan, 2015 Water Pollution Action
+Plan, and central environmental inspections.
+
+### Stronger 11th-FYP design after new data
+
+Obtain listing-announcement data beginning by 2003--2004 with listing date, planned
+area and use, reserve price, format, bidder count, success/failure/cancellation,
+relisting, final price, and buyer. That archive would distinguish the government's
+listing decision from market selection into a completed contract.
+
+## Proposed outcome and estimator map
+
+| Outcome family | Primary measure | Estimator when authorized | Main caveat |
+|---|---|---|---|
+| Supply scale | count; total area | PPML; `asinh` OLS sensitivity | coverage and extensive margin |
+| Composition | industrial and residential/commercial shares | percentage-point OLS | category crosswalk must be frozen |
+| Supply method | listing/auction/agreement/allocation shares | percentage-point OLS | completed contracts only |
+| Timing | Q4 share; 2009--2010 share | OLS or fractional response | contract date may lag listing |
+| Price/subsidy | median and area-weighted unit price | parcel model plus city-year aggregates | units, zeros, outliers unresolved |
+| Firm targeting | dirty-industry or entrant share | city-year primary; parcel DDD secondary | holder-ID linkage unvalidated |
+
+When causal estimation becomes valid, use joint SO2 and COD target doses, city fixed
+effects, province-by-year fixed effects, and predetermined baseline-pressure-by-year
+controls. Cluster by city and report province-clustered or wild-cluster sensitivity.
+Do not control for contemporaneous growth, realized pollution reduction, fiscal
+outcomes, or post-policy industrial composition.
+
+## Audit gates
+
+| Gate | Status | Interpretation |
+|---|---|---|
+| Partition schema | CONDITIONAL | Names agree; storage types differ across partitions |
+| Character encoding | CONDITIONAL | No replacement characters; broader validation remains open |
+| Transaction date | PASS | 2,325,995 parseable non-placeholder dates |
+| Target geography | OPEN | 281 exact-code matches; history/name reconciliation incomplete |
+| Malformed rows | OPEN | Eight payload rows quarantined pending reconstruction |
+| Listing interpretation | FAIL | Successful contracts are not the universe of listings |
+| Unit validation | OPEN | Price and area units undocumented |
+| Causal estimation authorization | **NO** | Pre-policy coverage and selection gates fail |
+
+## Reproducibility
+
+- Main audit: `scripts/R/prefecture_land_contract_audit.R`
+- Independent verification: `scripts/R/prefecture_land_contract_verify.R`
+- Machine-readable bundle: `output/prefecture_land_listing/audit/land_audit_bundle.rds`
+- City-year panel: `output/prefecture_land_listing/audit/city_year_land_contracts.rds`
+- Target-period panel: `output/prefecture_land_listing/audit/target_city_year_2001_2010.rds`
+- Malformed-row quarantine: `output/prefecture_land_listing/audit/tables/malformed_rows.csv`
+- Research design memo: `quality_reports/research_ideation_land_supply_environmental_pressure.md`
+
+The independent verification suite passes all 16 mechanical and provenance checks.
+This verifies the audit accounting and declared open gates; it does not certify a
+production analysis panel or override the explicit **NO** decision on causal
+estimation.

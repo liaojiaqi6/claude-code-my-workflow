@@ -1,0 +1,266 @@
+---
+title: "Land Supply under Environmental and Economic Pressure"
+subtitle: "Provisional prefecture associations from completed contracts, 2007–2010"
+date: "2026-11-21"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    theme: default
+    code-fold: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+library(data.table)
+library(knitr)
+
+table_dir <- file.path(
+  "..", "output", "prefecture_land_listing",
+  "estimates_2007_2010", "tables"
+)
+figure_dir <- file.path(
+  "..", "output", "prefecture_land_listing",
+  "estimates_2007_2010", "figures"
+)
+
+sample_summary <- fread(file.path(table_dir, "sample_summary.csv"))
+dynamic <- fread(file.path(table_dir, "dynamic_coefficients.csv"))
+cumulative <- fread(file.path(table_dir, "cumulative_coefficients.csv"))
+heterogeneity <- fread(file.path(
+  table_dir, "heterogeneity_dynamic_coefficients.csv"
+))
+heterogeneity_cumulative <- fread(file.path(
+  table_dir, "heterogeneity_cumulative_coefficients.csv"
+))
+decision <- fread(file.path(table_dir, "result_decision.csv"))
+warnings <- fread(file.path(table_dir, "measurement_warnings.csv"))
+selection <- fread(file.path(table_dir, "selection_diagnostics.csv"))
+
+fmt <- function(x, digits = 2) formatC(x, digits = digits, format = "f")
+fmt_p <- function(x) {
+  fifelse(x < 0.001, "<0.001", formatC(x, digits = 3, format = "f"))
+}
+```
+
+## Decision
+
+::: {.callout-important}
+These are **provisional associations**, not causal estimates of the 11th Five-Year
+Plan. The source observes completed contracts rather than all listing announcements,
+and stable land coverage begins only in 2007. All estimates use 2007 as an
+already-treated reference year.
+:::
+
+The strongest main-sample pattern is that cities with a 10-percentage-point stricter
+SO2 target had about a **4.4% higher completed-contract conditional mean in 2009**
+and **4.3% higher in 2010**, relative to its 2007 difference. This pattern survives Holm
+correction at the 10% level and remains similar after excluding boundary-flagged
+cities. It does **not** appear in recorded total area, so parcel splitting, contract
+composition, or reporting intensity are plausible alternatives to greater land
+supply.
+
+No cumulative 2007–2010 target association survives the prespecified Holm correction.
+The evidence therefore concerns within-plan evolution, not a persistent level
+difference across the whole four-year period.
+
+## Sample and specification
+
+```{r}
+kable(sample_summary, digits = 0, caption = "Estimation samples")
+```
+
+The primary identifying sample contains 255 prefectures observed in every year from 2007
+through 2010 and with complete 2001–2004 controls. Each model includes joint SO2 and
+COD target doses, city fixed effects, province-by-year fixed effects, and year
+interactions with pre-assignment GDP per capita and secondary-sector dependence.
+Counts and recorded area use PPML; shares use OLS. City-clustered inference is primary
+for within-plan models, with 23-province clustering reported as a sensitivity. To
+address the limited cluster count, the report also gives a 9,999-replication Webb
+six-point one-step score-bootstrap sensitivity with fixed analytic studentization.
+
+Seven covariate-complete cities are excluded because each is the only observed city
+in its province; retaining them would cause the fixed-effect estimator to drop them
+silently. The boundary-excluded specification uses 251 cities in 22 provinces.
+
+```{r}
+kable(selection, digits = 3, caption = "Selection into the identifying sample")
+```
+
+One target-dose unit is a 10-percentage-point difference in the assigned reduction
+target. Scale coefficients are transformed to percentages; share coefficients are
+reported in percentage points.
+
+## Within-plan evolution
+
+![](../output/prefecture_land_listing/estimates_2007_2010/figures/dynamic_scale.png){fig-alt="SO2 and COD target-dose associations with completed contract counts and recorded contract area in 2008 through 2010 relative to 2007"}
+
+```{r}
+count_results <- dynamic[
+  sample == "primary_common_sample" & inference == "city_cluster" &
+    outcome == "contracts" & target == "SO2" & year %in% c(2009L, 2010L),
+  .(
+    Year = year,
+    Target = target,
+    `Estimate (%)` = fmt(display_estimate),
+    `95% CI` = paste0(
+      "[", fmt(display_conf_low), ", ", fmt(display_conf_high), "]"
+    ),
+    `Raw p` = fmt_p(p_value),
+    `Holm p` = fmt_p(p_value_holm)
+  )
+]
+kable(count_results, align = c("r", "l", "r", "r", "r", "r"),
+  caption = "SO2 target intensity and completed-contract growth relative to 2007"
+)
+```
+
+With province-clustered analytic inference, the 2010 coefficient has `p = 0.0018`
+and Holm-adjusted `p = 0.0865`; the 2009 Holm-adjusted value is `0.1241`. The Webb
+score-bootstrap sensitivity gives Holm-adjusted `p = 0.0048` for each year. Neither
+SO2 nor COD target intensity shows a multiplicity-robust analytic association with
+the conditional mean of recorded contract area.
+
+![](../output/prefecture_land_listing/estimates_2007_2010/figures/dynamic_composition.png){fig-alt="SO2 and COD target-dose associations with land-use, supply-method, and fourth-quarter shares in 2008 through 2010 relative to 2007"}
+
+Several composition coefficients are nominally significant, including lower
+residential/commercial area share and lower negotiated-transfer share for COD-target
+cities in particular years, but none survives correction across the full main
+dynamic family. They should not be treated as established findings.
+
+## Economic-pressure heterogeneity
+
+The primary moderator is mean secondary-sector GDP dependence during 2001–2004,
+standardized across the estimation sample. The coefficient asks how the target-dose
+association changes when industrial dependence is one standard deviation higher.
+
+```{r}
+selected_keys <- data.table(
+  outcome = c(
+    "market_area_share", "fourth_quarter_share", "industrial_area_share"
+  ),
+  year = c(2010L, 2010L, 2010L),
+  target = c("COD", "SO2", "COD")
+)
+selected_heterogeneity <- merge(
+  heterogeneity[pressure == "z_pre_secondary"],
+  selected_keys,
+  by = c("outcome", "year", "target"),
+  all = FALSE
+)[, .(
+  Outcome = outcome_label,
+  Year = year,
+  Target = target,
+  Inference = fifelse(
+    inference == "city_cluster", "City clustered", "Province clustered"
+  ),
+  `Interaction estimate` = fmt(display_estimate),
+  `Raw p` = fmt_p(p_value),
+  `Holm p` = fmt_p(p_value_holm),
+  `Webb p` = fifelse(
+    inference == "province_cluster", fmt_p(p_value_wild_score), "—"
+  ),
+  `Webb + Holm p` = fifelse(
+    inference == "province_cluster", fmt_p(p_value_wild_holm), "—"
+  )
+)]
+setorder(selected_heterogeneity, Outcome, Inference)
+kable(selected_heterogeneity,
+  caption = "Selected target × pre-assignment industrial-dependence interactions"
+)
+```
+
+The most stable pressure result is the COD interaction for market-oriented supply.
+In 2010, a one-standard-deviation increase in pre-assignment secondary-sector
+dependence is associated with a **2.52-percentage-point larger** COD-target
+relationship with the tender/auction/listing area share, relative to 2007. It
+survives Holm correction under both city and province clustering.
+
+This result is consistent with economically dependent cities moving toward more
+market-form contracts under COD pressure, but it does not reveal whether the change
+reflects green restructuring, compensation, demand selection, or reporting. The
+industrial-area interaction is significant only with province clustering; the SO2
+fourth-quarter interaction survives correction only with city clustering. Those
+patterns are inference-sensitive.
+
+An exploratory industrial-VAT/GDP moderator produces a strong positive COD
+interaction for the completed-contract conditional mean in 2008 (about 3.82% per one-standard-
+deviation increase in dependence, multiplicity-robust under both clustering choices).
+This specification retains the secondary-sector control and requires all four
+pre-assignment VAT years. Because it is a secondary moderator and an isolated
+early-year result, it should be treated as hypothesis-generating.
+
+## Cumulative 2007–2010 associations
+
+![](../output/prefecture_land_listing/estimates_2007_2010/figures/cumulative_associations.png){fig-alt="Cumulative SO2 and COD target-dose associations with completed land-contract scale, composition, supply methods, and timing from 2007 to 2010"}
+
+```{r}
+cumulative_headline <- cumulative[
+  sample == "primary_common_sample" & inference == "province_cluster"
+][order(p_value),
+  .(
+    Outcome = outcome_label,
+    Target = target,
+    Estimate = fmt(display_estimate),
+    Unit = display_unit,
+    `Raw p` = fmt_p(p_value),
+    `Holm p` = fmt_p(p_value_holm),
+    `Webb p` = fmt_p(p_value_wild_score),
+    `Webb + Holm p` = fmt_p(p_value_wild_holm)
+  )
+]
+kable(cumulative_headline,
+  caption = "Cumulative associations with province-clustered inference"
+)
+```
+
+The nominal SO2 association with negotiated-transfer share is 0.34 percentage
+points, but its analytic familywise-adjusted p-value is not significant. Its Webb
+score-bootstrap sensitivity is smaller; because the analytic and bootstrap
+conclusions differ and this is a cross-section without a pre-land baseline, it is
+not promoted as a finding. No cumulative main association survives the primary
+analytic multiple-testing correction.
+
+For the primary industrial-dependence moderator, the cumulative cross-section shows
+a negative SO2 interaction for completed-contract count and a negative COD
+interaction for fourth-quarter share. These are between-city associations without a
+pre-land baseline, so the dynamic interaction evidence receives greater weight.
+
+## Interpretation
+
+The results offer two hypotheses worth pursuing with genuine listing-announcement
+data:
+
+1. Stricter SO2 targets may be associated with a higher completed-contract count but
+   not higher recorded total area late in the plan—consistent with smaller parcels,
+   composition changes, or reporting differences.
+2. Under COD pressure, industrially dependent cities may change the *method* of land
+   transfer toward tender, auction, or listing instead of simply reducing industrial
+   land allocation.
+
+Neither pattern yet demonstrates how governments balance environmental compliance,
+growth, and fiscal revenue. That interpretation requires listing dates, reserve
+prices, failed and withdrawn listings, validated land-use categories, and a stable
+pre-2006 source.
+
+## Scientific gates
+
+```{r}
+kable(decision, caption = "Result-interpretation gates")
+```
+
+```{r}
+kable(warnings, caption = "Measurement and identification warnings")
+```
+
+## Reproducibility
+
+- Estimation script: `scripts/R/prefecture_land_contract_estimate.R`
+- Verification script: `scripts/R/prefecture_land_contract_estimate_verify.R`
+- Processed panel: `output/prefecture_land_listing/estimates_2007_2010/analysis_panel.rds`
+- All models: `output/prefecture_land_listing/estimates_2007_2010/models/all_models.rds`
+- Coefficients: `output/prefecture_land_listing/estimates_2007_2010/coefficient_bundle.rds`
+- Full CSV tables and PDF/PNG figures are stored under the same output directory.
