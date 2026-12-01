@@ -1,0 +1,8 @@
+# Shi and Xu Table 2 on the project’s cleaned final-GY ASIF sample
+
+Use the November 23 final-GY production panel underlying the November 26 analyses. Select its manufacturing firm-years in 2002–2009 after the production cleaning. Preserve the earlier runs and reconstruct the two export outcomes from original ASIF deliveries on these frozen firm-years.
+
+1. Verify the production panel, its keys and the relationship with the earlier November 20 manufacturing panel. Recover export deliveries and historical industry fields by original source record and verify final identity and year. Retain the project’s original span, stayer and employment rules as encoded in membership.
+2. Document coverage after limiting the window, enforcing the paper’s province and historical industry assignments and requiring a nonnegative, observed export delivery. A recorded zero contributes to the exporter-share denominator. Take the log of the arithmetic mean among positive exporters for column 2, at 1998 prices.
+3. For each outcome estimate the paper’s SO₂-only triple interaction with cell firm-count weights, the three pairwise fixed effects and province–industry clustered uncertainty. Keep the previous reconstruction’s zero-target rule and industry emissions. Compare results against the published Table 2 and our independent reconstruction on the broader sample.
+4. Show the project’s existing joint SO₂/COD extension separately, using precisely the same cells and weights within each outcome. Verify cell keys, fit sizes, reference coefficients, and render the results and sample flow in one offline HTML file.
