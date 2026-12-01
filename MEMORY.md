@@ -56,6 +56,8 @@ overwriting accepted releases.
 
 ## Research and presentation preferences
 
+[LEARN:thesis-literature] Journal-length literature positioning → develop a separate PhD thesis chapter. Give a logical outline before searching, then build a detailed, section-by-section account of theory, policy institutions, identification, outcomes, and competing findings. Give firm exit its own treatment within firm behavior. Start with Zotero and then extend the search to primary online sources.
+
 [LEARN:CESD-presentation] PPML-first CESD slides limited mainly to emissions -> user requested log-OLS presentation in the ASIF table style on 2026-10-23, with emissions, intensities, generation, removal and facilities, plus event studies for every dependent variable. Version 4 keeps six positive-valued outcomes in plain logs and four share/indicator outcomes in levels (displayed in percentage points), preserves earlier versions, and shows all target-group paths together for each outcome/model/definition. The new ten-outcome CESD Holm families are 120/80 static slopes and 20 joint tests per test version; they replace the earlier CESD families only in v4, not in historical results.
 
 [LEARN:regression-tables] Separate target comparison slides, sales-only ladders and vertically centered regressor labels -> user requested preserved v3 on 2026-10-23: combine pooled SO2/COD comparisons as Panels A/B, put all five ASIF outcomes in columns, present each model's complete results before comparing models, and place regressor labels on coefficient rows with SEs underneath. Apply to both I1 and I3; distinguish separate arms from joint fits.
