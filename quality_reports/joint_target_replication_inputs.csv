@@ -1,0 +1,9 @@
+specification_id,local_input,faithful_replication_ready,missing_or_non_equivalent_input,first_task
+P1_baseline,I3_2005_proxy,FALSE,"2003-2005 average industry emissions; original province targets; exact cleaning and deciles",Retrieve original exposure series and target table
+P1_COD_control,I3_SO2_and_COD_2005_proxies,FALSE,"Same gaps as P1 baseline; original COD industry list",Lock identical sample to baseline
+P2_OLS,2005_SO2_total,FALSE,"2003-2005 exposure; GB1994 mapping; log-zero convention; exporter aggregation",Resolve log-zero convention before any target transformation
+P2_IV,no_ventilation_input_verified,FALSE,"P2 OLS inputs plus matching ventilation instrument",Do not substitute a convenient alternative instrument
+P3_WP_DDD,city_target_rate_and_30_industry_emissions,FALSE,"Absolute reduction allocation; 39-industry denominator and output weights; AESPF matching",Inspect published replication deposit and distinguish versions
+P4_joint,no_exact_equations_verified,FALSE,"Final full text and supplement; firm baseline emissions",Obtain final Eqs 1-4 before novelty or model comparison
+P5_productivity,current_2001_2009_panel,FALSE,"1998-2000; original productivity and controls; catalogue mapping; inference",Read original appendix before implementing
+P6_COD,no_exact_equations_verified,FALSE,"Full paper and replication metadata",Retrieve complete methods
