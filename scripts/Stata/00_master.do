@@ -5,16 +5,18 @@
 * Author: Jiaqi Liao
 * Last modified: 2026-03-25
 *=================================================================*
-* Entry point for the full analysis pipeline.
-* Run this file to reproduce all results from scratch.
+* Legacy manufacturing analysis. Run from the project root with prepared inputs.
 *
 * PIPELINE:
 *   Step 1a: matchPK.do            → match m*.dta + gq*.dta panels
 *   Step 1b: merge_tfp_ASIF_name.do → merge TFP into ASIF panel
-*   Step 2:  [i&k9809_202509.do]   → capital stock (skipped this stage)
+*   Step 2:  [i&k9809.do]          → capital stock (skipped this stage)
 *   Step 3:  clean_ASIF_202509.do  → clean & filter ASIF → ASIF0109.dta
 *   Step 4:  clean_pollution.do    → industry pollution intensity
-*   Step 5:  graph_stat_4 groups_level.do → DDD + event-study regressions
+*   Step 5a: 01_sample_prep.do           → merge & construct analysis_sample.dta
+*   Step 5b: 02_ddd_baseline.do          → baseline DDD → ddd_baseline.tex
+*   Step 5c: 03_event_study.do           → event study + pre-trend test → ES_*.tif
+*   Step 5d: 04_robustness_pollution.do  → alternative pollution groups
 *=================================================================*
 
 * Reject retired registry commands before changing the caller's Stata session.
@@ -26,7 +28,7 @@ if inlist("`task'", "registry_resolutions", "exact_registry_merge", "unique_regi
 
 clear all
 set more off
-cap log close
+capture log close legacy_master
 
 * --- Global path definitions (all paths relative to project root) ---
 global root    "."
@@ -43,7 +45,7 @@ cap mkdir "${data}/temp"
 
 * --- Session log ---
 local fn1 = subinstr("`c(current_date)'"," ","",3)
-log using "${logs}/s`fn1'_master.log", text replace
+log using "${logs}/s`fn1'_master.log", name(legacy_master) text replace
 
 * =================================================================
 * Steps 1–4: DATA PREPARATION (outputs already exist — uncomment to re-run)
@@ -60,7 +62,7 @@ log using "${logs}/s`fn1'_master.log", text replace
 
 * Step 2: Calculate real capital stock and investment [SKIPPED THIS STAGE]
 *         Output: i&k_9809.dta
-* do "${scripts}/i&k9809_202509.do"
+* do "${scripts}/i&k9809.do"
 
 * Step 3: Clean ASIF panel (filter, winsorise, deflate, create deciles)
 *         Output: ${data}/ASIF0109.dta
@@ -74,9 +76,26 @@ log using "${logs}/s`fn1'_master.log", text replace
 * Step 5: MAIN ANALYSIS — DDD + Event Study (active)
 * =================================================================
 * Inputs:  ${data}/ASIF0109.dta, ${data}/Target_11FYP.dta, ${data}/pollution.dta
-* Outputs: ${output}/baseline/*.xls (regression tables), *.tif (event-study graphs)
+* Outputs: ${data}/analysis_sample.dta
+*          ${output}/baseline/ddd_baseline.tex  (LaTeX regression table)
+*          ${output}/baseline/ES_*.tif          (event-study figures)
+*          ${output}/baseline/ES_pretrend.txt   (pre-trend p-values)
 
-do "${scripts}/graph_stat_4 groups_level.do"
+* Step 5a: Build analysis sample (merge treatment + pollution, construct variables)
+do "${scripts}/01_sample_prep.do"
+
+* Step 5b: Baseline DDD regression table → LaTeX
+do "${scripts}/02_ddd_baseline.do"
+
+* Step 5c: Event study figures + formal pre-trend test (testparm)
+do "${scripts}/03_event_study.do"
+
+* Step 5d: Robustness — alternative pollution industry definitions
+*          (Alt A: non-overlapping, Alt B: exclude ind26, Alt C: COD-only)
+do "${scripts}/04_robustness_pollution.do"
+
+* Earlier single-file analysis
+* do "${scripts}/graph_stat_4 groups_level.do"
 
 * =================================================================
-log close
+log close legacy_master
