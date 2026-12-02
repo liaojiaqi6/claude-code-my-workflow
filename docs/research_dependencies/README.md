@@ -2,6 +2,8 @@
 
 Use the [input and source register](inputs.json) to identify what belongs to a Git checkout and what an authorized researcher must obtain separately. Each local file has an expected path, byte count, SHA-256, checksum source and access category. Some hashes come from the published release or author-package receipt. Others identify the copy inventoried on December 2. Paths are relative to the repository except for the land files under `LAND_DATA_DIR`.
 
+The [December 2 verification record](../../quality_reports/research_dependency_closure_20261202.md) reports the committed-tree checks, four presentation builds and remaining gaps.
+
 ## Verify a commit
 
 ```sh
