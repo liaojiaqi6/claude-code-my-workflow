@@ -2,6 +2,10 @@
 # -text disables line-ending conversion; ordinary text diffs remain available.
 # Exact reviewed paths only. Do not run git add --renormalize.
 # Current editable documentation and unrelated files retain their existing policy.
+# Preserve the historical publication review and the source hashes in the October evidence.
+/quality_reports/2026-11-14_ASIF9813_CARD_review.md -text
+/scripts/R/industry_asif_activity_probe.R -text
+/scripts/R/industry_deflator_probe.R -text
 /Data/CURRENT_ASIF_CARD_LINKAGE.txt -text
 /Data/MAIN_ANALYSIS_DATA.txt -text
 /archive/asif_card_legacy_20261110/scripts/R/export_fullname_card.R -text
