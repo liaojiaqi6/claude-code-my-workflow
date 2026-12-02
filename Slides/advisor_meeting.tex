@@ -1,0 +1,662 @@
+%=====================================================%
+% Environmental Regulations and Firm Behavior
+% Advisor meeting: project status and decisions
+% Author: Jiaqi Liao, Renmin University of China
+%=====================================================%
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{beaver}
+
+%--- Packages ---
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{Lato}
+\setsansfont{Lato}
+\setmonofont{Latin Modern Mono}
+\setCJKmainfont{FandolHei}
+\setCJKsansfont{FandolKai}
+
+%--- Colors ---
+\definecolor{rucred}{RGB}{191, 49, 49}
+\definecolor{wred}{RGB}{213, 94, 0}
+\definecolor{rucblue}{RGB}{0, 62, 116}
+\definecolor{alertred}{RGB}{213, 94, 0}
+\definecolor{goodgreen}{RGB}{0, 158, 115}
+
+%--- Beamer theme ---
+\setbeamercolor{titlelike}{fg=white, bg=rucred}
+\setbeamercolor{frametitle}{fg=rucred}
+\setbeamerfont{title}{family=\rmfamily, series=\bfseries}
+\setbeamerfont{frametitle}{family=\rmfamily, size=\normalsize, series=\bfseries}
+\setbeamercolor{structure}{fg=rucred}
+\setbeamercolor{alerted text}{fg=wred}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{--}
+\setbeamercolor{itemize item}{fg=rucblue}
+\setbeamercolor{itemize subitem}{fg=rucblue}
+\setbeamercolor{enumerate item}{fg=rucblue}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{block title}{bg=rucred!15, fg=rucred}
+\setbeamercolor{block body}{bg=rucred!5}
+\setbeamersize{text margin left=1em, text margin right=1em}
+%--- Commands ---
+\newcommand{\yes}{\textcolor{goodgreen}{\checkmark}}
+\newcommand{\warn}{\textcolor{alertred}{$\triangle$}}
+\newcommand{\hd}[1]{\textbf{\color{rucblue}#1}}
+
+%=====================================================%
+\title[11th FYP \& Firms]{Environmental Regulations and Firm Behavior}
+\subtitle{Project status and open decisions --- advisor meeting}
+\author[Jiaqi Liao]{Jiaqi Liao}
+\institute[RUC]{Renmin University of China}
+\date[\today]{\textrm{\today}}
+%=====================================================%
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \begin{center}
+    \includegraphics[width=0.13\linewidth]{pic/Renmin_Univ_Logo.eps}
+  \end{center}
+\end{frame}
+
+%--- TL;DR ---
+\begin{frame}{Where the Project Stands}
+
+\begin{block}{One-paragraph summary}
+\small Using ASIF firm data (2001--2009) and city-level 11th FYP reduction targets, a triple-difference design finds that
+\textbf{stricter COD targets reduced output, sales and profit of food \& beverage firms} (the industries that are heavy COD but not heavy SO\textsubscript{2} emitters).
+The SO\textsubscript{2} arm is mostly null and repeatedly fails pre-trend tests.
+\end{block}
+
+\medskip
+\begin{columns}[T]
+\column{0.48\textwidth}
+\hd{Done}
+\begin{itemize}\small
+  \item Data pipeline: Stata cleaning $\to$ R analysis (16 scripts)
+  \item Baseline DDD, event studies, $\sim$10 alternative identification strategies
+  \item Three result decks (Mar--Jun 2026)
+  \item Latest work (Jun 24--25): COD-focused design without SO\textsubscript{2} trimming
+\end{itemize}
+
+\column{0.48\textwidth}
+\hd{Not done}
+\begin{itemize}\small
+  \item Paper draft (\texttt{Paper/} is still empty)
+  \item Mechanisms (TFP, entry/exit, relocation)
+  \item Effect sizes in economic units (\% of pre-period mean)
+  \item Final choice of main specification $\Rightarrow$ \alert{need your input}
+\end{itemize}
+\end{columns}
+
+\end{frame}
+
+%=====================================================%
+\section{Question and Setting}
+%=====================================================%
+
+\begin{frame}{Research Question and Setting}
+
+\textbf{How do binding pollution-reduction targets affect firm performance?}
+
+\bigskip
+\begin{columns}[T]
+\column{0.50\textwidth}
+\hd{Policy: 11th Five-Year Plan (2006--2010)}
+\begin{itemize}\small
+  \item First \emph{binding} environmental targets in Chinese planning
+  \item National goal: cut SO\textsubscript{2} and COD by 10\% from 2005
+  \item Targets cascade province $\to$ city; cities get different cuts
+  \item Officials evaluated on meeting them (cadre evaluation)
+\end{itemize}
+
+\column{0.46\textwidth}
+\hd{Two pollutants, two sets of industries}
+\begin{itemize}\small
+  \item SO\textsubscript{2} (air): combustion --- petroleum refining, non-metal minerals (cement, glass), nonferrous smelting
+  \item COD (water): organic waste --- food processing, food manufacturing, beverages
+  \item This lets each target act as a placebo for the other pollutant's industries
+\end{itemize}
+
+\medskip
+\hd{Outcomes}\\
+{\small ln(employment), ln(output), ln(sales), real profit, real value added}
+\end{columns}
+
+\end{frame}
+
+%--- Data ---
+\begin{frame}{Data}
+
+\begin{columns}[T]
+\column{0.50\textwidth}
+\hd{Firms: Annual Survey of Industrial Firms}
+\begin{itemize}\small
+  \item 2001--2009, firms above designated size
+  \item Full analysis sample: \textbf{1,051,068} firm-years, \textbf{148,425} firms, \textbf{328} cities
+  \item Pre-period 2001--2005, post 2006--2009
+  \item Real VA missing for $\sim$20\% of obs.\ (mostly late years)
+\end{itemize}
+
+\medskip
+\hd{Industry pollution: 2005 environmental statistics}
+\begin{itemize}\small
+  \item SO\textsubscript{2} and COD by CIC 2-digit industry
+  \item Two measures: total emissions and emissions per unit output
+  \item Industries ranked into quartiles; Q4 = ``polluting''
+\end{itemize}
+
+\column{0.46\textwidth}
+\hd{Treatment: city reduction targets (\% cut)}
+
+\medskip
+\makebox[\columnwidth][c]{%
+\small
+\begin{tabular}{lc}
+\toprule
+COD target & Value \\
+\midrule
+Min / Max & $-131.2$ / $56.1$ \\
+p10 / p90 & $2.0$ / $19.7$ \\
+Median & $11.6$ \\
+Cities with negative target & 19 of 328 \\
+\bottomrule
+\end{tabular}}
+
+\medskip
+{\small SO\textsubscript{2} targets are much more dispersed: from $-261\%$ to $+54\%$. These outliers turned out to drive most of the pre-trend problems.}
+\end{columns}
+
+\end{frame}
+
+%--- Map ---
+\begin{frame}{Variation in Targets Across Cities}
+\centering
+\includegraphics[width=0.92\linewidth]{pic/legacy_results/map_targets_11FYP_city.png}
+
+\scriptsize Identification uses within-province, cross-city variation in targets, interacted with industry pollution type.
+\end{frame}
+
+%--- Design ---
+\begin{frame}{Empirical Design: Triple Difference}
+
+\begin{columns}[T]
+\column{0.32\textwidth}
+\hd{1. City}\\[2pt]
+{\small Continuous reduction target $\tau_c$ (\% cut)}
+\column{0.32\textwidth}
+\hd{2. Industry}\\[2pt]
+{\small Polluting in COD only, SO\textsubscript{2} only, or both}
+\column{0.32\textwidth}
+\hd{3. Time}\\[2pt]
+{\small Post $=1$ for 2006--2009}
+\end{columns}
+
+\bigskip
+\begin{equation*}
+  y_{fict} = \beta_{\text{COD}}\,(\tau^{\text{COD}}_c \cdot \text{Post}_t \cdot \text{COD}_i)
+           + \beta_{\text{SO}_2}\,(\tau^{\text{SO}_2}_c \cdot \text{Post}_t \cdot \text{SO2}_i)
+           + \alpha_{ct} + \alpha_{it} + \alpha_{ci} + \varepsilon_{fict}
+\end{equation*}
+
+\begin{itemize}\small
+  \item Fixed effects: city$\times$year, industry$\times$year, city$\times$industry
+  \item SE clustered at province$\times$industry ($\approx$590 clusters)
+  \item Optional: province$\times$group linear trends
+  \item Validation: event study with joint $F$-test on 2001--2004 leads (2005 = reference); \textbf{pass if $p>0.10$}
+  \item Placebo: COD target $\times$ SO\textsubscript{2} industries, and vice versa, should be zero
+\end{itemize}
+
+\end{frame}
+
+%--- Industries ---
+\begin{frame}{Industry Classification (Total Emissions, Top Quartile)}
+
+\begin{columns}[T]
+\column{0.55\textwidth}
+\makebox[\columnwidth][c]{%
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cllcc}
+\toprule
+CIC & Industry & Group & SO\textsubscript{2} & COD \\
+\midrule
+13 & Food processing     & \textbf{COD-only} & Q3 & Q4 \\
+14 & Food manufacturing  & \textbf{COD-only} & Q3 & Q4 \\
+15 & Beverages           & \textbf{COD-only} & Q3 & Q4 \\
+\midrule
+25 & Petroleum refining  & SO2-only & Q4 & Q3 \\
+31 & Non-metal minerals  & SO2-only & Q4 & Q3 \\
+33 & Nonferrous metals   & SO2-only & Q4 & Q3 \\
+\midrule
+17 & Textiles            & Both & Q4 & Q4 \\
+22 & Papermaking         & Both & Q4 & Q4 \\
+26 & Chemicals           & Both & Q4 & Q4 \\
+32 & Ferrous metals      & Both & Q4 & Q4 \\
+\bottomrule
+\end{tabular}}
+
+\column{0.42\textwidth}
+\hd{Key facts}
+\begin{itemize}\small
+  \item No ``clean'' COD industry exists: every Q4 COD emitter is at least Q3 in SO\textsubscript{2}
+  \item ``Both'' industries face both targets, so they are excluded from the main spec
+  \item An emission-\emph{intensity} version (I1) adds pharmaceuticals (27) to COD-only; results are similar but weaker
+\end{itemize}
+\end{columns}
+
+\medskip
+\scriptsize Quartiles of 2005 total emissions. CIC 2-digit names follow GB/T 4754-2002.
+
+\end{frame}
+
+%=====================================================%
+\section{How We Got Here}
+%=====================================================%
+
+\begin{frame}{The Identification Journey (March--June 2026)}
+
+\makebox[\linewidth][c]{%
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+\textbf{Stage} & \textbf{What changed} & \textbf{What we learned} \\
+\midrule
+Def 1 (Mar) & Hard-coded industry lists, Both = \{26\} & Both-group pre-trends fail badly (single industry) \\[2pt]
+Def 2 (Mar) & Data-driven quartiles from pollution data & \yes\ COD-only clean 5/5; \warn\ SO2-only fails profit \& emp ($p=0.012$) \\[2pt]
+Alternatives (Mar) & Prov.\ trends, prov$\times$year FE, binary target, dose-response, prov$\times$ind trends & COD-only passes in \emph{every} spec; SO2 profit only fixed by binary target \\[2pt]
+Binary grid (Jun) & 6 target cutoffs $\times$ 10 industry definitions & 10/10 only if dual polluters are relabeled ``SO2-only'' --- hard to defend \\[2pt]
+Continuous + trim (Jun 17) & Drop cities in top/bottom 10\% of \emph{either} target & \yes\ 10/10 pre-trends for both arms; 211 cities \\[2pt]
+COD-focused (Jun 24--25) & Avoid SO\textsubscript{2} trimming; try 12 alternatives & Mild COD trim + SO2 arm as control works best (next section) \\
+\bottomrule
+\end{tabular}}
+
+\medskip
+\small\textbf{Consistent message:} the COD result is stable; the SO\textsubscript{2} arm is fragile and drives the sample restrictions.
+
+\end{frame}
+
+%--- Current joint spec ---
+\begin{frame}{Current ``Official'' Spec: Both Targets, 10\% Trim on Each}
+
+\begin{table}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l*{5}{c}}
+\toprule
+ & ln(Emp) & ln(Output) & ln(Sales) & Real Profit & Real VA \\
+\midrule
+\multicolumn{6}{l}{\textit{No province trends}} \\[2pt]
+COD tgt $\times$ Post $\times$ COD-only & $0.002$ & $-0.005^{*}$ & $-0.006^{*}$ & $-184.6^{***}$ & $-268.1^{*}$ \\
+  & $(0.002)$ & $(0.003)$ & $(0.003)$ & $(58.7)$ & $(148.3)$ \\
+SO2 tgt $\times$ Post $\times$ SO2-only & $0.001$ & $-0.001$ & $-0.000$ & $-17.5$ & $-44.3$ \\
+  & $(0.001)$ & $(0.001)$ & $(0.001)$ & $(14.8)$ & $(41.5)$ \\[4pt]
+\multicolumn{6}{l}{\textit{With province$\times$group trends}} \\[2pt]
+COD tgt $\times$ Post $\times$ COD-only & $-0.003$ & $-0.004$ & $-0.004$ & $-63.4$ & $-132.7$ \\
+  & $(0.002)$ & $(0.003)$ & $(0.003)$ & $(63.1)$ & $(132.8)$ \\
+SO2 tgt $\times$ Post $\times$ SO2-only & $-0.001$ & $-0.001$ & $-0.001$ & $-17.1$ & $-92.9^{**}$ \\
+  & $(0.002)$ & $(0.001)$ & $(0.001)$ & $(18.6)$ & $(46.5)$ \\
+\midrule
+Pre-trend tests passed & \multicolumn{5}{c}{No trends: 9/10 \quad With trends: 10/10} \\
+Obs.\ / cities & \multicolumn{5}{c}{696,314 / 211} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\small\warn\ \textbf{Problems:} trimming on SO\textsubscript{2} drops 29\% of cities (incl.\ Ningbo, Guangzhou) only to rescue the weak arm; one placebo is significant (COD target $\times$ SO2 industries, profit).
+
+\end{frame}
+
+%=====================================================%
+\section{Latest Work: COD-Focused Design}
+%=====================================================%
+
+\begin{frame}{Why Refocus on COD?}
+
+\begin{columns}[T]
+\column{0.50\textwidth}
+\hd{Arguments for a COD paper}
+\begin{itemize}\small
+  \item COD effect survives every identification strategy tried since March
+  \item SO\textsubscript{2} arm: mostly null, unstable pre-trends, needs aggressive sample cuts
+  \item Water pollution regulation is less studied than SO\textsubscript{2} (cf.\ two-control-zone literature)
+  \item Clean industry story: food \& beverage firms bear the cost
+\end{itemize}
+
+\column{0.46\textwidth}
+\hd{What we tested (Jun 24--25)}
+
+\smallskip
+{\small Goal: clean COD pre-trends \emph{without} trimming cities on SO\textsubscript{2}.}
+\begin{enumerate}\small
+  \item Wider COD-only trim (10/15/20\%)
+  \item Binary COD target (above median)
+  \item Control for SO\textsubscript{2} target instead of trimming
+  \item Winsorize COD target instead of dropping
+  \item Drop cities with negative COD targets
+\end{enumerate}
+\end{columns}
+
+\end{frame}
+
+%--- Scorecard ---
+\begin{frame}{Scorecard: COD Pre-Trend Tests (No Province Trends)}
+
+\makebox[\linewidth][c]{%
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrccccccr@{}}
+\toprule
+Approach & Obs. & Cities & Emp & Output & Sales & Profit & VA & Pass & Profit coef. \\
+\midrule
+Ref.: trim both 10\%          & 696k & 211 & .177 & .955 & .837 & .216 & .616 & \yes\ 5/5 & $-183^{***}$ \\
+\midrule
+COD trim 10\%                 & 835k & 244 & .129 & .936 & .958 & \warn .047 & .486 & 4/5 & $-145^{***}$ \\
+COD trim 15\%                 & 733k & 213 & \warn .090 & .848 & .773 & .168 & .899 & 4/5 & $-102^{*}$ \\
+COD trim 20\%                 & 608k & 183 & .275 & .310 & .307 & .182 & .122 & \yes\ 5/5 & $-90$ \\
+Binary (prov.\ median)        & 1051k & 328 & \warn .021 & .265 & .683 & .501 & \warn .002 & 3/5 & $-221$ \\
+Binary (national median)      & 1051k & 328 & \warn .062 & .926 & .965 & \warn .023 & .431 & 3/5 & --- \\
+Control SO2 arm, no trim      & 1051k & 328 & .348 & .305 & .269 & \warn .079 & .124 & 4/5 & $-77^{***}$ \\
+Winsorize p10/p90             & 1051k & 328 & \warn .068 & .903 & .831 & \warn .013 & .306 & 3/5 & $-163^{***}$ \\
+Winsorize p5/p95              & 1051k & 328 & .105 & .662 & .400 & \warn .007 & .167 & 4/5 & $-124^{***}$ \\
+Drop negative targets         & 1036k & 286 & \warn .020 & .340 & .612 & .134 & \warn .056 & 3/5 & $-69^{***}$ \\
+\midrule
+\textbf{Control SO2 arm + COD trim 5\%} & \textbf{954k} & \textbf{273} & \warn .086 & .989 & .999 & \textbf{.154} & .768 & 4/5 & $\mathbf{-136^{***}}$ \\
+\quad \textit{same, with prov.\ trends} & & & .189 & .847 & .902 & .176 & .651 & \yes\ 5/5 & $-37$ \\
+\bottomrule
+\end{tabular}}
+
+\medskip
+\scriptsize Entries are $p$-values of the joint test on 2001--2004 leads. COD-only = \{13,14,15\}. Binary national median: coefficient $-1{,}541^{***}$ is on a 0/1 treatment, not comparable.
+
+\end{frame}
+
+%--- Best candidate ---
+\begin{frame}{Leading Candidate: SO\textsubscript{2} Arm as Control + 5\% COD Trim}
+
+\begin{columns}[T]
+\column{0.40\textwidth}
+\hd{Specification}
+\begin{itemize}\small
+  \item Drop cities in the top/bottom 5\% of COD target only, i.e.\ outside $[-5.2, 29.7]$
+  \item Keep $\tau^{\text{SO}_2}\cdot\text{Post}\cdot\text{SO2}_i$ as a control instead of trimming on SO\textsubscript{2}
+  \item 953,584 obs., \textbf{273 cities} (vs.\ 211)
+\end{itemize}
+
+\medskip
+\hd{Why it is attractive}
+\begin{itemize}\small
+  \item Mild, easy-to-explain restriction
+  \item Profit pre-trend passes; effect remains large
+  \item 5/5 pass once province trends are added
+\end{itemize}
+
+\column{0.57\textwidth}
+\makebox[\columnwidth][c]{%
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+COD tgt $\times$ Post $\times$ COD-only & No trends & With trends \\
+\midrule
+ln(Emp)     & $0.0007$ \ $(0.0015)$ & $-0.0019$ \ $(0.0021)$ \\
+ln(Output)  & $-0.0046^{*}$ \ $(0.0026)$ & $-0.0012$ \ $(0.0021)$ \\
+ln(Sales)   & $-0.0043^{*}$ \ $(0.0025)$ & $-0.0005$ \ $(0.0021)$ \\
+Real Profit & $-136.5^{***}$ \ $(41.1)$ & $-37.4$ \ $(40.8)$ \\
+Real VA     & $-132.1$ \ $(111.0)$ & $11.6$ \ $(122.9)$ \\
+\midrule
+Pre-trends passed & 4/5 & 5/5 \\
+\bottomrule
+\end{tabular}}
+
+\medskip
+{\small\textbf{Reading:} a city with a 10 pp higher COD target saw output and sales of food \& beverage firms fall by $\approx$4.5\% relative to other industries in the same city.}
+
+\medskip
+{\small\warn\ Effects vanish with province trends (next slide).}
+\end{columns}
+
+\end{frame}
+
+%--- ES no trends ---
+\begin{frame}{Event Study: Leading Candidate, No Province Trends}
+\centering
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_a3b_cod5_notrend.png}
+
+\medskip
+\begin{itemize}\small
+  \item Output, sales, profit: flat before 2006, then a steady decline that grows each year --- the pattern you would expect from a target that tightens over the plan period
+  \item \warn\ Employment: leads rise from 2001 to 2004 ($p=0.086$). COD industries in high-target cities were adding workers faster before the policy
+  \item Real VA ends in 2007 because VA is not reported for 2008--2009
+\end{itemize}
+\end{frame}
+
+%--- ES with trends ---
+\begin{frame}{Event Study: With Province$\times$Group Trends}
+\centering
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_a3b_cod5_trend.png}
+
+\medskip
+\begin{itemize}\small
+  \item Every outcome shows the same shape: rising leads, then a decline after 2005
+  \item The linear trends are estimated on 2001--2009, so they partly fit the post-2006 decline as ``trend'' and tilt the pre-period upward
+  \item This is the known problem with trends estimated on the full sample when effects are dynamic (Borusyak, Jaravel \& Spiess)
+  \item \textbf{Suggested fix:} estimate trends on 2001--2005 only and extrapolate. Not yet run
+\end{itemize}
+\end{frame}
+
+%--- COD broad ---
+\begin{frame}{Should ``Both'' Industries Count as COD-Polluting?}
+
+\begin{columns}[T]
+\column{0.50\textwidth}
+\hd{Test}\\[2pt]
+{\small COD-polluting = COD-only + Both $=\{13,14,15,17,22,26,32\}$ (287k obs.\ vs.\ $\sim$80k). Same sample and controls as the leading candidate.}
+
+\medskip
+\makebox[\columnwidth][c]{%
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+ & COD-only & COD-only + Both \\
+\midrule
+Pre-trends, no trends   & 4/5 & 4/5 \\
+Pre-trends, with trends & \yes\ 5/5 & 4/5 \\
+Failing outcome         & Emp (.086) & Profit (.054/.073) \\
+\midrule
+Output coef.  & $-0.0046^{*}$ & $-0.0026$ \\
+Sales coef.   & $-0.0043^{*}$ & $-0.0029$ \\
+Profit coef.  & $-136.5^{***}$ & $-69.3^{*}$ \\
+\bottomrule
+\end{tabular}}
+
+\column{0.46\textwidth}
+\hd{Takeaway}
+\begin{itemize}\small
+  \item Adding the dual polluters roughly \textbf{halves} the effect and introduces a profit pre-trend failure
+  \item Consistent with ``Both'' industries also facing SO\textsubscript{2} pressure, which contaminates the comparison
+  \item Supports the narrow COD-only definition, but it limits the paper to three industries
+\end{itemize}
+\end{columns}
+
+\end{frame}
+
+%--- Other evidence ---
+\begin{frame}{Other Supporting Evidence (Earlier Specifications)}
+
+\begin{columns}[T]
+\column{0.48\textwidth}
+\hd{Ownership heterogeneity (Def 2 sample)}
+
+\smallskip
+\makebox[\columnwidth][c]{%
+\small
+\begin{tabular}{lcc}
+\toprule
+COD-only industries & SOE & Private \\
+\midrule
+Real profit & $-147$ & $-178^{**}$ \\
+Real VA     & $-186$ & $-805^{***}$ \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\small Private firms bear the burden; consistent with softer enforcement on SOEs.}
+
+\column{0.48\textwidth}
+\hd{Dose-response}\\[2pt]
+{\small Cities split into within-province COD-target quartiles. Q4 vs.\ Q1 cities pass pre-trends for all tested outcomes, and effects rise monotonically across quartiles --- support for the linear-intensity assumption.}
+
+\medskip
+\hd{Province$\times$year FE}\\[2pt]
+{\small Absorbing all province-level shocks leaves the COD-only result and its 5/5 pre-trend pass unchanged.}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Robustness to Samples and Classifications (March Baseline)}
+\centering
+\includegraphics[width=\linewidth]{pic/legacy_results/forest_cod_R.png}
+
+\medskip
+\begin{itemize}\small
+  \item COD target $\times$ Post $\times$ COD-intensive coefficient across 9 variants: balanced panel, excluding SOEs, large firms, excluding high-target cities, and four alternative industry cutoffs
+  \item Profit and VA effects are negative in the baseline and alternative samples; they shrink toward zero under looser industry definitions (tercile, median, any-polluter), echoing the ``Both'' result
+  \item These were run on the March specification and should be redone for the chosen main spec
+\end{itemize}
+\end{frame}
+
+%=====================================================%
+\section{Discussion}
+%=====================================================%
+
+\begin{frame}{Concerns I Expect from Referees}
+
+\begin{enumerate}\small
+  \item \textbf{Specification search.} Many trimming rules, cutoffs, and industry definitions have been tried, and passing pre-trends was the selection criterion. Need a principled, pre-specified main spec and to report the others transparently.
+  \item \textbf{Fragile pre-trends.} Several outcomes sit near $p=0.10$ (employment .086, profit .047--.079). Passing or failing a 10\% test is a weak criterion; Rambachan--Roth sensitivity bounds would be more convincing.
+  \item \textbf{Trends kill the pooled effect.} Results without province trends are significant; with trends they are not. Need to show this reflects dynamic effects being absorbed (pre-period-only trends), not confounding.
+  \item \textbf{Narrow treated group.} Three industries ($\sim$80k obs.) carry the main result.
+  \item \textbf{Target endogeneity.} City targets were set partly based on 2005 pollution and growth; why would they be unrelated to food \& beverage trends?
+  \item \textbf{Profit in levels.} Coefficients are not yet expressed relative to the pre-period mean, so magnitude is hard to judge.
+  \item \textbf{Survivorship.} ASIF covers firms above a size threshold; exit or shrinking below the threshold is unobserved.
+\end{enumerate}
+
+\end{frame}
+
+%--- Decisions ---
+\begin{frame}{Decisions I Would Like Your Input On}
+
+\begin{enumerate}
+  \item \textbf{Scope:} write a COD (water pollution) paper and report SO\textsubscript{2} as a secondary/null result, or keep the joint SO\textsubscript{2}+COD framing?
+  \item \textbf{Main specification:}
+  \begin{itemize}\small
+    \item[(a)] trim both targets at 10\% (5/5, 211 cities, profit $-183^{***}$), or
+    \item[(b)] SO\textsubscript{2} arm as control + 5\% COD trim (4/5 or 5/5, 273 cities, profit $-136^{***}$)?
+  \end{itemize}
+  \item \textbf{Province trends:} lead with no trends (significant effects) or with trends (cleaner pre-trends, null effects)? Is the pre-period-only trend fix a reasonable way to resolve this?
+  \item \textbf{Industry definition:} total emissions (food \& beverage only) vs.\ emission intensity (adds pharmaceuticals)?
+  \item \textbf{Contribution:} what is the most convincing angle --- cost of water regulation, ownership heterogeneity, or mechanisms?
+\end{enumerate}
+
+\end{frame}
+
+%--- Next steps ---
+\begin{frame}{Proposed Next Steps}
+
+\begin{columns}[T]
+\column{0.50\textwidth}
+\hd{Short term (identification)}
+\begin{itemize}\small
+  \item Trends estimated on 2001--2005 only
+  \item Rambachan--Roth honest-DiD bounds for employment and profit
+  \item Placebo policy year (2003)
+  \item Randomization inference: permute targets across cities within province
+  \item Express effects as \% of pre-period mean
+\end{itemize}
+
+\column{0.46\textwidth}
+\hd{Medium term (economics + writing)}
+\begin{itemize}\small
+  \item Mechanisms: TFP, capital vs.\ labor, prices vs.\ quantities
+  \item Extensive margin: entry, exit, firms moving to low-target cities
+  \item Water-specific evidence: firms near monitored rivers
+  \item Start paper draft: intro, institutional background, data, design
+\end{itemize}
+\end{columns}
+
+\end{frame}
+
+%=====================================================%
+\appendix
+\section*{Appendix}
+%=====================================================%
+
+\begin{frame}{Appendix: Cities Dropped by the 10\% Joint Trim}
+
+\textbf{Bounds:} SO\textsubscript{2} $\in [-28.8, 28.6]$, COD $\in [2.0, 19.7]$; \textbf{328 $\to$ 211 cities}.
+
+\medskip
+\begin{columns}[T]
+\column{0.45\textwidth}
+\makebox[\columnwidth][c]{%
+\small
+\begin{tabular}{lrc}
+\toprule
+Reason & Cities & Obs.\ lost \\
+\midrule
+SO2 $<$ p10 only & 13 & 20k \\
+SO2 $>$ p90 only & 20 & 112k \\
+COD $<$ p10 only & 12 & 11k \\
+COD $>$ p90 only & 20 & 111k \\
+Both tails       & 29 & 36k \\
+\midrule
+\textbf{Total} & \textbf{94} & \textbf{290k} \\
+\bottomrule
+\end{tabular}}
+
+\column{0.50\textwidth}
+\small
+\begin{itemize}
+  \item Largest dropped: Ningbo (SO\textsubscript{2} 48\%), Suzhou (COD 20\%), Guangzhou (SO\textsubscript{2} 43\%), Shenzhen (COD 32\%)
+  \item Extreme outliers: Haidong (SO\textsubscript{2} $-261\%$), Sanming ($-224\%$)
+  \item Dropping major coastal cities raises external-validity questions --- another reason to prefer the 5\% COD-only trim
+\end{itemize}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Appendix: Code and Output Map}
+
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Item} & \textbf{Location} \\
+\midrule
+Raw data cleaning & \texttt{scripts/Stata/00\_master.do} \\
+Analysis pipeline & \texttt{scripts/R/00\_master.R} (sources 01--16) \\
+Joint spec (intensity / total emis.) & \texttt{scripts/R/15\_*.R}, \texttt{16\_*.R} \\
+COD-focused alternatives & \texttt{scripts/R/\_explore\_cod\_alternatives.R} \\
+Leading candidate + event study & \texttt{scripts/R/\_test\_a3b\_cod5.R}, \texttt{\_es\_a3b\_cod5.R} \\
+COD-only + Both test & \texttt{scripts/R/\_test\_cod\_broad.R} \\
+Earlier decks & \texttt{Slides/results\_*.tex} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize Scripts prefixed with \texttt{\_} are exploratory and not yet part of \texttt{00\_master.R}.
+
+\end{frame}
+
+\end{document}

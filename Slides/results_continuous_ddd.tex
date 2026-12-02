@@ -1,0 +1,805 @@
+%=====================================================%
+% Environmental Regulations and Firm Behavior
+% Continuous DDD with Emission-Intensity Classification
+% Author: Jiaqi Liao, Renmin University of China
+%=====================================================%
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{beaver}
+
+%--- Packages ---
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{enumitem}
+\setmainfont{Lato}
+\setsansfont{Lato}
+\setmonofont{Latin Modern Mono}
+\setCJKmainfont{FandolHei}
+\setCJKsansfont{FandolKai}
+
+%--- Colors ---
+\definecolor{rucred}{RGB}{191, 49, 49}
+\definecolor{wblue}{RGB}{0, 114, 178}
+\definecolor{wred}{RGB}{213, 94, 0}
+\definecolor{wgreen}{RGB}{0, 158, 115}
+\definecolor{iblue}{RGB}{0, 114, 178}
+\definecolor{rucblue}{RGB}{0, 62, 116}
+\definecolor{alertred}{RGB}{213, 94, 0}
+\definecolor{goodgreen}{RGB}{0, 158, 115}
+
+%--- Beamer theme ---
+\setbeamercolor{titlelike}{fg=white, bg=rucred}
+\setbeamercolor{frametitle}{fg=rucred}
+\setbeamerfont{title}{family=\rmfamily, series=\bfseries}
+\setbeamerfont{frametitle}{family=\rmfamily, size=\normalsize, series=\bfseries}
+\setbeamercolor{structure}{fg=rucred}
+\setbeamercolor{alerted text}{fg=wred}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{--}
+\setbeamercolor{itemize item}{fg=rucblue}
+\setbeamercolor{itemize subitem}{fg=rucblue}
+\setbeamercolor{enumerate item}{fg=rucblue}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{block title}{bg=rucred!15, fg=rucred}
+\setbeamercolor{block body}{bg=rucred!5}
+\setbeamersize{text margin left=1em, text margin right=1em}
+\setlist[enumerate]{itemsep=8pt}
+\setlist[itemize]{itemsep=6pt}
+
+%--- Commands ---
+\newcommand{\yes}{\textcolor{goodgreen}{\checkmark}}
+\newcommand{\warn}{\textcolor{alertred}{$\triangle$}}
+
+%=====================================================%
+\title[11th FYP \& Firms]{Environmental Regulations and Firm Behavior}
+\subtitle{Evidence from China's 11th Five-Year Plan}
+\author[Jiaqi Liao]{Jiaqi Liao}
+\institute[RUC]{Renmin University of China}
+\date[\today]{\textrm{\today}}
+%=====================================================%
+
+\begin{document}
+
+%--- Title ---
+\begin{frame}
+  \titlepage
+  \begin{figure}[htpb]
+    \begin{center}
+      \includegraphics[width=0.15\linewidth]{pic/Renmin_Univ_Logo.eps}
+    \end{center}
+  \end{figure}
+\end{frame}
+
+%=====================================================%
+\section{Introduction}
+%=====================================================%
+
+\begin{frame}{Research Question}
+
+\textbf{How do mandatory pollution reduction targets affect firm behavior?}
+
+\bigskip
+\begin{columns}[T]
+\column{0.55\textwidth}
+\textbf{\color{rucblue}Setting:} China's 11th Five-Year Plan (2006--2010)
+\begin{itemize}\small
+  \item First binding environmental targets in Chinese planning history
+  \item City-level SO\textsubscript{2} and COD reduction mandates
+  \item Targets vary across cities --- exploitable cross-sectional variation
+\end{itemize}
+
+\bigskip
+\textbf{\color{rucblue}Outcomes:}
+\begin{itemize}\small
+  \item Employment, output, sales
+  \item Real profit, real value added
+\end{itemize}
+
+\column{0.42\textwidth}
+\textbf{\color{rucblue}Contribution:}
+\begin{itemize}\small
+  \item Joint identification of SO\textsubscript{2} and COD regulatory effects in a unified DDD framework
+  \item Emission-intensity classification separates ``big'' from ``dirty'' industries
+  \item Continuous treatment intensity with outlier trimming
+\end{itemize}
+\end{columns}
+
+\end{frame}
+
+%--- Data ---
+\begin{frame}{Data and Sample}
+
+\begin{columns}[T]
+\column{0.50\textwidth}
+\textbf{\color{rucblue}Firm-level data}
+\begin{itemize}\small
+  \item Annual Survey of Industrial Firms (ASIF), 2001--2009
+  \item All state-owned + private firms above scale (revenue $>$ 5M RMB)
+  \item $\sim$696k firm-year observations (after trimming)
+  \item 211 cities, 39 two-digit industries
+\end{itemize}
+
+\bigskip
+\textbf{\color{rucblue}Treatment variable}
+\begin{itemize}\small
+  \item City-level reduction targets: $\tau^{\text{SO}_2}_c$ and $\tau^{\text{COD}}_c$
+  \item Measured as \% reduction from 2005 baseline
+  \item Continuous intensity (not binary)
+  \item 10\% tail trimming to remove outlier cities
+\end{itemize}
+
+\column{0.48\textwidth}
+\textbf{\color{rucblue}Target distribution (after trimming)}
+
+\medskip
+\makebox[\columnwidth][c]{%
+\small
+\begin{tabular}{lcc}
+\toprule
+ & SO\textsubscript{2} & COD \\
+\midrule
+Range & $[-28.8, 28.6]$ & $[2.0, 19.7]$ \\
+Cities & \multicolumn{2}{c}{211} \\
+Obs. & \multicolumn{2}{c}{696,375} \\
+\bottomrule
+\end{tabular}}
+
+\bigskip
+\textbf{\color{rucblue}Industry pollution data}
+\begin{itemize}\small
+  \item 2005 cross-section from pollution census
+  \item SO\textsubscript{2} and COD emissions per unit output
+  \item Quartile classification at CIC-2 level
+\end{itemize}
+\end{columns}
+
+\end{frame}
+
+%=====================================================%
+\section{Identification}
+%=====================================================%
+
+\begin{frame}{Identification: Triple Difference (DDD)}
+
+\begin{columns}[T]
+\column{0.32\textwidth}
+\textbf{\color{rucblue}1. Treatment intensity}\\[4pt]
+City-level SO\textsubscript{2} and COD reduction targets.\\[4pt]
+\textit{Continuous: $\tau^{\text{SO}_{2}}_c$, $\tau^{\text{COD}}_c$.}
+
+\column{0.32\textwidth}
+\textbf{\color{rucblue}2. Industry pollution type}\\[4pt]
+Emission intensity (per-output) quartiles from 2005 pollution data.\\[4pt]
+\textit{COD-only, SO2-only, Both.}
+
+\column{0.32\textwidth}
+\textbf{\color{rucblue}3. Time}\\[4pt]
+Pre-policy (2001--2005) vs.\ post-policy (2006--2009).\\[4pt]
+\textit{Post $= 1$ if year $> 2005$.}
+\end{columns}
+
+\bigskip\hrule\bigskip
+
+\textbf{Estimating equation (main spec, excl.\ ``Both'' group):}
+\begin{equation*}
+  y_{fct} = \beta_1 (\tau^{\text{COD}}_c \cdot \text{Post}_t \cdot \text{COD}_i)
+           + \beta_2 (\tau^{\text{SO}_2}_c \cdot \text{Post}_t \cdot \text{SO2}_i)
+           + \underbrace{\gamma_{p,g} \cdot t}_{\text{prov}\times\text{group trends}}
+           + \alpha_{ct} + \alpha_{it} + \alpha_{ci} + \varepsilon_{fct}
+\end{equation*}
+
+\footnotesize FE: city$\times$year, industry$\times$year, city$\times$industry. SE clustered at province$\times$industry.
+
+\end{frame}
+
+%=====================================================%
+\section{Industry Classification}
+%=====================================================%
+
+\begin{frame}{Industry Classification: Two Approaches}
+
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{\color{iblue}I1: Emission Intensity Q4 (per-output)}\\[4pt]
+Top quartile of emissions \textit{per unit output} in 2005.
+\begin{itemize}\small
+  \item SO2-only = \{25, 31, 32, 33\} \quad {\scriptsize (4 ind.)}
+  \item COD-only = \{13, 14, 15, 27\} \quad {\scriptsize (4 ind.)}
+  \item Both = \{22, 26, 28\} \quad {\scriptsize (3 ind.)}
+\end{itemize}
+\medskip
+\textbf{Advantage:} Captures pollution \textit{intensity} --- separates genuinely dirty industries from large-but-clean ones. Symmetric classification for both pollutants.
+
+\column{0.48\textwidth}
+\textbf{\color{alertred}I3: Total Emissions Q4}\\[4pt]
+Top quartile of \textit{total} emissions in 2005.
+\begin{itemize}\small
+  \item SO2-only = \{25, 31, 33\} \quad {\scriptsize (3 ind.)}
+  \item COD-only = \{13, 14, 15\} \quad {\scriptsize (3 ind.)}
+  \item Both = \{17, 22, 26, 32\} \quad {\scriptsize (4 ind.)}
+\end{itemize}
+\medskip
+\textbf{Advantage:} Simpler --- total volume drives regulatory attention. But conflates size with dirtiness.
+\end{columns}
+
+\bigskip
+\textbf{\color{rucblue}Key design choice:} Main spec \textbf{excludes} ``Both'' group to avoid cross-contamination. Each industry responds to exactly one pollutant target. ``Both'' group shown in robustness.
+
+\end{frame}
+
+%--- Trimmed cities ---
+\begin{frame}{10\% Tail Trimming: Removed Cities}
+
+\textbf{Trim bounds:} SO\textsubscript{2} $\in [-28.8, 28.6]$, \quad COD $\in [2.0, 19.7]$. \quad
+\textbf{328 $\to$ 211 cities} (94 trimmed, 29\%).
+
+\medskip
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{\color{rucblue}Why trim?}
+\begin{itemize}\small
+  \item Extreme SO\textsubscript{2} outliers (${-261}\%$ to ${+54}\%$) inflate pre-trend statistics
+  \item Several cities have negative COD targets (unusual policy direction)
+  \item 10\% trimming resolves SO\textsubscript{2} pre-trend failures without switching to binary targets
+\end{itemize}
+
+\column{0.50\textwidth}
+\textbf{\color{rucblue}Trimmed cities by reason}
+
+\medskip
+\makebox[\columnwidth][c]{%
+\small
+\begin{tabular}{lrc}
+\toprule
+Reason & Cities & Obs. lost \\
+\midrule
+SO2$<$p10 only        & 13 & 20k \\
+SO2$>$p90 only        & 20 & 112k \\
+COD$<$p10 only        & 12 & 11k \\
+COD$>$p90 only        & 20 & 111k \\
+Both tails            & 29 & 36k \\
+\midrule
+\textbf{Total trimmed} & \textbf{94} & \textbf{290k} \\
+\bottomrule
+\end{tabular}}
+\end{columns}
+
+\smallskip
+\footnotesize Largest trimmed cities: Ningbo (38k obs, SO2=48\%), Suzhou (33k, COD=20\%), Guangzhou (23k, SO2=43\%), Shenzhen (23k, COD=32\%). Extreme outliers: Haidong (SO2=$-261\%$), Sanming (SO2=$-224\%$).
+
+\end{frame}
+
+%--- Industry detail ---
+\begin{frame}{Industry Groups: Economic Content}
+
+\begin{table}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{clll}
+\toprule
+CIC-2 & Industry & I1 group & I3 group \\
+\midrule
+13 & Food processing       & COD-only & COD-only \\
+14 & Food manufacturing    & COD-only & COD-only \\
+15 & Beverages             & COD-only & COD-only \\
+27 & Pharmaceuticals       & COD-only & --- \\
+\midrule
+25 & Petroleum refining    & SO2-only & SO2-only \\
+31 & Ferrous metals        & SO2-only & SO2-only \\
+32 & Nonferrous metals     & SO2-only & --- \\
+33 & Fabricated metals      & SO2-only & SO2-only \\
+\midrule
+22 & Papermaking           & Both & Both \\
+26 & Chemical raw materials & Both & Both \\
+28 & Chemical fibers       & Both & --- \\
+17 & Textiles              & --- & Both \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\smallskip
+\footnotesize COD-only industries are food/beverage/pharma (organic polluters). SO2-only industries are heavy industrial/metals (combustion polluters). Clean economic separation.
+
+\end{frame}
+
+%=====================================================%
+\section{Pre-Trend Validation}
+%=====================================================%
+
+\begin{frame}{Pre-Trend Validation: With Province$\times$Group Trends}
+
+Joint $F$-test on pre-period event-study coefficients ($t = -5$ to $t = -2$).\\
+\textbf{Pass:} $p > 0.10$ \yes \quad \textbf{Fail:} $p \leq 0.10$ \warn
+
+\medskip
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{\color{iblue}I1: Emission Intensity Q4}
+
+\medskip
+\makebox[\columnwidth][c]{%
+\small
+\begin{tabular}{lcc}
+\toprule
+Outcome & COD arm & SO2 arm \\
+\midrule
+ln(Emp)      & \yes\ 0.385 & \yes\ 0.118 \\
+ln(Output)   & \yes\ 0.843 & \yes\ 0.657 \\
+ln(Sales)    & \yes\ 0.914 & \yes\ 0.826 \\
+Real Profit  & \yes\ 0.150 & \yes\ 0.547 \\
+Real VA      & \yes\ 0.543 & \yes\ 0.750 \\
+\midrule
+\multicolumn{3}{c}{\textbf{10/10 \yes}}\\
+\bottomrule
+\end{tabular}}
+
+\column{0.48\textwidth}
+\textbf{\color{alertred}I3: Total Emissions Q4}
+
+\medskip
+\makebox[\columnwidth][c]{%
+\small
+\begin{tabular}{lcc}
+\toprule
+Outcome & COD arm & SO2 arm \\
+\midrule
+ln(Emp)      & \yes\ 0.857 & \yes\ 0.578 \\
+ln(Output)   & \yes\ 0.938 & \yes\ 0.665 \\
+ln(Sales)    & \yes\ 0.827 & \yes\ 0.555 \\
+Real Profit  & \yes\ 0.252 & \yes\ 0.722 \\
+Real VA      & \yes\ 0.663 & \yes\ 0.973 \\
+\midrule
+\multicolumn{3}{c}{\textbf{10/10 \yes}}\\
+\bottomrule
+\end{tabular}}
+\end{columns}
+
+\bigskip
+\footnotesize Continuous targets with 10\% tail trimming. Province$\times$group linear trends included. FE: city$\times$year, ind$\times$year, city$\times$ind. SE: prov$\times$ind.
+
+\end{frame}
+
+%--- Pre-trend: no trends ---
+\begin{frame}{Pre-Trend Validation: Without Province$\times$Group Trends}
+
+Joint $F$-test on pre-period event-study coefficients ($t = -5$ to $t = -2$).\\
+\textbf{Pass:} $p > 0.10$ \yes \quad \textbf{Fail:} $p \leq 0.10$ \warn
+
+\medskip
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{\color{iblue}I1: Emission Intensity Q4}
+
+\medskip
+\makebox[\columnwidth][c]{%
+\small
+\begin{tabular}{lcc}
+\toprule
+Outcome & COD arm & SO2 arm \\
+\midrule
+ln(Emp)      & \yes\ 0.317 & \yes\ 0.131 \\
+ln(Output)   & \yes\ 0.865 & \yes\ 0.684 \\
+ln(Sales)    & \yes\ 0.816 & \yes\ 0.911 \\
+Real Profit  & \yes\ 0.207 & \yes\ 0.562 \\
+Real VA      & \yes\ 0.436 & \yes\ 0.790 \\
+\midrule
+\multicolumn{3}{c}{\textbf{10/10 \yes}}\\
+\bottomrule
+\end{tabular}}
+
+\column{0.48\textwidth}
+\textbf{\color{alertred}I3: Total Emissions Q4}
+
+\medskip
+\makebox[\columnwidth][c]{%
+\small
+\begin{tabular}{lcc}
+\toprule
+Outcome & COD arm & SO2 arm \\
+\midrule
+ln(Emp)      & \yes\ 0.208 & \warn\ 0.048 \\
+ln(Output)   & \yes\ 0.954 & \yes\ 0.822 \\
+ln(Sales)    & \yes\ 0.851 & \yes\ 0.858 \\
+Real Profit  & \yes\ 0.220 & \yes\ 0.615 \\
+Real VA      & \yes\ 0.615 & \yes\ 0.922 \\
+\midrule
+\multicolumn{3}{c}{\textbf{9/10} --- SO2 ln(Emp) \warn}\\
+\bottomrule
+\end{tabular}}
+\end{columns}
+
+\bigskip
+\footnotesize No province$\times$group trends. FE: city$\times$year, ind$\times$year, city$\times$ind. SE: prov$\times$ind. I3 SO2 ln(Emp) fails at $p = 0.048$; with trends this resolves to $p = 0.578$.
+
+\end{frame}
+
+%=====================================================%
+\section{Main Results}
+%=====================================================%
+
+%--- I1 Results ---
+\begin{frame}{I1 Results: Emission Intensity Classification}
+
+\begin{table}
+\centering
+\footnotesize
+\caption*{\small Continuous DDD --- Emission Intensity Q4 (excl.\ Both)}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l*{5}{c}}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+ & ln(Emp) & ln(Output) & ln(Sales) & Real Profit & Real VA \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel A: Without province$\times$group trends}} \\[2pt]
+COD target $\times$ Post $\times$ COD-int
+  & $0.002$ & $-0.004$ & $-0.005^{**}$ & $-135.5^{**}$ & $-223.5$ \\
+  & $(0.002)$ & $(0.003)$ & $(0.003)$ & $(57.4)$ & $(142.0)$ \\[2pt]
+SO2 target $\times$ Post $\times$ SO2-int
+  & $0.001$ & $-0.001$ & $-0.000$ & $-11.2$ & $-16.8$ \\
+  & $(0.001)$ & $(0.001)$ & $(0.001)$ & $(15.3)$ & $(48.3)$ \\[4pt]
+\multicolumn{6}{l}{\textit{Panel B: With province$\times$group trends}} \\[2pt]
+COD target $\times$ Post $\times$ COD-int
+  & $-0.000$ & $-0.000$ & $-0.000$ & $-8.4$ & $-16.4$ \\
+  & $(0.002)$ & $(0.003)$ & $(0.003)$ & $(58.2)$ & $(120.0)$ \\[2pt]
+SO2 target $\times$ Post $\times$ SO2-int
+  & $-0.000$ & $-0.001$ & $-0.001$ & $-10.8$ & $-72.2$ \\
+  & $(0.001)$ & $(0.001)$ & $(0.001)$ & $(17.6)$ & $(43.9)$ \\
+\midrule
+Obs. & 696,314 & 696,314 & 696,314 & 696,314 & 549,950 \\
+\bottomrule
+\multicolumn{6}{l}{\scriptsize SE clustered at prov$\times$ind. $^*p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$. 10\% trimming.}
+\end{tabular}
+\end{table}
+
+\smallskip
+\small\textbf{Panel A:} COD targets significantly reduce sales ($-0.005^{**}$) and profit ($-136^{**}$) for COD-intensive industries.
+\textbf{Panel B:} Province trends absorb most variation --- effects attenuate.
+
+\end{frame}
+
+%--- I3 Results ---
+\begin{frame}{I3 Results: Total Emissions Classification}
+
+\begin{table}
+\centering
+\footnotesize
+\caption*{\small Continuous DDD --- Total Emissions Q4 (excl.\ Both)}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l*{5}{c}}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+ & ln(Emp) & ln(Output) & ln(Sales) & Real Profit & Real VA \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel A: Without province$\times$group trends}} \\[2pt]
+COD target $\times$ Post $\times$ COD-emitting
+  & $0.002$ & $-0.005^{*}$ & $-0.006^{*}$ & $-184.6^{***}$ & $-268.1^{*}$ \\
+  & $(0.002)$ & $(0.003)$ & $(0.003)$ & $(58.7)$ & $(148.3)$ \\[2pt]
+SO2 target $\times$ Post $\times$ SO2-emitting
+  & $0.001$ & $-0.001$ & $-0.000$ & $-17.5$ & $-44.3$ \\
+  & $(0.001)$ & $(0.001)$ & $(0.001)$ & $(14.8)$ & $(41.5)$ \\[4pt]
+\multicolumn{6}{l}{\textit{Panel B: With province$\times$group trends}} \\[2pt]
+COD target $\times$ Post $\times$ COD-emitting
+  & $-0.003$ & $-0.004$ & $-0.004$ & $-63.4$ & $-132.7$ \\
+  & $(0.002)$ & $(0.003)$ & $(0.003)$ & $(63.1)$ & $(132.8)$ \\[2pt]
+SO2 target $\times$ Post $\times$ SO2-emitting
+  & $-0.001$ & $-0.001$ & $-0.001$ & $-17.1$ & $-92.9^{**}$ \\
+  & $(0.002)$ & $(0.001)$ & $(0.001)$ & $(18.6)$ & $(46.5)$ \\
+\midrule
+Obs. & 696,314 & 696,314 & 696,314 & 696,314 & 549,950 \\
+\bottomrule
+\multicolumn{6}{l}{\scriptsize SE clustered at prov$\times$ind. $^*p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$. 10\% trimming.}
+\end{tabular}
+\end{table}
+
+\smallskip
+\small\textbf{Panel A:} Stronger COD effects --- profit ($-185^{***}$) and VA ($-268^{*}$) significantly negative.
+\textbf{Panel B:} SO2 targets reduce real VA ($-93^{**}$) for SO2-emitting industries even with trends.
+
+\end{frame}
+
+%=====================================================%
+\section{Falsification}
+%=====================================================%
+
+\begin{frame}{Cross-Placebo Falsification}
+
+\textbf{Test:} Does the \textit{wrong} target affect the \textit{wrong} industry? If identification is valid, placebo coefficients should be near zero.
+
+\medskip
+\begin{table}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{I1 (Intensity)}} & \multicolumn{2}{c}{\textbf{I3 (Total Emis.)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Real Profit & Real VA & Real Profit & Real VA \\
+\midrule
+\textbf{True treatment:} \\
+COD tgt $\times$ Post $\times$ COD & $-24.6$ & $-33.1$ & $-99.0$ & $-162.3$ \\
+SO2 tgt $\times$ Post $\times$ SO2 & $-3.8$ & $-63.8$ & $-3.4$ & $-80.4^{*}$ \\[4pt]
+\textbf{Placebo:} \\
+COD tgt $\times$ Post $\times$ \alert{SO2} & $-51.6$ & $-101.0$ & $-79.4^{**}$ & $-95.0$ \\
+SO2 tgt $\times$ Post $\times$ \alert{COD} & $13.2$ & $-2.9$ & $49.0^{*}$ & $30.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+\begin{itemize}\small
+  \item \yes\ \textbf{I1:} Placebo coefficients are all insignificant --- clean falsification.
+  \item \warn\ \textbf{I3:} One placebo coefficient significant (COD tgt $\times$ SO2 ind, rprofit $p<0.05$). Possible cross-contamination in the total-emissions classification.
+\end{itemize}
+
+\end{frame}
+
+%=====================================================%
+\section{Robustness: ``Both'' Group}
+%=====================================================%
+
+%--- Both group no trends ---
+\begin{frame}{Robustness: Including ``Both'' Group (No Trends)}
+
+\begin{table}
+\centering
+\footnotesize
+\caption*{\small Full DDD --- All Industry Groups, Without Province$\times$Group Trends}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l*{5}{c}}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+ & ln(Emp) & ln(Output) & ln(Sales) & Real Profit & Real VA \\
+\midrule
+\multicolumn{6}{l}{\textit{I1: Emission Intensity Q4}} \\[2pt]
+COD tgt $\times$ Post $\times$ Both
+  & $-0.002$ & $-0.001$ & $-0.000$ & $-55.5$ & $-122.2$ \\
+  & $(0.002)$ & $(0.003)$ & $(0.003)$ & $(55.7)$ & $(128.3)$ \\[2pt]
+SO2 tgt $\times$ Post $\times$ Both
+  & $-0.001$ & $0.001$ & $0.001$ & $-14.4$ & $17.8$ \\
+  & $(0.001)$ & $(0.001)$ & $(0.001)$ & $(26.4)$ & $(52.7)$ \\[2pt]
+COD tgt $\times$ Post $\times$ COD-only
+  & $0.001$ & $-0.004$ & $-0.005^{*}$ & $-145.1^{**}$ & $-238.4^{*}$ \\
+  & $(0.002)$ & $(0.003)$ & $(0.003)$ & $(56.6)$ & $(143.1)$ \\[2pt]
+SO2 tgt $\times$ Post $\times$ SO2-only
+  & $0.001$ & $-0.001$ & $-0.000$ & $-14.7$ & $-17.1$ \\
+  & $(0.001)$ & $(0.001)$ & $(0.001)$ & $(15.2)$ & $(49.3)$ \\
+\midrule
+Obs. & 696,314 & 696,314 & 696,314 & 696,314 & 549,950 \\
+\bottomrule
+\multicolumn{6}{l}{\scriptsize ``Both'' coefficients insignificant; COD-only effects robust to inclusion. No province trends.}
+\end{tabular}
+\end{table}
+
+\end{frame}
+
+%--- Both group I3 no trends ---
+\begin{frame}{Robustness: Including ``Both'' Group --- I3 (No Trends)}
+
+\begin{table}
+\centering
+\footnotesize
+\caption*{\small Full DDD --- Total Emissions Q4, Without Province$\times$Group Trends}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l*{5}{c}}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+ & ln(Emp) & ln(Output) & ln(Sales) & Real Profit & Real VA \\
+\midrule
+\multicolumn{6}{l}{\textit{I3: Total Emissions Q4}} \\[2pt]
+COD tgt $\times$ Post $\times$ Both
+  & $-0.001$ & $0.000$ & $-0.000$ & $4.7$ & $-20.7$ \\
+  & $(0.002)$ & $(0.003)$ & $(0.003)$ & $(41.3)$ & $(121.2)$ \\[2pt]
+SO2 tgt $\times$ Post $\times$ Both
+  & $-0.001$ & $-0.001$ & $-0.001$ & $-16.3$ & $-32.7$ \\
+  & $(0.001)$ & $(0.001)$ & $(0.001)$ & $(17.8)$ & $(43.9)$ \\[2pt]
+COD tgt $\times$ Post $\times$ COD-only
+  & $0.001$ & $-0.006^{*}$ & $-0.006^{**}$ & $-186.9^{***}$ & $-280.4^{*}$ \\
+  & $(0.002)$ & $(0.003)$ & $(0.003)$ & $(58.7)$ & $(148.8)$ \\[2pt]
+SO2 tgt $\times$ Post $\times$ SO2-only
+  & $0.001$ & $-0.001$ & $-0.001$ & $-21.7$ & $-54.0$ \\
+  & $(0.001)$ & $(0.001)$ & $(0.001)$ & $(14.8)$ & $(43.5)$ \\
+\midrule
+Obs. & 696,314 & 696,314 & 696,314 & 696,314 & 549,950 \\
+\bottomrule
+\multicolumn{6}{l}{\scriptsize ``Both'' coefficients insignificant. COD-only effects slightly stronger than excl.\ both (profit $-187^{***}$ vs $-185^{***}$).}
+\end{tabular}
+\end{table}
+
+\end{frame}
+
+%=====================================================%
+\section{Event Study}
+%=====================================================%
+
+%--- I1 Event Study (no trends) ---
+\begin{frame}{Event Study: I1 Emission Intensity --- No Trends (Emp \& Output)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{ln(Employment)}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_binary_intensity_notrend_lnemp.png}
+
+\column{0.49\textwidth}
+\textbf{ln(Output)}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_binary_intensity_notrend_lnoutput.png}
+\end{columns}
+
+\smallskip
+\scriptsize No province$\times$group trends. Left panel: COD arm. Right panel: SO2 arm. Pre-trend $p$-values shown in brackets.
+
+\end{frame}
+
+\begin{frame}{Event Study: I1 Emission Intensity --- No Trends (Profit \& VA)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Real Profit}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_binary_intensity_notrend_rprofit.png}
+
+\column{0.49\textwidth}
+\textbf{Real Value Added}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_binary_intensity_notrend_rva.png}
+\end{columns}
+
+\smallskip
+\scriptsize COD arm shows gradual post-2006 decline in profit and VA for COD-intensive industries. VA truncated at 2007 due to collinearity with FEs.
+
+\end{frame}
+
+%--- I3 Event Study (no trends) ---
+\begin{frame}{Event Study: I3 Total Emissions --- No Trends (Emp \& Output)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{ln(Employment)}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_total_emis_notrend_lnemp.png}
+
+\column{0.49\textwidth}
+\textbf{ln(Output)}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_total_emis_notrend_lnoutput.png}
+\end{columns}
+
+\smallskip
+\scriptsize Total emissions classification, no province trends. COD arm shows post-treatment decline. Note: SO2 ln(Emp) pre-trend $p = 0.048$ (marginally fails).
+
+\end{frame}
+
+\begin{frame}{Event Study: I3 Total Emissions --- No Trends (Profit \& VA)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Real Profit}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_total_emis_notrend_rprofit.png}
+
+\column{0.49\textwidth}
+\textbf{Real Value Added}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_total_emis_notrend_rva.png}
+\end{columns}
+
+\smallskip
+\scriptsize COD arm: clear post-2006 decline in profit ($-185^{***}$) and VA ($-268^{*}$). VA truncated at 2007 due to collinearity with FEs.
+
+\end{frame}
+
+%--- With-trends event studies (appendix) ---
+\begin{frame}{Event Study: I1 Emission Intensity --- With Trends (Emp \& Output)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{ln(Employment)}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_binary_intensity_lnemp.png}
+
+\column{0.49\textwidth}
+\textbf{ln(Output)}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_binary_intensity_lnoutput.png}
+\end{columns}
+
+\smallskip
+\scriptsize Province$\times$group trends included. Pre-trend $p$-values in brackets.
+
+\end{frame}
+
+\begin{frame}{Event Study: I1 Emission Intensity --- With Trends (Profit \& VA)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Real Profit}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_binary_intensity_rprofit.png}
+
+\column{0.49\textwidth}
+\textbf{Real Value Added}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_binary_intensity_rva.png}
+\end{columns}
+
+\smallskip
+\scriptsize Province$\times$group trends absorb variation --- effects attenuate. VA truncated at 2007 due to collinearity.
+
+\end{frame}
+
+\begin{frame}{Event Study: I3 Total Emissions --- With Trends (Emp \& Output)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{ln(Employment)}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_total_emis_lnemp.png}
+
+\column{0.49\textwidth}
+\textbf{ln(Output)}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_total_emis_lnoutput.png}
+\end{columns}
+
+\smallskip
+\scriptsize Province$\times$group trends included. COD pre-trends flat; effects muted by trend controls.
+
+\end{frame}
+
+\begin{frame}{Event Study: I3 Total Emissions --- With Trends (Profit \& VA)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Real Profit}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_total_emis_rprofit.png}
+
+\column{0.49\textwidth}
+\textbf{Real Value Added}\\[4pt]
+\includegraphics[width=\linewidth]{pic/legacy_results/ES_total_emis_rva.png}
+\end{columns}
+
+\smallskip
+\scriptsize SO2 arm: VA declines post-treatment ($-93^{**}$ with trends). VA truncated at 2007 due to collinearity.
+
+\end{frame}
+
+%=====================================================%
+\section{Summary}
+%=====================================================%
+
+\begin{frame}{Summary}
+
+\begin{columns}[T]
+\column{0.50\textwidth}
+\textbf{\color{rucblue}Identification}
+\begin{itemize}\small
+  \item \yes\ Both I1 and I3 pass \textbf{10/10 pre-trend tests} (with trends)
+  \item \yes\ I1: 10/10 without trends; I3: 9/10 (SO2 lnemp marginal)
+  \item \yes\ I1 placebo coefficients all insignificant
+  \item \yes\ Event studies confirm flat pre-trends
+\end{itemize}
+
+\bigskip
+\textbf{\color{rucblue}COD arm findings}
+\begin{itemize}\small
+  \item COD targets reduce sales, profit, and VA for COD-intensive industries
+  \item I3 no trends: profit $-185^{***}$, VA $-268^{*}$; robust to ``both'' inclusion ($-187^{***}$, $-280^{*}$)
+  \item Food/beverage sectors bear the regulatory burden
+\end{itemize}
+
+\column{0.48\textwidth}
+\textbf{\color{rucblue}SO2 arm findings}
+\begin{itemize}\small
+  \item SO2 effects weaker and mostly insignificant
+  \item Exception: I3 with trends shows VA reduction ($-93^{**}$)
+  \item Petro/metals sectors less responsive to target intensity
+\end{itemize}
+
+\bigskip
+\textbf{\color{rucblue}Robustness}
+\begin{itemize}\small
+  \item I1 (intensity): cleaner placebo, symmetric groups
+  \item I3 (total emis.): stronger effects, one placebo concern
+  \item ``Both'' group: coefficients insignificant; main effects robust to inclusion
+  \item 10\% trimming: removes 94 outlier cities (29\%)
+\end{itemize}
+\end{columns}
+
+\end{frame}
+
+\end{document}

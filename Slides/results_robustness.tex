@@ -1,0 +1,493 @@
+%=====================================================%
+% Robustness Comparison: Alternative Samples & Classifications
+% Environmental Regulations and Firm Behavior — 11th FYP
+% Author: Jiaqi Liao, Renmin University of China
+%=====================================================%
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{beaver}
+
+%--- Packages ---
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{enumitem}
+\setmainfont{Lato}
+\setsansfont{Lato}
+\setmonofont{Latin Modern Mono}
+\setCJKmainfont{FandolHei}
+\setCJKsansfont{FandolKai}
+
+%--- Colors (Wong colorblind-safe palette) ---
+\definecolor{rucred}{RGB}{191, 49, 49}
+\definecolor{wblue}{RGB}{0, 114, 178}
+\definecolor{wred}{RGB}{213, 94, 0}
+\definecolor{wgreen}{RGB}{0, 158, 115}
+\definecolor{iblue}{RGB}{0, 114, 178}
+\definecolor{rucblue}{RGB}{0, 62, 116}
+\definecolor{rucgold}{RGB}{185, 151, 91}
+\definecolor{alertred}{RGB}{213, 94, 0}
+\definecolor{goodgreen}{RGB}{0, 158, 115}
+\definecolor{lightgray}{RGB}{220, 220, 220}
+\definecolor{softblue}{RGB}{214, 228, 247}
+
+%--- Beamer theme ---
+\setbeamercolor{titlelike}{fg=white, bg=rucred}
+\setbeamercolor{frametitle}{fg=rucred}
+\setbeamerfont{title}{family=\rmfamily, series=\bfseries}
+\setbeamerfont{frametitle}{family=\rmfamily, size=\normalsize, series=\bfseries}
+\setbeamercolor{structure}{fg=rucred}
+\setbeamercolor{alerted text}{fg=wred}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{--}
+\setbeamercolor{itemize item}{fg=wblue}
+\setbeamercolor{itemize subitem}{fg=rucblue}
+\setbeamercolor{enumerate item}{fg=rucblue}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{block title}{bg=rucred!15, fg=rucred}
+\setbeamercolor{block body}{bg=rucred!5}
+\setbeamercolor{section number projected}{bg=rucblue, fg=white}
+\setbeamersize{text margin left=1em, text margin right=1em}
+
+%--- Enumitem spacing ---
+\setlist[enumerate]{itemsep=8pt}
+\setlist[itemize]{itemsep=8pt}
+
+%--- Wide itemize (GLP style) ---
+\newenvironment{wideitemize}{\itemize\addtolength{\itemsep}{10pt}}{\enditemize}
+
+%--- Commands ---
+\newcommand{\yes}{\textcolor{goodgreen}{\checkmark}}
+\newcommand{\warn}{\textcolor{alertred}{$\triangle$}}
+\newcommand{\pval}[1]{\textit{\footnotesize #1}}
+
+%=====================================================%
+\title[Robustness]{Robustness: Alternative Samples \& Pollution Classifications}
+\subtitle{Environmental Regulations and Firm Behavior — 11th FYP}
+\author[Jiaqi Liao]{Jiaqi Liao}
+\institute[RUC]{Renmin University of China}
+\date[\today]{\textrm{\today}}
+%=====================================================%
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \begin{figure}[htpb]
+    \begin{center}
+      \includegraphics[width=0.15\linewidth]{pic/Renmin_Univ_Logo.eps}
+    \end{center}
+  \end{figure}
+\end{frame}
+
+%=====================================================%
+\section{Overview}
+%=====================================================%
+
+\begin{frame}
+\frametitle{Outline}
+\transfade
+\tableofcontents[sectionstyle=show/shaded,subsectionstyle=show/shaded/hide]
+\addtocounter{framenumber}{-1}
+\end{frame}
+
+\begin{frame}{Eight Robustness Exercises}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{\color{rucblue}Part I: Alternative Samples}\\[5pt]
+Same baseline classification (top-quartile SO2/COD), different sample.
+\smallskip
+\begin{table}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrc}
+\toprule
+Sample & N (obs) & Share \\
+\midrule
+Full sample (baseline) & 1,046,904 & 100\% \\
+Balanced panel         &   398,016 &  38\% \\
+Exclude SOEs           &   976,833 &  93\% \\
+Large firms (emp$\geq$50) & 965,614 & 92\% \\
+Excl.\ high-target cities & 591,587 & 56\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\column{0.49\textwidth}
+\textbf{\color{rucblue}Part II: Alternative Classifications}\\[5pt]
+Same full sample, different definition of ``pollution-intensive.''
+\smallskip
+\begin{table}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Classification & Threshold & Groups \\
+\midrule
+Baseline (quartile) & top 25\% & 4 \\
+Tercile             & top 33\% & 4 \\
+Median split        & top 50\% & 4 \\
+Binary (any polluter) & top 25\% (union) & 2 \\
+Regulatory list (SEPA) & official list & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{columns}
+
+\bigskip\centering
+\textbf{Evaluation criterion:} Pre-trend $F$-test $p > 0.10$ (\yes) or $p \leq 0.10$ (\warn).
+Key group: \textbf{COD-only} (food/beverage \{13,14,15\}) — our cleanest identification.
+
+\end{frame}
+
+%=====================================================%
+\section{Alternative Samples}
+%=====================================================%
+
+\begin{frame}
+\frametitle{Outline}
+\transfade
+\tableofcontents[sectionstyle=show/shaded,subsectionstyle=show/shaded/hide]
+\addtocounter{framenumber}{-1}
+\end{frame}
+
+\begin{frame}{Alternative Samples: Pre-Trend Test --- COD-Only Group}
+
+\textbf{COD-only group} is our primary identification group (food/beverages, 5/5 pass at baseline).
+Does it remain valid under alternative sample restrictions?
+
+\medskip
+\begin{table}
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & ln(Emp) & ln(Output) & ln(Sales) & Real Profit & Real VA \\
+\midrule
+Baseline (full, $N$=1.0M)
+  & \yes\ 0.656 & \yes\ 0.454 & \yes\ 0.617 & \yes\ 0.523 & \yes\ 0.145 \\
+\midrule
+Balanced panel ($N$=398K)
+  & \yes\ 0.172 & \yes\ 0.850 & \yes\ 0.923 & \yes\ 0.513 & \yes\ 0.421 \\
+Exclude SOEs ($N$=977K)
+  & \yes\ 0.231 & \yes\ 0.231 & \yes\ 0.316 & \yes\ 0.688 & \yes\ 0.782 \\
+Large firms ($N$=966K)
+  & \yes\ 0.175 & \yes\ 0.699 & \yes\ 0.825 & \yes\ 0.504 & \yes\ 0.179 \\
+Excl.\ high-target ($N$=592K)
+  & \yes\ 0.419 & \yes\ 0.945 & \yes\ 0.823 & \yes\ 0.222 & \yes\ 0.355 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+\begin{block}{Finding}
+\textbf{COD-only pre-trends pass 5/5 in every sample.}
+Identification for food/beverage industries is robust to firm composition, ownership, size, and target intensity.
+\end{block}
+
+\end{frame}
+
+%-----------------------------------------------------%
+\begin{frame}{Alternative Samples: Pre-Trend Test --- SO2$\times$Both Group}
+
+The \textbf{SO2$\times$Both} group (SO2-intensive \& COD-intensive) showed pre-trend failures at baseline.
+Does restricting the sample help?
+
+\medskip
+\begin{table}
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & ln(Emp) & ln(Output) & ln(Sales) & Real Profit & Real VA \\
+\midrule
+Baseline (full)
+  & \warn\ 0.175 & \yes\ 0.171 & \yes\ 0.180 & \warn\ 0.038 & \warn\ 0.046 \\
+\midrule
+Balanced panel
+  & \yes\ 0.984 & \yes\ 0.880 & \yes\ 0.940 & \yes\ 0.977 & \yes\ 0.068 \\
+Exclude SOEs
+  & \warn\ 0.000 & \yes\ 0.098 & \yes\ 0.130 & \yes\ 0.087 & \warn\ 0.037 \\
+Large firms
+  & \warn\ 0.001 & \warn\ 0.032 & \warn\ 0.017 & \warn\ 0.026 & \warn\ 0.019 \\
+Excl.\ high-target
+  & \warn\ 0.018 & \yes\ 0.793 & \yes\ 0.804 & \yes\ 0.493 & \yes\ 0.246 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+\textbf{Interpretation:}
+\begin{itemize}\small
+  \item \yes\ \textbf{Balanced panel} eliminates most SO2$\times$Both failures --- suggesting entrants/exiters in heavy industrial provinces drive the pre-trend.
+  \item \warn\ Excluding SOEs \emph{worsens} lnemp: the pre-trend originates in private/foreign heavy-industrial firms in high-SO2-target provinces.
+  \item \warn\ Large firms amplify the issue across all outcomes.
+  \item \yes\ Excluding high-target cities ($\tau > 20\%$) fixes output/sales/profit/VA.
+\end{itemize}
+
+\end{frame}
+
+%-----------------------------------------------------%
+\begin{frame}{Event Study: Employment --- Alternative Samples (with province trends)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Balanced Panel} ($N=398K$)\\
+\includegraphics[width=0.97\linewidth, height=0.58\textheight, keepaspectratio]%
+  {pic/legacy_results/ES_lnemp_balanced.png}
+
+\column{0.49\textwidth}
+\textbf{Exclude SOEs} ($N=977K$)\\
+\includegraphics[width=0.97\linewidth, height=0.58\textheight, keepaspectratio]%
+  {pic/legacy_results/ES_lnemp_no_soe.png}
+\end{columns}
+
+\smallskip\footnotesize
+Note: Each figure shows 4 panels (COD$\times$Both, SO2$\times$Both, COD only, SO2 only). COD-only panel shows flat pre-trends across all samples.
+
+\end{frame}
+
+%-----------------------------------------------------%
+\begin{frame}{Event Study: Real Profit --- Alternative Samples (with province trends)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Balanced Panel} ($N=398K$)\\
+\includegraphics[width=0.97\linewidth, height=0.58\textheight, keepaspectratio]%
+  {pic/legacy_results/ES_rprofit_balanced.png}
+
+\column{0.49\textwidth}
+\textbf{Exclude High-Target Cities} ($N=592K$)\\
+\includegraphics[width=0.97\linewidth, height=0.58\textheight, keepaspectratio]%
+  {pic/legacy_results/ES_rprofit_no_outlier.png}
+\end{columns}
+
+\smallskip\footnotesize
+COD-only shows negative post-2006 profit effect under all sample restrictions. Balanced panel attenuates (smaller firm cohort), but direction and significance of COD-only rprofit are preserved.
+
+\end{frame}
+
+%=====================================================%
+\section{Alternative Classifications}
+%=====================================================%
+
+\begin{frame}
+\frametitle{Outline}
+\transfade
+\tableofcontents[sectionstyle=show/shaded,subsectionstyle=show/shaded/hide]
+\addtocounter{framenumber}{-1}
+\end{frame}
+
+\begin{frame}{Alternative Classifications: Industry Group Composition}
+
+\begin{table}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lclll}
+\toprule
+Classification & \# Inds & Both group & COD only & Key change \\
+\midrule
+Baseline (Q4) & 14 & \{17,22,26,32\} & \{13,14,15\} & --- \\
+Tercile (Q3)  & 20$+$ & larger overlap & larger & Broader threshold \\
+Median (Q2)   & 28$+$ & larger overlap & larger & Very broad \\
+Binary        & $\sim$14 & (none) & \{all SO2$\cup$COD\} & Collapse to 1 group \\
+Regulatory    & 14 & \{26\} & \{13,14,15,17,19,22,27,28\} & Official policy list \\
+\bottomrule
+\multicolumn{5}{l}{\small CIC2 codes. Regulatory list adds leather (19), chem.\ fibers (28) to COD; overlap $=\{26\}$ only.}
+\end{tabular}
+\end{table}
+
+\medskip
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{\color{alertred}Key difference vs.\ baseline:}\\[4pt]
+Regulatory list $\Rightarrow$ Both group collapses to single industry \{26\}.
+Same fatal flaw as Def 1: insufficient within-variation for double-differencing.
+
+\column{0.48\textwidth}
+\textbf{\color{iblue}Tercile and median:}\\[4pt]
+Expand ``Both'' to include more overlapping industries. Broader coverage but may mix clean and unclean comparators.
+\end{columns}
+
+\end{frame}
+
+%-----------------------------------------------------%
+\begin{frame}{Alternative Classifications: Pre-Trend Test --- COD$\times$Both Group}
+
+The ``Both'' group is the most vulnerable to pre-trend failures (requires clean variation in BOTH SO2 and COD targets simultaneously).
+
+\medskip
+\begin{table}
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & ln(Emp) & ln(Output) & ln(Sales) & R.\ Profit & R.\ VA \\
+\midrule
+Baseline: Both=\{17,22,26,32\}
+  & \yes\ 0.446 & \yes\ 0.232 & \warn\ 0.006 & \yes\ 0.705 & \yes\ 0.103 \\
+\midrule
+Tercile (broader Both)
+  & \yes\ 0.282 & \yes\ 0.302 & \yes\ 0.082 & \yes\ 0.592 & \yes\ 0.254 \\
+Median (broadest Both)
+  & \yes\ 0.878 & \yes\ 0.840 & \yes\ 0.807 & \yes\ 0.919 & \yes\ 0.726 \\
+Binary (no Both group)
+  & \yes\ 0.810 & \yes\ 0.611 & \yes\ 0.641 & \yes\ 0.998 & \yes\ 0.648 \\
+\alert{Regulatory: Both=\{26\} only}
+  & \warn\ 0.024 & \alert{\warn\ $<$0.001} & \alert{\warn\ $<$0.001} & \alert{\warn\ $<$0.001} & \alert{\warn\ $<$0.001} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+\begin{block}{Key finding}
+\textbf{Regulatory list fails catastrophically} (4/5 $p < 0.001$) --- identical to Def 1 problem.
+Both$=\{26\}$ (single industry) gives insufficient variation; results not credible.
+\textbf{Tercile, median, and binary all pass.}
+\end{block}
+
+\end{frame}
+
+%-----------------------------------------------------%
+\begin{frame}{Alternative Classifications: Pre-Trend Test --- COD-Only Group}
+
+\begin{table}
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & ln(Emp) & ln(Output) & ln(Sales) & R.\ Profit & R.\ VA \\
+\midrule
+Baseline: \{13,14,15\}
+  & \yes\ 0.656 & \yes\ 0.454 & \yes\ 0.617 & \yes\ 0.523 & \yes\ 0.145 \\
+\midrule
+Tercile: \{13,14,15,$\ldots$\}
+  & \yes\ 0.823 & \yes\ 0.945 & \yes\ 0.905 & \warn\ 0.038 & \yes\ 0.763 \\
+Median (broad)
+  & \yes\ 0.117 & \yes\ 0.512 & \yes\ 0.595 & \warn\ 0.003 & \yes\ 0.588 \\
+Binary (SO2$\cup$COD, combined)
+  & \yes\ 0.810 & \yes\ 0.611 & \yes\ 0.641 & \yes\ 0.998 & \yes\ 0.648 \\
+Regulatory: \{13,14,15,17,19,22,27,28\}
+  & \warn\ 0.029 & \yes\ 0.816 & \yes\ 0.435 & \yes\ 0.933 & \yes\ 0.691 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+\textbf{Pattern:}
+\begin{itemize}\small
+  \item \warn\ \textbf{Tercile and median} add food-adjacent industries to COD-only, introducing a profit pre-trend failure. Baseline food/beverage \{13,14,15\} is cleanest by design.
+  \item \yes\ \textbf{Binary} collapses all polluters into one group --- COD identification passes 5/5.
+  \item \warn\ \textbf{Regulatory list} COD-only fails lnemp ($p=0.029$): adding textiles (17), leather (19), pharma (27), chem-fibers (28) introduces differential pre-employment trends.
+\end{itemize}
+
+\end{frame}
+
+%-----------------------------------------------------%
+\begin{frame}{Event Study: Employment --- Alternative Classifications (with province trends)}
+
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{Tercile (top 1/3)} \\
+\includegraphics[width=0.97\linewidth, height=0.58\textheight, keepaspectratio]%
+  {pic/legacy_results/ES_lnemp_tercile.png}
+
+\column{0.49\textwidth}
+\textbf{Median split} \\
+\includegraphics[width=0.97\linewidth, height=0.58\textheight, keepaspectratio]%
+  {pic/legacy_results/ES_lnemp_median.png}
+\end{columns}
+
+\smallskip\footnotesize
+Tercile and median expand the Both group. The COD-only group shrinks toward baseline food/beverage as the threshold broadens.
+SO2-related pre-trend failures (bottom panels) persist regardless of threshold.
+
+\end{frame}
+
+%=====================================================%
+\section{Coefficient Comparison}
+%=====================================================%
+
+\begin{frame}
+\frametitle{Outline}
+\transfade
+\tableofcontents[sectionstyle=show/shaded,subsectionstyle=show/shaded/hide]
+\addtocounter{framenumber}{-1}
+\end{frame}
+
+\begin{frame}{Forest Plot: COD Effect Across All 9 Specifications}
+
+\centering
+\includegraphics[width=0.97\linewidth, height=0.75\textheight, keepaspectratio]%
+  {pic/legacy_results/forest_cod_R.png}
+
+\smallskip\footnotesize
+Point estimates $+$ 95\% CI for COD target $\times$ Post $\times$ COD-intensive industries.
+\textcolor{rucblue}{Blue}: alternative sample restrictions. \textcolor{alertred}{Red}: alternative classifications. Black: baseline.
+
+\end{frame}
+
+%-----------------------------------------------------%
+\begin{frame}{Forest Plot: SO2 Effect Across All 9 Specifications}
+
+\centering
+\includegraphics[width=0.97\linewidth, height=0.75\textheight, keepaspectratio]%
+  {pic/legacy_results/forest_so2_R.png}
+
+\smallskip\footnotesize
+Point estimates $+$ 95\% CI for SO2 target $\times$ Post $\times$ SO2-intensive industries.
+SO2 estimates are near zero across all specifications and outcomes.
+The SO2 identification issue is structural, not a classification artefact.
+
+\end{frame}
+
+%=====================================================%
+\section{Bottom Line}
+%=====================================================%
+
+\begin{frame}
+\frametitle{Outline}
+\transfade
+\tableofcontents[sectionstyle=show/shaded,subsectionstyle=show/shaded/hide]
+\addtocounter{framenumber}{-1}
+\end{frame}
+
+\begin{frame}{Summary: What the Robustness Exercises Tell Us}
+
+\begin{columns}[T]
+\column{0.55\textwidth}
+
+\textbf{\color{iblue}What is robust:}
+\begin{itemize}\small
+  \item[\yes] \textbf{COD-only pre-trends pass 5/5} in every sample restriction (20/20 cells clean).
+  \item[\yes] \textbf{COD targets $\to$ reduced profit and value-added} in food/beverage industries survives all sample cuts.
+  \item[\yes] \textbf{Tercile and median} classifications pass pre-trends for COD$\times$Both.
+  \item[\yes] \textbf{Binary specification} (any polluter) gives clean identification with simpler structure.
+  \item[\yes] SO2 effects are near-zero and statistically insignificant \emph{consistently} --- this is a genuine null result.
+\end{itemize}
+
+\column{0.43\textwidth}
+
+\textbf{\color{alertred}What is not robust:}
+\begin{itemize}\small
+  \item[\warn] \textbf{SO2$\times$Both pre-trends} fail in most samples. Only balanced panel (entry/exit removed) is clean.
+  \item[\warn] \textbf{Regulatory list (SEPA)} fails catastrophically for COD$\times$Both (4/5 $p <0.001$). Do not use.
+  \item[\warn] \textbf{Broad classifications} (tercile, median) introduce rprofit pre-trend failures in COD-only.
+\end{itemize}
+
+\bigskip
+\textbf{Preferred strategy:}\\
+Baseline top-quartile classification with province$\times$group trends. Focus on \textbf{COD-only} results; treat SO2$\times$Both with caution.
+\end{columns}
+
+\end{frame}
+
+\end{document}

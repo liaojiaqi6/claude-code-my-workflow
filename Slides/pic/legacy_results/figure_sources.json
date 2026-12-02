@@ -1,0 +1,157 @@
+[
+  {
+    "asset": "Slides/pic/legacy_results/ES_a3b_cod5_notrend.png",
+    "original": "Figures/ES_a3b_cod5_notrend.png",
+    "sha256": "d643d1087b963ebfbe5bb9ac4c9e884c8e799ea68b5045002c5004ebc6a7c24f"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_a3b_cod5_trend.png",
+    "original": "Figures/ES_a3b_cod5_trend.png",
+    "sha256": "601d2a1c6ec6b9d7a5f55aca29ef52c313940a057943fa4a87ce956db9188eb4"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_binary_intensity_lnemp.png",
+    "original": "Figures/ES_binary_intensity_lnemp.png",
+    "sha256": "0f6fbbce55556a6be90b5c85b7150575366b90cb39e639ceca099d6b86426b46"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_binary_intensity_lnoutput.png",
+    "original": "Figures/ES_binary_intensity_lnoutput.png",
+    "sha256": "a400c2ac576e6baf8f16d5ae5068af791bc3fbacfcfded31325c159d285e3acc"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_binary_intensity_notrend_lnemp.png",
+    "original": "Figures/ES_binary_intensity_notrend_lnemp.png",
+    "sha256": "2291a743067ecc52aba53819297c8d2eb62b02e351219101b2b60b45f35aa991"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_binary_intensity_notrend_lnoutput.png",
+    "original": "Figures/ES_binary_intensity_notrend_lnoutput.png",
+    "sha256": "4cef60ab3b417dddd1487e596eca37bd2535f307603769a3544f4c078027c9b9"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_binary_intensity_notrend_rprofit.png",
+    "original": "Figures/ES_binary_intensity_notrend_rprofit.png",
+    "sha256": "ec60d80dc0b6d555290d5934b5e43d66ad105fba22274d9d3fdb332beb3b9343"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_binary_intensity_notrend_rva.png",
+    "original": "Figures/ES_binary_intensity_notrend_rva.png",
+    "sha256": "38536c0afe052476fd59430c1a3db708ef9b21cdeac2860713da7846c4361b8d"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_binary_intensity_rprofit.png",
+    "original": "Figures/ES_binary_intensity_rprofit.png",
+    "sha256": "10e514861d263038d89679d7b8646c7ed6652011e7dfe6c07c2061f6c36c89cb"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_binary_intensity_rva.png",
+    "original": "Figures/ES_binary_intensity_rva.png",
+    "sha256": "7c124c84c1c14c1030b6099a464ceda59d8029e9aefd87f3019330de3455d653"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_lnemp.png",
+    "original": "Figures/ES_lnemp.png",
+    "sha256": "132200f5dddf7dbeb8f9fb671522a243859bac90eea16a414bf55ed64ed5be84"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_lnemp_trends.png",
+    "original": "Figures/ES_lnemp_trends.png",
+    "sha256": "24ae89c8ae73dc773451ac6032120da9cb3ad4e301ac2288e7d087c492cc0c7d"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_lnoutput.png",
+    "original": "Figures/ES_lnoutput.png",
+    "sha256": "09d81359d2a774b5b043db1cd22c5eaa974db552704b058a46b9f4ace005bafb"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_lnoutput_trends.png",
+    "original": "Figures/ES_lnoutput_trends.png",
+    "sha256": "3f30ab257dbe138963a362e9004daf52d37f87794118126fd98b24512cc9f061"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_total_emis_lnemp.png",
+    "original": "Figures/ES_total_emis_lnemp.png",
+    "sha256": "65ced6fcb8aa6a36c5655ded76f5f1da88c17e83597846412ba8c8c03337fd6e"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_total_emis_lnoutput.png",
+    "original": "Figures/ES_total_emis_lnoutput.png",
+    "sha256": "2aeab8376baaf5f3be7d55997e84af829e6f6a5f23bda9e863657110e1f9524c"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_total_emis_notrend_lnemp.png",
+    "original": "Figures/ES_total_emis_notrend_lnemp.png",
+    "sha256": "090bbfd0924a72329a5c79c3b0d29172738ae703f806ab4be8996cb59fd0ac86"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_total_emis_notrend_lnoutput.png",
+    "original": "Figures/ES_total_emis_notrend_lnoutput.png",
+    "sha256": "9718197ed29e3a1150aa725d7c962a85bfebc91009e107a4495cf371ce5936cc"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_total_emis_notrend_rprofit.png",
+    "original": "Figures/ES_total_emis_notrend_rprofit.png",
+    "sha256": "c139c90b55e00f6b454e3947e06f4ddd17ce580ca93e6be8684abede84eb8311"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_total_emis_notrend_rva.png",
+    "original": "Figures/ES_total_emis_notrend_rva.png",
+    "sha256": "953c82f81cceeb95eb689fbccc35ebb6c7764d76ddad1e79a2468019480467b9"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_total_emis_rprofit.png",
+    "original": "Figures/ES_total_emis_rprofit.png",
+    "sha256": "3c8c4f0ece9447ebe478fac6fd5e2787db43eab947ebd5d27443130df64c9728"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_total_emis_rva.png",
+    "original": "Figures/ES_total_emis_rva.png",
+    "sha256": "58eb13b2d1ec1ce692fcbdc60b2eec9e53097c462fdd30f1fae21919a3c3a625"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/forest_cod_R.png",
+    "original": "Figures/forest_cod_R.png",
+    "sha256": "f7318268a6aa7a84e1a427935a6ba26fee55d94b4d7fc2c39c90d28465d22879"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/forest_so2_R.png",
+    "original": "Figures/forest_so2_R.png",
+    "sha256": "d7f212d415083866b3008a86522849f35dd256dab21f49d4248c9bef8cb8e75f"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/map_targets_11FYP_city.png",
+    "original": "Figures/map_targets_11FYP_city.png",
+    "sha256": "66438706643d26b8c15e9f4eb4cd7ad7296347dd015c7902e4b02cce83ae0dc5"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_lnemp_median.png",
+    "original": "output/alt_class/ES_lnemp_median.png",
+    "sha256": "672a8049cbe11a65743cdccb886f655b9208a19ec5b7e252a1da06568740f359"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_lnemp_tercile.png",
+    "original": "output/alt_class/ES_lnemp_tercile.png",
+    "sha256": "5b8e25d61399b01e913dc0ce8628ba31eef31381337bf3261bc9cc499a69dad2"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_lnemp_balanced.png",
+    "original": "output/alt_samples/ES_lnemp_balanced.png",
+    "sha256": "eb610918f2126d69e8b2912174fdefd5e032dffb7bc9f475a010c155c602eb66"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_lnemp_no_soe.png",
+    "original": "output/alt_samples/ES_lnemp_no_soe.png",
+    "sha256": "452ce0ecc6bc6b6558cb74b323069328d05125e16f0e6bb112c55a999a967390"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_rprofit_balanced.png",
+    "original": "output/alt_samples/ES_rprofit_balanced.png",
+    "sha256": "d5882f943f3e4b1635788826fa83a4a5b238dc8783ad1f0cea5506d17bdfdde9"
+  },
+  {
+    "asset": "Slides/pic/legacy_results/ES_rprofit_no_outlier.png",
+    "original": "output/alt_samples/ES_rprofit_no_outlier.png",
+    "sha256": "7979478d63a388e3e673b8254472f4568f8d7b13f03054e14836c969977fa8d0"
+  }
+]
