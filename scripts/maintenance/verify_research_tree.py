@@ -68,7 +68,9 @@ def verify(repo, revision):
     for row in json.loads(blob(catalog["release_outputs"]))["outputs"].values():
         path = "Data/" + row["path"].replace("\\", "/").split("/")[-1]
         require(private.get(path, {}).get("sha256") == row["sha256"], f"Delivery pin mismatch: {path}")
-    blob(catalog["historical_matching_manifest"])
+    historical = json.loads(blob(catalog["historical_matching_manifest"]))
+    for path, pin in historical["dataset_sha256"].items():
+        require(private.get(path, {}).get("sha256") == pin, f"Historical KL delivery pin mismatch: {path}")
     frozen = json.loads(blob("scripts/asif_card/stage1_asif/sources.json"))
     require(len(frozen) == 42, "Unexpected frozen matching source count")
     for item in frozen.values():
@@ -89,6 +91,29 @@ def verify(repo, revision):
         siblings = re.findall(
             r'''source\(file\.path\((?:scripts|root,\s*"scripts",\s*"R"),\s*"([^"]+\.R)"''', src)
         queue.extend(children + ["scripts/R/" + name for name in siblings])
+
+    # Direct Data/ literals use repository paths, except inside the Liao–Zhang
+    # author package. The historical deflator inventory expands two annual series.
+    data_paths = set()
+    local_literal = re.compile(
+        r"""(file\.path\(source_dir,\s*)?["'](Data/[^"'\n]+\.(?:csv|dta|rds|json|xlsx?|nc|tsv))["']""")
+    for script in sorted(seen | required):
+        if not script.endswith((".R", ".py", ".do")):
+            continue
+        for prefix, path in local_literal.findall(text(script)):
+            if prefix and script == "scripts/R/liao_zhang_author_audit.R":
+                path = "output/liao_zhang_author_20261127/source/" + path
+            if script.endswith("40_prepare_industry_nearest_prepolicy.R") and "/~$" in path:
+                continue  # This exact guard excludes the transient Excel owner lock.
+            if "%d" in path and script.endswith("industry_deflator_probe.R"):
+                data_paths.update(path % year for year in range(1998, 2010))
+            else:
+                data_paths.add(path)
+    optional = {x["expected"] for x in catalog["exceptions"]}
+    replay_paths = {x["path"] for x in release}
+    for path in sorted(data_paths):
+        require(path in private or path in entries or path in replay_paths or path in optional,
+                f"Unregistered direct research input: {path}")
 
     # These are inputs read next to the Python modules. Both manual supplements
     # and versioned coding decisions must resolve from the same declaration.
@@ -139,6 +164,7 @@ def verify(repo, revision):
     if errors:
         raise ValueError("\n".join(errors))
     print(f"{commit}: {len(required)} declared Git files, {len(seen)} R sources traced, "
+          f"{len(data_paths)} direct data paths, "
           f"{len(used)} figures, {len(frozen)} frozen source hashes, "
           f"{len(release)} replay entries and {len(private)} fingerprinted local inputs.")
     print("External files and analyses were not opened. See the catalog for access and exceptions.")

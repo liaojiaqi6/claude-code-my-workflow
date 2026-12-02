@@ -356,6 +356,22 @@
       "checksum_source": "December 2 file fingerprint"
     },
     {
+      "path": "Data/ASIF1998_2013_KL_analysis_fullname_20261110.dta",
+      "access": "firm",
+      "workflow": "Historical November KL I1 panel and exit studies",
+      "bytes": 16038041603,
+      "sha256": "37d83c26962c24f73894ca1d6fee099f47e47f8fa36fe596e4cd10a44a7142a7",
+      "checksum_source": "config/asif_card_reference.json"
+    },
+    {
+      "path": "Data/ASIF1998_2013_KL_panel_fullname_20261110.dta",
+      "access": "firm",
+      "workflow": "Historical November KL I1 panel and exit studies",
+      "bytes": 16132278707,
+      "sha256": "206c7329101f23fccb8297122aac85c61bd78c57f64824dcb9f381fe7bb967d5",
+      "checksum_source": "config/asif_card_reference.json"
+    },
+    {
       "path": "Data/ASIF9809_raw.dta",
       "access": "firm",
       "workflow": "ASIF history and Shi–Xu",
@@ -545,6 +561,62 @@
       "workflow": "October geography and industry checkpoints",
       "bytes": 5899132,
       "sha256": "8d9b5fc2be53450259e770e3abee39641b174d1b9b4218bb2c311bd6a5596209",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/i1_latest_asif_20261110/asif_preferred_panel.rds",
+      "access": "firm",
+      "workflow": "Historical I1 sample construction or industry verification",
+      "bytes": 284969013,
+      "sha256": "341c76de71ac142c468ec81a5ef82627e702fbe60785944ceba54fb511188ff5",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/i1_latest_asif_20261110/exit_estimation_rows.rds",
+      "access": "firm",
+      "workflow": "Historical I1 sample construction or industry verification",
+      "bytes": 42610474,
+      "sha256": "7cbb0e58d6400ee3da282788565801a9f12476fb6aa192d717c0a5a9f6b1a594",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/i1_latest_asif_20261110/exit_risk_panel.rds",
+      "access": "firm",
+      "workflow": "Historical I1 sample construction or industry verification",
+      "bytes": 19104281,
+      "sha256": "636e76b4d82d7ec18db9612706e4fc1145604045cedbc21cebf4d378ff201583",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/i1_latest_asif_20261110/first2004_emp30_nolast/manifest.rds",
+      "access": "firm",
+      "workflow": "Historical I1 sample construction or industry verification",
+      "bytes": 20984,
+      "sha256": "b5dfe36e072f6d4f67b63867989e8322f3eadbb4a65374694974aae4eb8812f5",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/i1_latest_asif_20261110/first2004_emp8/manifest.rds",
+      "access": "firm",
+      "workflow": "Historical I1 sample construction or industry verification",
+      "bytes": 20995,
+      "sha256": "e8bafc179e2a490df77141954e749afae74f5da433a255c1ac0f01809d624bc3",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/i1_latest_asif_20261110/strict_2004_output/asif_strict_2004_panel.rds",
+      "access": "firm",
+      "workflow": "Historical I1 sample construction or industry verification",
+      "bytes": 239604864,
+      "sha256": "ab4b95ae82d6d0820ded5679517f83cea32911da0e6c6235def41b2d74893a6e",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/i1_latest_asif_20261110/strict_2004_output/manifest.rds",
+      "access": "firm",
+      "workflow": "Historical I1 sample construction or industry verification",
+      "bytes": 19998,
+      "sha256": "d6fa7dbc5288d88cb8eed27556005c5378216abf2f6e71240d8f05a8f7ddf8a9",
       "checksum_source": "December 2 file fingerprint"
     },
     {
@@ -1337,6 +1409,14 @@
       "workflow": "Firm outcome inputs and release verification",
       "bytes": 16769,
       "sha256": "8ab06ceaa73e2ac131358a5e481dbc8269c67145efdcedbe5011badde387ba0e",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/industry_harmonization/verification/verification.rds",
+      "access": "project",
+      "workflow": "Historical I1 sample construction or industry verification",
+      "bytes": 36165,
+      "sha256": "db51387d70f0a2a9222c448c9a88976573479bc99489abe209ac935740942b40",
       "checksum_source": "December 2 file fingerprint"
     },
     {
