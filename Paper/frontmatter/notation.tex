@@ -1,0 +1,35 @@
+% Shared definitions for every chapter. Departures are stated where they occur.
+% Sources: scripts/R/final_gy_i1_production_prepare.R (lines 94-100) for the
+% I1 groups and target scaling; Paper/planning/05_completion_plan.md for the
+% convention approved on 2 December 2026.
+\chapter*{主要符号与缩略语}
+\addcontentsline{toc}{chapter}{主要符号与缩略语}
+
+\begin{longtable}{@{}p{0.22\textwidth}p{0.72\textwidth}@{}}
+\toprule
+符号或缩略语 & 含义 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+ASIF & 中国工业企业数据库（规模以上工业企业年度调查） \\
+CESD & 环境统计重点调查工业企业数据 \\
+CARD & 企业工商登记数据，用于识别注销与吊销 \\
+NSMF & 国家重点监控企业 \\
+final-GY & 以工业企业标识码为基础、经核准拆分与合并后的企业身份 \\
+$T^{\SOtwo}_c$, $T^{\COD}_c$ & 城市 $c$ 在“十一五”期间的二氧化硫、化学需氧量减排目标（相对2005年的百分比，负值表示允许增长） \\
+$\tau^{p}_c$ & 回归中的目标强度，$\tau^{p}_c = T^{p}_c/10$，系数解释为目标每提高10个百分点的效应 \\
+$\Post_t$ & 政策期虚拟变量，$t \geq 2006$ 时取1 \\
+I1 & 按2005年两位数行业单位产出排放强度划分的行业污染暴露：处于最高四分位为高排放行业 \\
+S & 仅二氧化硫高排放行业（I1），两位数行业代码25、31、32、33 \\
+C & 仅化学需氧量高排放行业（I1），两位数行业代码13、14、15、27 \\
+B & 两种污染物均为高排放的行业（I1），两位数行业代码22、26、28 \\
+N & 其他行业，作为参照组 \\
+I3 & 按2005年两位数行业排放总量划分的行业污染暴露，用于稳健性检验 \\
+$\lambda^{p}_c$ & 理论模型中城市 $c$ 对污染物 $p$ 的执法强度（有效排放价格），实证中不可观测，以 $T^{p}_c$ 代理 \\
+$\theta^{p}_j$, $a^{p}_i$ & 理论模型中行业 $j$ 的单位产出排放系数与企业 $i$ 的治理程度 \\
+$\varphi_i$ & 理论模型中企业 $i$ 的生产率 \\
+so2\_S 等 & 路径标记：前半部分为目标（so2 或 cod），后半部分为行业组 \\
+固定效应 & 城市 $\times$ 年份、两位数行业 $\times$ 年份、城市 $\times$ 两位数行业 \\
+统计推断 & 所有模型的观测单位为企业或地级市。企业层面模型按地级市聚类；第4章的地级市模型按省份聚类；第7章基准模型按地级市聚类，并以省级野自助法作为稳健性检验；多重检验采用 Holm 调整 \\
+\end{longtable}

@@ -1,0 +1,49 @@
+% Provisional layout for the dissertation. The Renmin University template and
+% format rules have not been obtained; replace this file when they arrive so
+% that chapter files need no changes.
+
+\usepackage[a4paper,top=2.8cm,bottom=2.5cm,left=3cm,right=2.6cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.5}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,threeparttable,multirow,array,longtable}
+\usepackage{graphicx}
+\usepackage[labelsep=quad,font=small]{caption}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[authoryear]{gbt7714}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\ctexset{
+  chapter = {
+    number = \arabic{chapter},
+    format = \centering\heiti\zihao{3},
+    beforeskip = 12pt,
+    afterskip = 18pt
+  },
+  section = {format = \heiti\zihao{4}},
+  subsection = {format = \heiti\zihao{-4}},
+  bibname = {参考文献},
+  appendixname = {附录}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\zihao{5}中国人民大学博士学位论文}
+\fancyfoot[C]{\zihao{5}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\zihao{5}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\setlist{nosep}
+
+% Visible marker for sections that wait for evidence or drafting.
+\newcommand{\pending}[1]{\par\noindent{\color{red!70!black}【待补：#1】}\par}
+
+% Notation used in every chapter (see frontmatter/notation.tex).
+\newcommand{\SOtwo}{SO\textsubscript{2}}
+\newcommand{\COD}{COD}
+\newcommand{\Post}{\mathit{Post}}
