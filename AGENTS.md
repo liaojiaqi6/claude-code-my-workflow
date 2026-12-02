@@ -139,8 +139,8 @@ python scripts/quality_score.py Paper/main.tex
 | DDD slides | `Slides/results_DDD.tex` | 21 frames | Baseline + 4 alternative identification strategies |
 | Robustness slides | `Slides/results_robustness.tex` | Drafted | Robustness across pollution definitions / specs |
 | Continuous DDD slides | `Slides/results_continuous_ddd.tex` | 15 frames | I1 & I3 continuous targets + trimming results |
-| Stata master | `scripts/Stata/00_master.do` | Active | Steps 1a–5c: matching, cleaning, baseline DDD, event study |
-| R pipeline | `scripts/R/00_master.R` | Active (16+ scripts) | 01 prep → 02 baseline → 03 ES → 04–05 robustness → 06–11 alternative IDs → 13 pub output → 14 maps → 15 intensity DDD → 16 total-emissions DDD |
+| Legacy Stata analysis | `scripts/Stata/00_master.do` | Prepared inputs | Steps 5a–5d cover sample construction, baseline DDD, event studies and robustness |
+| Legacy R analysis | `scripts/R/00_master.R` | Runs stages 01–13 | Sample preparation, baseline and event studies, robustness and publication output. The map and I1/I3 scripts numbered 14–16 are separate. |
 | Bibliography | `Bibliography_base.bib` | Initialized | Environmental econ, DDD methodology |
 
 ### Identification Strategy
@@ -189,8 +189,10 @@ Original datasets and earlier results are preserved; see the dated session log.
   replay. Existing release receipts and original executed-source hashes stay sealed.
 - Keep implicit verification DTA catalogues, all seven staging metadata pairs,
   registry inputs, approved ledgers and 42 frozen sources at their required paths.
-- Historical KL exit estimates are not final-GY estimates. Apply study-specific
-  sample restrictions separately from `analysis_preferred` duplicate selection.
+- The November 19 final-GY exit and November 20 final-GY production and
+  investment studies harmonize industry on each preferred ASIF observation.
+  A pre-2003 split across divisions leaves that row unresolved. Apply the
+  study-specific restrictions after assignment. [Industry rules and example](docs/asif_card_gy_final/REPRODUCTION.md#industry-assignment-in-the-manufacturing-studies)
 
 ### ASIF–CARD matching rules and entry points
 
@@ -232,9 +234,9 @@ Original datasets and earlier results are preserved; see the dated session log.
   panel method or call checkpoint replay a verified raw-only reproduction.
 - Keep original legal-name normalization functions distinct. Reject placeholder
   organization codes such as 未公开 as identity keys.
-- Existing exit estimates remain the 2026-11-05 release, not the current matching
-  sample. New exit work must check shared-entity later presence/gaps and reapply
-  existing mover/industry/geography restrictions without freezing industries.
+- For historical KL exit estimates use the November 5 release. The November 19
+  final-GY study has its own exit sample. Exit work checks shared-entity later
+  presence and gaps and applies the mover, industry and geography restrictions.
 
 Detailed historical narratives are preserved in
 `quality_reports/asif_card_cleanup_20261110/before/AGENTS.md` and the archive.
@@ -257,5 +259,5 @@ Detailed historical narratives are preserved in
   uncommitted edits; reviewed compensating commits for committed edits. Stop on
   uncertainty/conflict and preserve later work. Desktop Undo is not the checkpoint.
 - Code checkpoints do not authorize pipelines, result adoption or remote pushes.
-- `clean_ASIF.do` and the dated file's deletion remain outside this baseline
-  pending review of `year >= 2003` versus `year == 2003`.
+- The approved rule for the legacy ASIF cleaner replacement is `year == 2003`.
+  Replacement of the dated cleaner and all associated validation are deferred.

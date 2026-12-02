@@ -74,3 +74,24 @@ and overlap choices. CARD profile selection stays per observation, including
 manual overrides, donor provenance and missing dates. Mixed profiles/groups
 are diagnostic flags and do not authorize a new identity merge or firm-wide
 registration status. Available registration records are not an annual lifecycle.
+
+### Industry assignment in the manufacturing studies
+
+The released files preserve the industry codes reported on each ASIF observation.
+The November 19 final-GY exit study and November 20 final-GY production and
+investment study harmonize those fields when constructing their samples.
+
+| Workflow | How an ASIF observation from 2002 or earlier gets its industry |
+|---|---|
+| Legacy Stata cleaner | The approved rule for the proposed `clean_ASIF.do` replacement is `year == 2003`. For a split listed in the Stata crosswalk, the cleaner uses the four-digit code observed for that `firm_id` in 2003 if it matches a listed destination. Without a match, that conditional replacement is skipped. The dated cleaner in Git used `year >= 2003`, which selected the numerically highest nonmissing code the firm reported from 2003 onward. |
+| Final-GY manufacturing samples | Each preferred ASIF row is classified from its own reported industry codes. Through 2002 the R harmonizer uses the validated GB/T 4754-1994 to GB/T 4754-2002 concordance. From 2003 onward it checks the row against the GB/T 4754-2002 register. A split with several four-digit destinations can still supply a two-digit division when all destinations fall in that division. A split spanning divisions leaves the division missing and the row drops out at sample construction. Other classifiable years for the same `firm_id_final` remain eligible under the study's sample rules. |
+
+For example, old code `2423` can become `2422` (division 24) or `3753`
+(division 37). If a firm reports `3753` in 2003, the legacy conditional rule
+assigns its earlier `2423` row to division 37. The final-GY studies leave that
+earlier row unresolved and evaluate the 2003 observation on its own evidence.
+The cleaner replacement and its validation are deferred.
+[Legacy conditional rules](../../scripts/Stata/cic4change94-02.do) ·
+[Observation-level harmonizer](../../scripts/R/industry_2002_harmonize.R) ·
+[Production and investment sample](../../scripts/R/final_gy_i1_production_prepare.R) ·
+[Exit sample](../../scripts/R/final_gy_exit_prepare.R)

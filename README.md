@@ -37,9 +37,12 @@ and must not be used as a read-only check of the final GY release.
 
 The withdrawn global identity-split experiment remains withdrawn. The accepted
 GY final release uses the separately approved scoped Stage 1-3 decisions.
-Historical exit estimates in `output/exit_KL_20261105` have not been refit on
-the final GY identities. Existing paper, slides, CESD, geography, industry and
-other research results remain preserved.
+The November 5 exit estimates use historical KL identities. The November 19
+exit study and November 20 production and investment study use final GY
+identities and assign industry separately on each ASIF observation. The
+reproduction contract explains how those studies handle pre-2003 industry
+splits and where the legacy Stata cleaner uses a firm's 2003 code.
+[Industry assignment in the manufacturing studies](docs/asif_card_gy_final/REPRODUCTION.md#industry-assignment-in-the-manufacturing-studies)
 
 ## Git and retention
 
