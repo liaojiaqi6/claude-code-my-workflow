@@ -46,8 +46,9 @@ splits and where the legacy Stata cleaner uses a firm's 2003 code.
 
 ## Git and retention
 
-The protected reference branch is `codex/asif-card-baseline-20261115`; current
-work uses a separate task branch. Follow the
+Routine research and dissertation writing use `main`. The protected matching
+reference is `codex/asif-card-baseline-20261115`. Follow the [Local-session Git
+coordination rules](AGENTS.md#git-coordination-across-local-sessions) and the
 [checkpoint and targeted rollback procedure](docs/asif_card/README.md#git-baseline-and-future-checkpoints).
 Preserve all 42 checksum-bound sources, accepted releases and external backups.
 The Git baseline snapshot is
@@ -58,6 +59,8 @@ The [consolidation guide](docs/asif_card_gy_final/CONSOLIDATION.md) separates
 runtime dependencies from conditional archive candidates.
 
 `Slides/` contains the joint-target and historical Beamer sources. The four historical decks include their aggregate figures and can be built directly from Git. The project reserved `Paper/main.tex` and `Preambles/header.tex` for the article. No source at either path has been located in this checkout, its reachable Git history or the inspected 11th FYP project archive.
+
+Use [Paper/AGENTS.md](Paper/AGENTS.md) for dissertation writing and [Paper/research_requests/](Paper/research_requests/README.md) to exchange requests and verified results with research sessions.
 
 The [research dependency guide](docs/research_dependencies/README.md) lists the standalone R stages 14–16, the restricted inputs and their checksums, and the procedure for verifying a Git commit without access to the research data.
 `scripts/R/00_master.R` and `scripts/Stata/00_master.do` are separate analysis
