@@ -57,7 +57,9 @@ automatic data cleanup, history rewrite or remote push is part of finalization.
 The [consolidation guide](docs/asif_card_gy_final/CONSOLIDATION.md) separates
 runtime dependencies from conditional archive candidates.
 
-`Paper/main.tex` and Beamer `.tex` files remain authoritative research sources.
+`Slides/` contains the joint-target and historical Beamer sources. The four historical decks include their aggregate figures and can be built directly from Git. The project reserved `Paper/main.tex` and `Preambles/header.tex` for the article. No source at either path has been located in this checkout, its reachable Git history or the inspected 11th FYP project archive.
+
+The [research dependency guide](docs/research_dependencies/README.md) lists the standalone R stages 14–16, the restricted inputs and their checksums, and the procedure for verifying a Git commit without access to the research data.
 `scripts/R/00_master.R` and `scripts/Stata/00_master.do` are separate analysis
 pipelines, not GY replay entry points. The original generic README is preserved
 in `quality_reports/asif_card_cleanup_20261110/before/README.md`.

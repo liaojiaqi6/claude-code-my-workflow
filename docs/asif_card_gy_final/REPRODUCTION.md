@@ -6,6 +6,8 @@ checkout alone is insufficient. The literal private-file manifest is
 `config/asif_card_gy_final.inputs.json`; compact delivery pins and exact runtime
 versions are in `provenance.json`.
 
+The October session log is a restricted preservation input. Its December 2 checksum, access route and public scientific audit are documented in the [public checkpoint record](../../quality_reports/2026-10-24_industry_audit_public_record.md). The [research dependency guide](../research_dependencies/README.md) covers downstream analyses starting from the delivered datasets.
+
 ## Required layers
 
 1. Build: the original `Data/ASIF9813_raw.dta`, the 15 configured checkpoints,

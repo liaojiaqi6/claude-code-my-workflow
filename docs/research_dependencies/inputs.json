@@ -1,0 +1,1997 @@
+{
+  "version": 1,
+  "access": {
+    "firm": "Request approved ASIF, CESD or CARD access from the project data custodian. Use an access-controlled research machine.",
+    "project": "Request the versioned study reference, checkpoint or receipt from the project custodian.",
+    "reports": "Obtain the work-report corpus and coding sheets from its custodian. Redistribution of the quoted text has not been cleared.",
+    "archive": "Request the historical annual-input archive through the project custodian and restore its exact bytes at the listed path.",
+    "authors": "Obtain the named author package under the deposit or author-provided access terms.",
+    "geography": "Obtain the recorded map snapshot under the provider terms or from the project geography archive.",
+    "land": "Obtain access to the national land contract files and set LAND_DATA_DIR to their containing directory. The transaction unit-audit source contains buyer evidence.",
+    "weather": "Obtain the archived ERA5 monthly extraction from the climate-data collection or an authorized source."
+  },
+  "required_git": {
+    "Final-GY release and firm outcomes": [
+      "docs/asif_card_gy_final/REPRODUCTION.md",
+      "quality_reports/2026-10-24_industry_audit_public_record.md",
+      "scripts/R/42_probe_asif_card_exit.R",
+      "scripts/R/final_gy_exit_estimate.R",
+      "scripts/R/final_gy_exit_prepare.R",
+      "scripts/R/final_gy_exit_verify.R",
+      "scripts/R/final_gy_i1_asif_intensity_comparison.R",
+      "scripts/R/final_gy_i1_continuous_cox.R",
+      "scripts/R/final_gy_i1_continuous_design.R",
+      "scripts/R/final_gy_i1_continuous_estimate.R",
+      "scripts/R/final_gy_i1_continuous_report.R",
+      "scripts/R/final_gy_i1_continuous_verify.R",
+      "scripts/R/final_gy_i1_disappearance.R",
+      "scripts/R/final_gy_i1_disappearance_report.R",
+      "scripts/R/final_gy_i1_four_digit_coverage.R",
+      "scripts/R/final_gy_i1_hazard_cloglog.R",
+      "scripts/R/final_gy_i1_hazard_cox.R",
+      "scripts/R/final_gy_i1_hazard_helpers.R",
+      "scripts/R/final_gy_i1_hazard_model_guide.R",
+      "scripts/R/final_gy_i1_hazard_report.R",
+      "scripts/R/final_gy_i1_production_cesd_estimate.R",
+      "scripts/R/final_gy_i1_production_cesd_report.R",
+      "scripts/R/final_gy_i1_production_prepare.R",
+      "scripts/R/final_gy_i1_sector_coverage.R",
+      "scripts/R/final_gy_i1_sector_cox_limit.R",
+      "scripts/R/final_gy_i1_sector_expansion.R",
+      "scripts/R/final_gy_i1_sector_report.R",
+      "scripts/R/registry_subset_reader.cpp",
+      "scripts/asif_card_gy_final/driver.py",
+      "scripts/asif_card_gy_final/verify_preservation.py"
+    ],
+    "October industry and publication audits": [
+      "quality_reports/2026-10-24_industry_audit_public_record.md",
+      "quality_reports/2026-11-14_ASIF9813_CARD_review.md",
+      "quality_reports/36_audit_industry_2002_r_review.md",
+      "quality_reports/40_industry_nearest_prepolicy_r_review.md",
+      "quality_reports/geography_2005_additional_city_changes.md",
+      "quality_reports/geography_2005_admin_changes_sources.md",
+      "quality_reports/geography_2005_audit.md",
+      "quality_reports/geography_2005_midong_source.md",
+      "quality_reports/geography_2005_r_review.md",
+      "quality_reports/geography_2005_reference_lookup_review.md",
+      "quality_reports/geography_2005_reference_sources.md",
+      "quality_reports/industry_2002_asif_lineage.md",
+      "quality_reports/industry_2002_audit.md",
+      "quality_reports/industry_2002_cesd_lineage.md",
+      "quality_reports/industry_2002_pollution_dependencies.md",
+      "quality_reports/industry_2002_sources.md",
+      "quality_reports/industry_nearest_prepolicy_20261026.md",
+      "scripts/R/37_prepare_industry_2002_panels.R",
+      "scripts/R/industry_activity_approve.R",
+      "scripts/R/industry_asif_activity_probe.R",
+      "scripts/R/industry_deflator_probe.R",
+      "scripts/asif_card/publish_raw9813.py"
+    ],
+    "Scientific validation": [
+      "quality_reports/106_combined_strict_asif_cesd_card_report_quality.md",
+      "quality_reports/106_combined_strict_asif_cesd_card_report_r_review.md",
+      "quality_reports/107_asif_pretrend_diagnosis_r_review.md",
+      "quality_reports/19_stable_firm_benchmarks_r_review.md",
+      "quality_reports/25_cesd_restricted_final_r_review.md",
+      "quality_reports/26_cesd_zero_missing_r_review.md",
+      "quality_reports/28_cesd_ols_presentation_r_review.md",
+      "quality_reports/final_gy_i1_continuous_cox_20261126_r_review.md",
+      "quality_reports/i1_asif_strict_2004_gate_r_review.md",
+      "quality_reports/i1_asif_strict_2004_report_r_review.md",
+      "quality_reports/i1_asif_strict_2004_results_r_review.md",
+      "quality_reports/i1_latest_gate2_r_review.md",
+      "quality_reports/i1_latest_ladder_r_review.md",
+      "quality_reports/i1_latest_regressions_r_review.md",
+      "quality_reports/october_strict_asif_summary_r_review.md"
+    ],
+    "Legacy analysis and historical presentations": [
+      "Slides/advisor_meeting.tex",
+      "Slides/pic/Renmin_Univ_Logo.eps",
+      "Slides/pic/legacy_results/figure_sources.json",
+      "Slides/results_DDD.tex",
+      "Slides/results_continuous_ddd.tex",
+      "Slides/results_robustness.tex",
+      "quality_reports/results_DDD_visual_audit.md",
+      "quality_reports/session_logs/2026-10-23_joint_target_slides_v4.md",
+      "scripts/R/00_master.R",
+      "scripts/R/02_ddd_baseline.R",
+      "scripts/R/03_event_study.R",
+      "scripts/R/04_robustness_pollution.R",
+      "scripts/R/05_robustness_identification.R",
+      "scripts/R/06_compare_definitions.R",
+      "scripts/R/07_binary_target_did.R",
+      "scripts/R/08_strict_cod_only.R",
+      "scripts/R/09_dose_response.R",
+      "scripts/R/10_prov_ind_trends.R",
+      "scripts/R/11_alt_samples.R",
+      "scripts/R/12_alt_classifications.R",
+      "scripts/R/13_publication_output.R",
+      "scripts/R/14_target_map.R",
+      "scripts/R/15_binary_intensity_ddd.R",
+      "scripts/R/16_total_emis_ddd.R",
+      "scripts/R/_es_a3b_cod5.R",
+      "scripts/R/_run15.R",
+      "scripts/R/_run16.R",
+      "scripts/R/run_robustness.R",
+      "scripts/Stata/00_master.do",
+      "scripts/Stata/01_sample_prep.do",
+      "scripts/Stata/02_ddd_baseline.do",
+      "scripts/Stata/03_event_study.do",
+      "scripts/Stata/04_robustness_pollution.do",
+      "scripts/Stata/citychange98-05.do"
+    ],
+    "Paper replications": [
+      "scripts/R/fan_cje_2025_joint.R",
+      "scripts/R/fan_cje_2025_joint_report.R",
+      "scripts/R/fan_cje_2025_replication.R",
+      "scripts/R/fan_cje_2025_replication_report.R",
+      "scripts/R/liao_zhang_2024_historical_counts.R",
+      "scripts/R/liao_zhang_2024_models.R",
+      "scripts/R/liao_zhang_2024_report.R",
+      "scripts/R/liao_zhang_2024_sample.R",
+      "scripts/R/liao_zhang_author_audit.R",
+      "scripts/R/liao_zhang_author_report.R",
+      "scripts/R/shi_xu_2018_exposure.R",
+      "scripts/R/shi_xu_2018_log_order.R",
+      "scripts/R/shi_xu_2018_models.R",
+      "scripts/R/shi_xu_2018_panel.R",
+      "scripts/R/shi_xu_2018_panel_log_values.R",
+      "scripts/R/shi_xu_2018_report.R",
+      "scripts/R/shi_xu_emp30_cells.R",
+      "scripts/R/shi_xu_emp30_fit.R",
+      "scripts/R/shi_xu_emp30_report.R",
+      "scripts/R/shi_xu_own_sample_fits.R",
+      "scripts/R/shi_xu_own_sample_panel.R",
+      "scripts/R/shi_xu_own_sample_report.R",
+      "scripts/R/shi_xu_raw_reported_divisions.R",
+      "scripts/R/shi_xu_raw_sample_fits.R",
+      "scripts/R/shi_xu_raw_sample_panel.R",
+      "scripts/R/shi_xu_raw_sample_report.R",
+      "scripts/R/shi_xu_share_audit_fits.R",
+      "scripts/R/shi_xu_share_audit_report.R",
+      "scripts/R/shi_xu_share_bridge_cells.R",
+      "scripts/R/shi_xu_share_exposure_firms.R",
+      "scripts/R/shi_xu_share_exposure_join.R",
+      "scripts/R/shi_xu_share_support.R",
+      "scripts/Stata/fan_cje_2025_replication/00_master.do",
+      "scripts/Stata/fan_cje_2025_replication/figure2_published.csv",
+      "scripts/Stata/liao_zhang_author_replication/00_master.do",
+      "scripts/Stata/shi_xu_2018_table2/00_master.do",
+      "scripts/liao_zhang_2024_exposure.py",
+      "scripts/liao_zhang_author_benchmarks.py"
+    ],
+    "Prefecture and ventilation": [
+      "quality_reports/ventilation_first_stage.qmd",
+      "scripts/R/era5_city_ventilation.R",
+      "scripts/R/prefecture_announced_targets.R",
+      "scripts/R/prefecture_government_tradeoff_estimate.R",
+      "scripts/R/prefecture_government_tradeoff_verify.R",
+      "scripts/R/prefecture_land_commitments.R",
+      "scripts/R/prefecture_land_contract_audit.R",
+      "scripts/R/prefecture_land_contract_estimate.R",
+      "scripts/R/prefecture_land_contract_estimate_verify.R",
+      "scripts/R/prefecture_land_contract_verify.R",
+      "scripts/R/prefecture_land_industry_discount.R",
+      "scripts/R/prefecture_land_industry_models.R",
+      "scripts/R/prefecture_land_yearbook_feasibility.R",
+      "scripts/R/prefecture_pledges_observed_land.R",
+      "scripts/R/prefecture_so2_cod_estimate.R",
+      "scripts/R/prefecture_so2_cod_preflight.R",
+      "scripts/R/prefecture_so2_cod_verify.R",
+      "scripts/R/prefecture_work_reports_availability.R",
+      "scripts/R/ventilation_first_stage.R",
+      "scripts/era5_geography/prepare_city_points.py",
+      "scripts/era5_geography/seat_exceptions.csv",
+      "scripts/prefecture_land_industry_cells.py",
+      "scripts/prefecture_land_use_screen.py",
+      "scripts/prefecture_land_yearbooks/extract_henan.py",
+      "scripts/prefecture_land_yearbooks/extract_national.py",
+      "scripts/prefecture_land_yearbooks/validate_henan_budget.py",
+      "scripts/work_reports/announced_targets_manual_audit.csv",
+      "scripts/work_reports/audit_announced_targets.py",
+      "scripts/work_reports/audit_land_pledges.py",
+      "scripts/work_reports/audit_reports.py",
+      "scripts/work_reports/build_land_panel.py",
+      "scripts/work_reports/check_local_supplement.py",
+      "scripts/work_reports/code_announced_targets.py",
+      "scripts/work_reports/code_fiscal_targets.py",
+      "scripts/work_reports/code_gdp_targets.py",
+      "scripts/work_reports/code_land_pledges.py",
+      "scripts/work_reports/copy_study_window.py",
+      "scripts/work_reports/index_formats.py",
+      "scripts/work_reports/land_pledges_positive_readings.tsv",
+      "scripts/work_reports/land_strict_review.csv",
+      "scripts/work_reports/programme_dates.csv",
+      "scripts/work_reports/recover_early.py",
+      "scripts/work_reports/release_priority_2003.py"
+    ],
+    "October joint-target, CESD and ASIF studies": [
+      "scripts/R/01_sample_prep.R",
+      "scripts/R/100_i1_asif_strict_2004_gate.R",
+      "scripts/R/101_i1_asif_strict_2004_verify.R",
+      "scripts/R/102_i1_asif_strict_2004_estimate.R",
+      "scripts/R/103_i1_asif_strict_2004_verify_results.R",
+      "scripts/R/104_i1_asif_strict_2004_report.R",
+      "scripts/R/105_compare_october_strict_asif_summary.R",
+      "scripts/R/106_combined_strict_asif_cesd_card_report.R",
+      "scripts/R/107_asif_pretrend_diagnosis.R",
+      "scripts/R/108_asif_cod_ladder_event_estimate.R",
+      "scripts/R/109_asif_cod_sample_construction_bridge.R",
+      "scripts/R/110_asif_cod_ladder_bridge_report.R",
+      "scripts/R/111_i1_asif_first2004_emp8_gate.R",
+      "scripts/R/112_i1_asif_first2004_emp8_verify.R",
+      "scripts/R/113_i1_asif_first2004_emp8_estimate.R",
+      "scripts/R/114_i1_asif_first2004_emp8_verify_results.R",
+      "scripts/R/115_i1_asif_first2004_emp8_cod_events.R",
+      "scripts/R/116_i1_asif_first2004_emp8_report.R",
+      "scripts/R/117_i1_asif_first2004_emp30_nolast_gate.R",
+      "scripts/R/118_i1_asif_first2004_emp30_nolast_verify.R",
+      "scripts/R/119_i1_asif_first2004_emp30_nolast_estimate.R",
+      "scripts/R/120_i1_asif_first2004_emp30_nolast_verify_results.R",
+      "scripts/R/121_i1_asif_first2004_emp30_nolast_cod_events.R",
+      "scripts/R/122_i1_asif_first2004_emp30_nolast_report.R",
+      "scripts/R/17_joint_design_diagnostics.R",
+      "scripts/R/18_verify_geography_correction.R",
+      "scripts/R/19_stable_firm_benchmarks.R",
+      "scripts/R/20_industry_ladder_joint.R",
+      "scripts/R/20_industry_ladder_report.R",
+      "scripts/R/21_joint_event_pretrends.R",
+      "scripts/R/21_joint_event_report.R",
+      "scripts/R/22_cesd_pollution_audit.R",
+      "scripts/R/23_cesd_pollution_behavior.R",
+      "scripts/R/23_cesd_pollution_report.R",
+      "scripts/R/24_cesd_observation_count.R",
+      "scripts/R/24_cesd_reading_count.R",
+      "scripts/R/25_cesd_restricted_estimation.R",
+      "scripts/R/25_cesd_restricted_report.R",
+      "scripts/R/25_cesd_restricted_steps.R",
+      "scripts/R/26_cesd_zero_missing_estimation.R",
+      "scripts/R/26_cesd_zero_missing_report.R",
+      "scripts/R/26_cesd_zero_missing_steps.R",
+      "scripts/R/27_four_term_comparison.R",
+      "scripts/R/27_four_term_estimation.R",
+      "scripts/R/27_four_term_report.R",
+      "scripts/R/28_cesd_ols_presentation.R",
+      "scripts/R/29_geography_2005_inventory.R",
+      "scripts/R/30_geography_2005_reference_screen.R",
+      "scripts/R/31_asif_geography_ancestor_audit.R",
+      "scripts/R/32_geography_2005_candidates.R",
+      "scripts/R/33_geography_2005_mapping_audit.R",
+      "scripts/R/34_prepare_geography_2005_panels.R",
+      "scripts/R/35_verify_geography_2005_panels.R",
+      "scripts/R/36_audit_industry_2002.R",
+      "scripts/R/37_prepare_industry_2002_panels.R",
+      "scripts/R/38_verify_industry_2002_panels.R",
+      "scripts/R/39_administrative_type_report.R",
+      "scripts/R/39_administrative_type_robustness.R",
+      "scripts/R/39_administrative_type_verify.R",
+      "scripts/R/40_prepare_industry_nearest_prepolicy.R",
+      "scripts/R/41_verify_industry_nearest_prepolicy.R",
+      "scripts/R/90_i1_latest_master.R",
+      "scripts/R/91_i1_latest_gate2.R",
+      "scripts/R/92_i1_latest_gate2_verify.R",
+      "scripts/R/93_i1_latest_regressions.R",
+      "scripts/R/94_i1_latest_regression_verify.R",
+      "scripts/R/95_i1_latest_results_report.R",
+      "scripts/R/96_i1_latest_results_report_verify.R",
+      "scripts/R/97_i1_latest_ladder_estimate.R",
+      "scripts/R/98_i1_latest_ladder_verify.R",
+      "scripts/R/99_i1_latest_ladder_report.R",
+      "scripts/R/_cesd_runtime_check.R",
+      "scripts/R/export_industry_manual_review.R",
+      "scripts/R/geography_2005_cesd_measures.R",
+      "scripts/R/geography_2005_crosswalk.R",
+      "scripts/R/geography_liuzhou_crosswalk.R",
+      "scripts/R/i1_latest_helpers.R",
+      "scripts/R/i1_latest_regression_helpers.R",
+      "scripts/R/industry_2002_harmonize.R",
+      "scripts/R/industry_activity_approve.R",
+      "scripts/R/industry_cesd_activity_probe.R",
+      "scripts/R/industry_nearest_prepolicy.R",
+      "scripts/R/test_administrative_type_robustness.R",
+      "scripts/R/test_cesd_ols_presentation_guards.R",
+      "scripts/R/test_cesd_pollution_guards.R",
+      "scripts/R/test_cesd_restricted_guards.R",
+      "scripts/R/test_cesd_zero_missing_guards.R",
+      "scripts/R/test_four_term_comparison_guards.R",
+      "scripts/R/test_geography_2005_cesd_measures.R",
+      "scripts/R/test_geography_2005_crosswalk.R",
+      "scripts/R/test_geography_guards.R",
+      "scripts/R/test_industry_2002_audit.R",
+      "scripts/R/test_industry_2002_harmonize.R",
+      "scripts/R/test_industry_ladder_guards.R",
+      "scripts/R/test_industry_nearest_prepolicy.R",
+      "scripts/R/test_joint_event_guards.R",
+      "scripts/Stata/cic2&3change94-02.do",
+      "scripts/Stata/cic4change94-02.do",
+      "scripts/audit_industry_correspondence.py",
+      "scripts/build_validated_industry_crosswalk.py",
+      "scripts/config/geography_2005_documented_city_changes.csv",
+      "scripts/config/geography_2005_partial_transfers.csv",
+      "scripts/extract_industry_reference.py",
+      "scripts/extract_industry_standard.ps1",
+      "scripts/ocr_industry_standard.ps1"
+    ],
+    "Joint-target deck builders": [
+      "scripts/build_joint_target_slide_tables.mjs",
+      "scripts/build_joint_target_v2_tables.mjs",
+      "scripts/build_joint_target_v3_tables.mjs",
+      "scripts/build_joint_target_v4_tables.mjs"
+    ]
+  },
+  "release_manifest": "config/asif_card_gy_final.inputs.json",
+  "release_outputs": "docs/asif_card_gy_final/provenance.json",
+  "historical_matching_manifest": "config/asif_card_reference.json",
+  "inputs": [
+    {
+      "path": "${LAND_DATA_DIR}/land1.dta",
+      "access": "land",
+      "workflow": "National land contracts",
+      "bytes": 2260936087,
+      "sha256": "34631e162b926495c1d4f3ea962555c2aee5664ab15d909865cb0edddd0ced1e",
+      "checksum_source": "output/prefecture_land_listing/audit/tables/input_manifest.csv"
+    },
+    {
+      "path": "${LAND_DATA_DIR}/land2.dta",
+      "access": "land",
+      "workflow": "National land contracts",
+      "bytes": 2416021067,
+      "sha256": "23f0dd423af5e03e2e2d66f8bb9eab27e7bc0eb9e099fb0395395a6aa8e28c05",
+      "checksum_source": "output/prefecture_land_listing/audit/tables/input_manifest.csv"
+    },
+    {
+      "path": "${LAND_DATA_DIR}/land3.dta",
+      "access": "land",
+      "workflow": "National land contracts",
+      "bytes": 2700561319,
+      "sha256": "2203eb15e6475fdddac1236c314b25e4bab11e47f352051273d27cbbf2a999aa",
+      "checksum_source": "output/prefecture_land_listing/audit/tables/input_manifest.csv"
+    },
+    {
+      "path": "Data/ASIF0109.dta",
+      "access": "firm",
+      "workflow": "Historic ASIF/CESD, financial and industry evidence",
+      "bytes": 877534000,
+      "sha256": "d47a47500dae9591c1760a35a936b686c8837a18a326ad0c5af2a2a453ba610d",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/ASIF9809_raw.dta",
+      "access": "firm",
+      "workflow": "ASIF history and Shi–Xu",
+      "bytes": 5591279891,
+      "sha256": "a18fda2e11d88c7d6bc62443b7dacdb0b91cda4a5f0eca1197797db62e7b4905",
+      "checksum_source": "output/shi_xu_2018_raw_sample_20261130/panel/receipt.json"
+    },
+    {
+      "path": "Data/ASIF_CARD_final.dta",
+      "access": "firm",
+      "workflow": "Final-GY firm outcomes",
+      "bytes": 11136869957,
+      "sha256": "6a06f3e4c5b8d694a7839dc10523a91c85ebd2e00f440e7e9d33d158dc78b7df",
+      "checksum_source": "docs/asif_card_gy_final/provenance.json"
+    },
+    {
+      "path": "Data/ASIF_final.dta",
+      "access": "firm",
+      "workflow": "Final-GY firm outcomes",
+      "bytes": 8907061670,
+      "sha256": "fa78625a66eb50aaf031f41feae92e8776bc8f87550fd2070941f933944d404b",
+      "checksum_source": "docs/asif_card_gy_final/provenance.json"
+    },
+    {
+      "path": "Data/ASIFtfp9809_raw.dta",
+      "access": "firm",
+      "workflow": "Historic ASIF/CESD, financial and industry evidence",
+      "bytes": 5774612039,
+      "sha256": "b85f30bef03ea25b3bf9d8a8bd4ca40a08314d0773e090e73c1a90f47627a7c0",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/CESD0110_raw.dta",
+      "access": "firm",
+      "workflow": "Historic ASIF/CESD, financial and industry evidence",
+      "bytes": 474205553,
+      "sha256": "c77e1ba1b065d3d30b4ccb8c96f4778b2a7cdb93ed105f3297f530de5268581b",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/ERA5 monthly NC 2000-2011/data_stream-moda_stepType-avgua.nc",
+      "access": "weather",
+      "workflow": "Ventilation construction and first stage",
+      "bytes": 43368442,
+      "sha256": "916e062059ff1364538991c59e920e2906b83d2caf2b76cdcc53f2842a88e702",
+      "checksum_source": "output/era5_ventilation_20261201/data/input_sha256.csv"
+    },
+    {
+      "path": "Data/Target_11FYP.dta",
+      "access": "project",
+      "workflow": "Firm outcomes, historical prices and prefecture targets",
+      "bytes": 21194,
+      "sha256": "99afd6fdbbeea7bd8c4fa35f85dab3c3bdf40a397229f5bf99340af20ea5baf4",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/analysis_sample.rds",
+      "access": "firm",
+      "workflow": "Historic ASIF/CESD, financial and industry evidence",
+      "bytes": 195563187,
+      "sha256": "2853d884a7a474bac1c8caa2c0303198085318af1e5c78973d20e120941aa704",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/city_socioecon_2001_2010.dta",
+      "access": "project",
+      "workflow": "Firm outcomes, historical prices and prefecture targets",
+      "bytes": 5073951,
+      "sha256": "0694080aaea920d939dc0c3e8f6ee6835de6570cac534e10c6d9d0a785901504",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/deflator_long.dta",
+      "access": "project",
+      "workflow": "Firm outcomes, historical prices and prefecture targets",
+      "bytes": 16093,
+      "sha256": "4f03369ffc10aacc8761a93bfa5e7d68ceda3ce5b0ebdf2a0c7729c7e434d244",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_20261023/asif_analysis_sample.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 200713923,
+      "sha256": "e31a2054162d73b9cf6e67678500f6dd1fd2e04380b219e648c594e0e7d02c01",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_20261023/asif_firm_switch_flags.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 882150,
+      "sha256": "74b024f0f0921d84c759ea6e40df93a258d2c27b2659adc5d81d4d9f07549d4c",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_20261023/asif_stayer_sample.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 159028553,
+      "sha256": "b13b283fc11885a10a6d683cfd9ec8f063528f406f43a066f3766364a374d781",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_20261023/cesd_firm_switch_flags.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 926417,
+      "sha256": "6677714ec115f95c60ac71d31fb7409d96f2fb18f92008ab4d3311f97178e95f",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_20261023/cesd_stayer_panel.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 31393397,
+      "sha256": "4bfab12d4e654364498f5bce28ba51c57ccfd5f72936a64fe7e8a70dfd4ee479",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_20261023/cesd_zero_missing_panel.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 31464741,
+      "sha256": "ff50d2884f712a9df269d196c4c2d60f13ee56535518b3f17e6eb14e7d12868c",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_20261023/manifest.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 61775,
+      "sha256": "91674917d41bbd23faf8cc1a8338beecfd3432652a80e0dee1bd8bce8952a489",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_audit/asif_ancestor_audit.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 18484,
+      "sha256": "7bd3ebb3b6c1190bbf6fe4a791109b2fc841440931d3dc5a949496b083ebb311",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_audit/asif_ancestor_source.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 24160467,
+      "sha256": "29b10fc6863cf40faf50e0e39ef4080ab9e964cadc9c5b4a57965789f2a51351",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_audit/asif_ancestor_unresolved.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 953,
+      "sha256": "077e82dcb302c4b48c1ae05d951e15f1d01986324fb7212181fdfd61f694eb9a",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_audit/asif_raw_geography.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 5378799,
+      "sha256": "ce380bb32dd2fe02c36266caf9760a3b18db59725606bf393383fc5728e364d2",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_audit/asif_row_crosswalk.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 9130515,
+      "sha256": "2d1ddd1d0c8f80cdcbb5ac97347925d1b3aab264857bb40b0a930f06f0a89750",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_audit/cesd_raw_geography.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 3493892,
+      "sha256": "167de6d726cd0568fa9baa5acd47d7e629db62ff4790693d8111031abfbeca08",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/geography_2005_audit/cesd_row_crosswalk.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 5899132,
+      "sha256": "8d9b5fc2be53450259e770e3abee39641b174d1b9b4218bb2c311bd6a5596209",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_2002_20261024/asif_analysis_sample.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 247253876,
+      "sha256": "7d10d94bcef0061046eab3c8e646c1527cbb8892046a1a11e280a1f9f4b62bae",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_2002_20261024/asif_firm_switch_flags.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 943743,
+      "sha256": "0ae5fb9ae04436ba9d5411196af9d99bccea30dfca291a5d072bea85e00292a3",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_2002_20261024/asif_industry_assignments.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 10601695,
+      "sha256": "a14b5b6a1db5b08eea93cff29cacb8c806e9bf98f94500bf5ccf8fba27db4ce1",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_2002_20261024/asif_stayer_sample.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 196566089,
+      "sha256": "32daac6880780f5dcc7676595efc8baca9e4e5d267d142c799eef7af22280f16",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_2002_20261024/cesd_firm_switch_flags.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 1054405,
+      "sha256": "6a149cc34c4c90de8f9f09df23a98d1e492a8d2ee6e0ac2e20f0cc8d1c19b5a5",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_2002_20261024/cesd_industry_assignments.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 8183139,
+      "sha256": "129908d21d823fe0406d2235dcc655dd331d5d69f08564061bce234c5001bbdd",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_2002_20261024/cesd_stayer_panel.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 29646009,
+      "sha256": "31f4d9cea84b565f6f76ea58fe08a2a6ce81d534c68c0ebeaefa2a9d7b5c2838",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_2002_20261024/cesd_zero_missing_panel.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 29713146,
+      "sha256": "ffeebd3aa7f6b9def4309efba394158de4d69f7bb249395a575331fcc828d324",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_2002_20261024/manifest.rds",
+      "access": "firm",
+      "workflow": "October geography and industry checkpoints",
+      "bytes": 33396,
+      "sha256": "49c97fc5145ea6459500ceea79cd92000ebe4df1f82ab115ae391ba884d8b0b5",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_harmonization_work/asif_activity_approved_decisions.rds",
+      "access": "firm",
+      "workflow": "October industry decision evidence",
+      "bytes": 34465,
+      "sha256": "07ae1bf92069e1a72ae4b82cc118bbaa63fa81a82d3b86cfb1b6db6fd327c4bc",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/derived/industry_harmonization_work/asif_activity_proposed_decisions.rds",
+      "access": "firm",
+      "workflow": "October industry decision evidence",
+      "bytes": 32430,
+      "sha256": "3dcece9d642f001271121a52360fd9f2a8c706a3482f0f4991d5b39cee7591d4",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/external/gadm_chn_shp/gadm41_CHN_1.cpg",
+      "access": "geography",
+      "workflow": "Stage 14 map, GADM 4.1 China",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/external/gadm_chn_shp/gadm41_CHN_1.dbf",
+      "access": "geography",
+      "workflow": "Stage 14 map, GADM 4.1 China",
+      "bytes": 8045,
+      "sha256": "b8be31ff4b90141229088a829f00e56f3a3974e5ce8cd971fb9c51808056ff8c",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/external/gadm_chn_shp/gadm41_CHN_1.prj",
+      "access": "geography",
+      "workflow": "Stage 14 map, GADM 4.1 China",
+      "bytes": 145,
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/external/gadm_chn_shp/gadm41_CHN_1.shp",
+      "access": "geography",
+      "workflow": "Stage 14 map, GADM 4.1 China",
+      "bytes": 14877552,
+      "sha256": "d808494f3fbc1441618ca1a8814751eca4cb2610d9e344eeb090b3f0921177b8",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/external/gadm_chn_shp/gadm41_CHN_1.shx",
+      "access": "geography",
+      "workflow": "Stage 14 map, GADM 4.1 China",
+      "bytes": 396,
+      "sha256": "aad9b829c0dd64db0e74f2756ac9c6b08ff87ff73bb812e8029821d58dd54cce",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/external/gadm_chn_shp/gadm41_CHN_2.cpg",
+      "access": "geography",
+      "workflow": "Stage 14 map, GADM 4.1 China",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/external/gadm_chn_shp/gadm41_CHN_2.dbf",
+      "access": "geography",
+      "workflow": "Stage 14 map, GADM 4.1 China",
+      "bytes": 103858,
+      "sha256": "21b8ab36d2ebad36c2cef2307edde60f36fc83543425f8a5f62f516f1e9fad0c",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/external/gadm_chn_shp/gadm41_CHN_2.prj",
+      "access": "geography",
+      "workflow": "Stage 14 map, GADM 4.1 China",
+      "bytes": 145,
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/external/gadm_chn_shp/gadm41_CHN_2.shp",
+      "access": "geography",
+      "workflow": "Stage 14 map, GADM 4.1 China",
+      "bytes": 19828400,
+      "sha256": "6e03b34ea8c7cae1ff5da3bff1003be40ff3faec426ae8ab05d8e61fc3f0525c",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/external/gadm_chn_shp/gadm41_CHN_2.shx",
+      "access": "geography",
+      "workflow": "Stage 14 map, GADM 4.1 China",
+      "bytes": 3044,
+      "sha256": "6343114e842f187b5b2150ba4776a9a6d921cd8a8deaf1989f60ceed1e026590",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/gdzcyzzzl.dta",
+      "access": "project",
+      "workflow": "Firm outcomes, historical prices and prefecture targets",
+      "bytes": 25297,
+      "sha256": "a4b181084a136dc27b87bbf8c2648a8dc842d6d8f611750987cfbd8261356b6f",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/gq1998.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 135128803,
+      "sha256": "116942d5a033afcf9aa20afe06f6f15eb9a9962d8b7b36ba219b97eeaf4b6b62",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq1998.dta"
+    },
+    {
+      "path": "Data/gq1999.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 132282843,
+      "sha256": "a811b68a5c0dd1b60ac35c3539831008052bc7257354f4b6694e59f3327ac107",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq1999.dta"
+    },
+    {
+      "path": "Data/gq2000.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 128438184,
+      "sha256": "0859cc9cd0fa8d79c7232c2a052d6fe096ef027238ba55ffdb903adb9386613e",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq2000.dta"
+    },
+    {
+      "path": "Data/gq2001.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 136551119,
+      "sha256": "cd8254e20217e593b3c90615b18ac68344d4a2eb74a019a4d2c868893b1efa5e",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq2001.dta"
+    },
+    {
+      "path": "Data/gq2002.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 142580400,
+      "sha256": "643106a35359aa4a26dfb7598fcc13749e95770c0ab0d3015ff12f347bd7c9a2",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq2002.dta"
+    },
+    {
+      "path": "Data/gq2003.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 148791189,
+      "sha256": "985f96af4fe2cb7902d03809ab0ad07d96d3da593689fc887131b8c50334569b",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq2003.dta"
+    },
+    {
+      "path": "Data/gq2004.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 324675431,
+      "sha256": "8d2f06d40a04622228eb79867564c3ed67e13271181889111c081152c18fd379",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq2004.dta"
+    },
+    {
+      "path": "Data/gq2005.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 294694268,
+      "sha256": "5c6ca92b502f6db45ca9aa1b4cc3b7844894d9b43d3e1a828559902983d1fc74",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq2005.dta"
+    },
+    {
+      "path": "Data/gq2006.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 335857347,
+      "sha256": "2d87fcf64e39a87e8178950748f0158afb9a9e01321c2b6ac9b6ee5173843674",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq2006.dta"
+    },
+    {
+      "path": "Data/gq2007.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 378267819,
+      "sha256": "9154cf63927cab2d9afb6e93bc49d8f9cd09f33d94a68b64fd5263126489f6bc",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq2007.dta"
+    },
+    {
+      "path": "Data/gq2008.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 379277195,
+      "sha256": "a2f3dd4d2835d98f75dde1f22d51e37f96d75d283d2e57d9ee4010e1a8017594",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq2008.dta"
+    },
+    {
+      "path": "Data/gq2009.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 339810155,
+      "sha256": "a680ebb41f269e859cd1f313cc6c0de7c012d981bc8a8fd848b8ce0a589c9841",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/gq2009.dta"
+    },
+    {
+      "path": "Data/i&k_9809.dta",
+      "access": "firm",
+      "workflow": "Historic ASIF/CESD, financial and industry evidence",
+      "bytes": 336557606,
+      "sha256": "1702f044806e8bccfd35142e021ff97f8418f3fac5282984d4beffe1c8fc9680",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/industry.dta",
+      "access": "project",
+      "workflow": "Firm outcomes, historical prices and prefecture targets",
+      "bytes": 6465,
+      "sha256": "8283d34c4c72107218e47af1be9aa77615a73608bd1ad18794bc730c11be00e2",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/m1998.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 637146083,
+      "sha256": "5de7066b5aeca734ae5876493d0de9ef57b6da5c649cfcaf6bb7afa293f8290a",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m1998.dta"
+    },
+    {
+      "path": "Data/m1999.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 625251869,
+      "sha256": "523aeb40149642d028f8e4a2c5ab160a94bbe49a8b9c8e7f398984e5e2e3ee89",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m1999.dta"
+    },
+    {
+      "path": "Data/m2000.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 628538885,
+      "sha256": "694e40dd1edf2b1bd6c3fbe6a1895b1362e16063558f69a27b0c6e05ef7e433c",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m2000.dta"
+    },
+    {
+      "path": "Data/m2001.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 660834203,
+      "sha256": "52f32eef9b2e3eebb543015c5ff61d54fbda49d0bf56851971cefa308d1cebda",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m2001.dta"
+    },
+    {
+      "path": "Data/m2002.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 700575461,
+      "sha256": "d682449e61b61ecf5d3035e28edfd67c95f90b64119c410fa95dfcea97baf10c",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m2002.dta"
+    },
+    {
+      "path": "Data/m2003.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 757153031,
+      "sha256": "20b8666beb41f54c366d5d6245390123a08bc8b22e78332fe0612e1fdae3a9e1",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m2003.dta"
+    },
+    {
+      "path": "Data/m2004.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 1076865491,
+      "sha256": "363b789e13a3d74a951cf42b5f861aeae2cad263fd52feed5475daa5afcb9505",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m2004.dta"
+    },
+    {
+      "path": "Data/m2005.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 1041954449,
+      "sha256": "92c88cbca9fea3717e0a7a03902663f5fbf92067a453c16fcfafa4ca23ab12a1",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m2005.dta"
+    },
+    {
+      "path": "Data/m2006.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 1165094093,
+      "sha256": "40cfccb8e18e5731eeaa051d7db52ca8d19715d5cbad9507c94e2befc144a12a",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m2006.dta"
+    },
+    {
+      "path": "Data/m2007.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 1299379499,
+      "sha256": "d8d2deb2e7d676a2bd9b559e830c15472ed250bb98471b4b483fd4af7b011df4",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m2007.dta"
+    },
+    {
+      "path": "Data/m2008.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 596518679,
+      "sha256": "ac9374ef44872a561c8eefc3e8555498ef839aab6009d76951a7870c9db183dd",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m2008.dta"
+    },
+    {
+      "path": "Data/m2009.dta",
+      "access": "archive",
+      "workflow": "Historical industry activity and deflator evidence",
+      "bytes": 543384835,
+      "sha256": "d6cba3af6170e82a5abeb6116f74278e9f6192704a4a451be145d979185ffc4d",
+      "checksum_source": "December 2 archive byte fingerprint",
+      "restore_from": "Historical 11th FYP archive / Data/m2009.dta"
+    },
+    {
+      "path": "Data/pollution.dta",
+      "access": "project",
+      "workflow": "Firm outcomes, historical prices and prefecture targets",
+      "bytes": 10905,
+      "sha256": "3259e416a5021a78f2c6f4a281299f7af2f45648152acd43dfe05466fc302863",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/reference/industry_2002/candidate_crosswalk_mirror.csv",
+      "access": "project",
+      "workflow": "Sector coverage and candidate crosswalk audit",
+      "bytes": 11556,
+      "sha256": "7a3a08b7f83147175fe00ea4c501480820ce6ffb79ffe7fc4d6cb1ce9f30e597",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/reference/industry_2002/gb2002_official_codes.csv",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 50253,
+      "sha256": "3c874d1bd20865e44e5b254d4b3bb91dc72652ccee31aacee3ac254891e533f5",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/reference/industry_2002/validated/gb1994_to_2002_pairs.csv",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 64061,
+      "sha256": "bebc657ee069445fdf7c22bd4509cc87e1a8cea64028addea2c440ebd4a32f97",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/reference/industry_2002/validated/manifest.json",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 2031,
+      "sha256": "6835ab82369abd4891aa7ea945b0054b80d03360e1ee6ce6f83e663f1bdf1b2b",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "Data/tfp-to-jiaqi.dta",
+      "access": "firm",
+      "workflow": "Historic ASIF/CESD, financial and industry evidence",
+      "bytes": 484984757,
+      "sha256": "e75cebeea1976da59faf9f8a370b97f5fb4ac1d0d4b66664ebd0293a2f5f58a9",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/asif_card_gy/history/asif9813_card_20261114/final/delivery_verified.json",
+      "access": "project",
+      "workflow": "Historical November 14 review-hash receipt",
+      "bytes": 2584,
+      "sha256": "7b1fbc4d55356c69139e005ac034cf34b815a20b0f1eb1b480f01464cfe45473",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/asif_card_gy_final_20261118/delivery_verified.json",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 1612,
+      "sha256": "a28ac735cf1013840d76285cdb6f40fea45ddbf928ce6a5b486b650824ce32b0",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/asif_card_gy_final_20261118/published.json",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 974,
+      "sha256": "3a6ee5e07966440f257fb6d5c5c891ccf037c9e82fc15b58fa178143dc07ee00",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/data/city_ventilation_prepolicy.csv",
+      "access": "project",
+      "workflow": "First-stage report tables",
+      "bytes": 35707,
+      "sha256": "c9b7e3c047b3fb1d83a845ac56480143c5e158e70cea56e16eb9064a147f379e",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/data/city_ventilation_prepolicy.dta",
+      "access": "project",
+      "workflow": "Ventilation construction and first stage",
+      "bytes": 33725,
+      "sha256": "2e036820be9322299f69154d3e2b35cb9dda7d8dc5556dc2374b44b54b4bf40e",
+      "checksum_source": "output/ventilation_first_stage_20261201/tables/input_hashes.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/data/input_sha256.csv",
+      "access": "project",
+      "workflow": "Ventilation construction and first stage",
+      "bytes": 458,
+      "sha256": "df4670df8eae2965bb93417b25d12d136816bbf010f23bdca11b1f9bca284943",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/city_points.csv",
+      "access": "project",
+      "workflow": "Ventilation construction and first stage",
+      "bytes": 112779,
+      "sha256": "c3399086201ff76b32627dc1fe4d1a8b6ba72885ab0f8332abcb112cc34d8a7a",
+      "checksum_source": "output/era5_ventilation_20261201/data/input_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/source_files_sha256.csv",
+      "access": "geography",
+      "workflow": "City-seat provenance",
+      "bytes": 2908,
+      "sha256": "caf663252ea07b7826d8b5df682d5d3e0749370129db99761255734d7b533f91",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/CN_city_2020.csv",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 18484,
+      "sha256": "e6ea79e1a0091571859e7a93958cd81457a063817fb033e98913e13725159f13",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/CN_county_2020.csv",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 216636,
+      "sha256": "936b086478cd329604dfa3f9833762e0bb0535e51816f07cf5b4041b7224272a",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/CN_prvn_2020.csv",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 1166,
+      "sha256": "ab31b9f97f14bebda8ac7410b22b3acad48c816c219129f7fec966f8363f86ea",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/datav_provinces.geojson",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 582522,
+      "sha256": "99adfeded5223848bbe37a0a12f8023e11ee12161c7800521c27db42fdeac275",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/geonames_CN.zip",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 32234425,
+      "sha256": "4d87dbb61b4dabb22b47c020befb9ca434bc7249a6f473a0794288cf1679a7b3",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/geonames_cities15000.zip",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 3369389,
+      "sha256": "ad3e83d1166c373573c5f2f4943cbd7c5f838a924588d1669951fcb60aecaafd",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/osm_changsha.xml",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 929147,
+      "sha256": "09e7b2965d408dc09cb6e2add92a04dae0fb08c9cd2dc9bc1d241e3f310fc1b0",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/osm_dongying.xml",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 162265,
+      "sha256": "3875a15b7cdfa08e64182955554295f98dac15f96b7bae6cf26dd6ce32583d2f",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/osm_guiyang.xml",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 401240,
+      "sha256": "c85a34d4b71ff4ba7dbb776aaf2e0173b7262482efa47e501903d3e85d27f638",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/osm_luoyang.xml",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 1161335,
+      "sha256": "0d419a80e9ace404583e37dcc5fa95f4aff347d22d965c2518d599a4d424414f",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/osm_nanchang.xml",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 802983,
+      "sha256": "a02a748e2340893a1c2de7f5fe2a3354afc6521bb7812bcd4d1e35922b4ad0ac",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/osm_shenzhen.xml",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 3084010,
+      "sha256": "3e2fb96e17e98c17d3c2cef9e5aeaa5e7a475e0746d0ad375ce73eb3ffbceecd",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/osm_zaozhuang.xml",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 756518,
+      "sha256": "67306cd518f8f49a89fe27e6ba8c6f8bf39bc0551fc2d003cf3036b307f88e5b",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/res1_4m.geojson",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 9737,
+      "sha256": "268ef38c3fabbc9587fe4ba09978b16384957ccb9499630c80b23793feb29e22",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/era5_ventilation_20261201/geography/sources/res2_4m.geojson",
+      "access": "geography",
+      "workflow": "City-seat reference snapshots",
+      "bytes": 94883,
+      "sha256": "61a4433310f2e81d5d679354b90b6e921bed78b2c242d4df1db1725537a430a1",
+      "checksum_source": "output/era5_ventilation_20261201/geography/source_files_sha256.csv"
+    },
+    {
+      "path": "output/exit_final_GY_20261119/independent_panel_verification.json",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 414,
+      "sha256": "809dbb34dca07b7268abf59f22a80f9455ee700a40196dadc0b71ba5f4dff47a",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/fan_cje_2025_replication_20261126/joint/appendix_d1_verification.csv",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 839,
+      "sha256": "d69d6dbaeac6440b38d7c8e37904fa87a9feb213e4efec31d106fa3d8000f6c9",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/fan_cje_2025_replication_20261126/sources/README.pdf",
+      "access": "authors",
+      "workflow": "Fan et al., Borealis v1.1",
+      "bytes": 332009,
+      "sha256": "cf19110b02417c70c09fc3644b945957aad4a2a62ebd3cbe5e99e7eb2fa13df3",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/fan_cje_2025_replication_20261126/sources/borealis_v1.1.json",
+      "access": "authors",
+      "workflow": "Fan et al., Borealis v1.1",
+      "bytes": 49899,
+      "sha256": "8669c479862b3a14c28ba658e310c9aba469baeb66c7b69124e30e28d11be919",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/fan_cje_2025_replication_20261126/sources/firm_reg.dta",
+      "access": "authors",
+      "workflow": "Fan et al., Borealis v1.1",
+      "bytes": 127438435,
+      "sha256": "3dd90e2fc93aec7ad7bac6c317fb3a340c4011f2322a0d5a81467857fe4f0bd3",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/fan_cje_2025_replication_20261126/sources/stata_appendix.do",
+      "access": "authors",
+      "workflow": "Fan et al., Borealis v1.1",
+      "bytes": 19224,
+      "sha256": "a2a14c4b270b054f8adb7a5ca2a7f6a9b71ab5218e3550e9e25410772c2bce80",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/fan_cje_2025_replication_20261126/sources/stata_build.do",
+      "access": "authors",
+      "workflow": "Fan et al., Borealis v1.1",
+      "bytes": 19904,
+      "sha256": "67dd802308f5827e75cc5f73e10f90b1122595ad28a32a9ffb2e8711b2d50393",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/fan_cje_2025_replication_20261126/sources/stata_figure.do",
+      "access": "authors",
+      "workflow": "Fan et al., Borealis v1.1",
+      "bytes": 4465,
+      "sha256": "80adc9f6b6ab877b29a4f211e977e0cedfe7ae0c1d8c8853fbb8b363e872dbbc",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/fan_cje_2025_replication_20261126/sources/stata_main.do",
+      "access": "authors",
+      "workflow": "Fan et al., Borealis v1.1",
+      "bytes": 23447,
+      "sha256": "75ce635f649f5841abf8fe84e6471fa7f6fecfbcbe1c63d7d6ac3c4d3d8129c1",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/fan_cje_2025_replication_20261126/sources/stata_setup.do",
+      "access": "authors",
+      "workflow": "Fan et al., Borealis v1.1",
+      "bytes": 1402,
+      "sha256": "eb017cbe334898c82ff7cd4a5a7c9f385f53b305d83ec1b6750137d3c1ed2653",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/final_gy_i1_continuous_20261126/preflight/groups/ASIF__primary__asinh_real_investment__eligible.rds",
+      "access": "firm",
+      "workflow": "Ventilation construction and first stage",
+      "bytes": 3519117,
+      "sha256": "3427071f9dfbaf566c070b5045d386a8a0590788a422249318330f449313a13f",
+      "checksum_source": "output/ventilation_first_stage_20261201/tables/input_hashes.csv"
+    },
+    {
+      "path": "output/final_gy_i1_continuous_20261126/preflight/groups/ASIF__primary__ln_real_output__eligible.rds",
+      "access": "firm",
+      "workflow": "Ventilation construction and first stage",
+      "bytes": 5176824,
+      "sha256": "46c1138e5f98dfa7c52883cc3b2395d762987f70680581add1d124c7981fcdba",
+      "checksum_source": "output/ventilation_first_stage_20261201/tables/input_hashes.csv"
+    },
+    {
+      "path": "output/final_gy_i1_continuous_20261126/preflight/industry_reference.csv",
+      "access": "project",
+      "workflow": "Ventilation construction and first stage",
+      "bytes": 4170,
+      "sha256": "85c122d3fcfae6f2d29ae185a39a90b31532e19c62ca8197c0f78c5a332239e5",
+      "checksum_source": "output/ventilation_first_stage_20261201/tables/input_hashes.csv"
+    },
+    {
+      "path": "output/final_gy_i1_continuous_20261126/preflight/membership.csv",
+      "access": "project",
+      "workflow": "Ventilation construction and first stage",
+      "bytes": 9657,
+      "sha256": "c97be876278e6bbbda27cc9ec8e3f39c11eadd34393e509ffda9c6b1241593c5",
+      "checksum_source": "output/ventilation_first_stage_20261201/tables/input_hashes.csv"
+    },
+    {
+      "path": "output/final_gy_i1_continuous_20261126/report_main_only_c838e893/samples.csv",
+      "access": "project",
+      "workflow": "Ventilation construction and first stage",
+      "bytes": 157165,
+      "sha256": "ce32cdf8c691049c4bfd7ab9f82876f81295aa5bbc79869503b99316ecaafdf8",
+      "checksum_source": "output/ventilation_first_stage_20261201/tables/input_hashes.csv"
+    },
+    {
+      "path": "output/final_gy_i1_production_cesd_20261120/gate/manifest.rds",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 16082,
+      "sha256": "8e2de52df8b49ba40ff7d67fb120f3b6f64aab64bfcc4e66c2149d88285ea05f",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/geography_2005_audit/preparation/target_register_verified.csv",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 76059,
+      "sha256": "4ea8cefd80a322cc2e5f5c7fc701b44e5f00ea8772500f8a2d9b6269ae448a78",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/i1_latest_20261110/ladder_events_windows/manifest.rds",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 20912,
+      "sha256": "8c7326744fb2d25978baff61a074c93667488352c1804068bb01112e63e88497",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/i1_latest_20261110/results/manifest.rds",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 16769,
+      "sha256": "8ab06ceaa73e2ac131358a5e481dbc8269c67145efdcedbe5011badde387ba0e",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/land_use_target_screen_2001_2010/check_units.py",
+      "access": "land",
+      "workflow": "Land coverage, industry and yearbook evidence",
+      "bytes": 1973,
+      "sha256": "c6f70f00db03757bf380c25333e1a94d2bd8e07f331168befec5fb1a8c934cd1",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/land_use_target_screen_2001_2010/city_screen.csv",
+      "access": "project",
+      "workflow": "Land coverage, industry and yearbook evidence",
+      "bytes": 25855,
+      "sha256": "6ce6edce17681dabf65c2569df9a4f818245557c0db78531f4a53082987b1b57",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/liao_zhang_2024_employment_run/exposure/published_industry_inputs.csv",
+      "access": "project",
+      "workflow": "Liao–Zhang and Shi–Xu target and industry reconstruction",
+      "bytes": 1898,
+      "sha256": "9dcabe0949c34c3f3d06d211e498604d34e493636ee0851b49a6eeaaf21276c0",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/liao_zhang_2024_reconstruction_20261127/preflight/provincial_targets.csv",
+      "access": "project",
+      "workflow": "Liao–Zhang and Shi–Xu target and industry reconstruction",
+      "bytes": 621,
+      "sha256": "40a6768e117fec0dd6bad3dcdd05d97640c40808fa582ebfc5ea86e73a0d6f8e",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Code/Clean_ASIF.do",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 9456,
+      "sha256": "2863404aaf1dc91ba3a687fcefb029f14a7416675caebf7cea52827fb114840a",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Code/Clean_Industry.do",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 1258,
+      "sha256": "d8b69a9cbb4a1d014851dd68aa349bd0ba975a9dcfecb0a43895498b15fef47f",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Code/Figure.do",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 6260,
+      "sha256": "084f2fd559016c08eeabefedb64d8b85f829e5a7faa85c2505d96691ca344fa4",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Code/Table 1. Summary Statistics.do",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 1662,
+      "sha256": "66ebd7703bddb6bc0c0827f67e3b3d46eeec28574eb64084667e8815a56747f2",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Code/Table 2. Baseline results.do",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 2388,
+      "sha256": "74feefa3b1fa9b5a9b7b4e3bdc91f09d5eb3df2fa951f12fb81960cd81b799cf",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Code/Table 3. Robustness check.do",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 5924,
+      "sha256": "452a958a61ce071f8d4ec4dd20d5e804ee89037703d11198955395ce6922898d",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Data/ASIF0109.dta",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 327411312,
+      "sha256": "fcd27269b98c6232e9c29c3a7931657f6df3cd35f3321b599d82795669dbac35",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Data/cod_cic2.dta",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 2985,
+      "sha256": "e85459d6beec73eeb9848e1e2a89392ced12b5487acb68e34b54e2428471a61a",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Data/emission.dta",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 5666,
+      "sha256": "7aeb1f4f8c47c60914df8150913d52434a8358b832500ef79dac6c19bb2e2d83",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Data/industry0110.dta",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 57291,
+      "sha256": "aa713586c353af56e4df6d6d3262ed66ed304722bb4c32d7b4edd5d1e7130198",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Data/key.dta",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 7738,
+      "sha256": "d35e1c1ef0278b3bc620228509cde863d93d58e7fd2d00018a00449b1d9b7225",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Data/province0110.dta",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 23211,
+      "sha256": "823be9343efe6a2a2686b01bea582b417066bcab75f41273d26e94f596507770",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Data/so2_cic2.dta",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 7486,
+      "sha256": "d63ff3e3ad3f2b07273aba8469b27370a5354c2fbc71f554de59b6d0679582aa",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Data/tcz.dta",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 4916,
+      "sha256": "32d8d4bde85294fbdc6adcbebdf6d6100a2c16733070a19325e7f0854329b4e4",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/README.docx",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 30468,
+      "sha256": "3fa08e2d86ff639830212e0e39d1467255bbbacdaccfd6ad755909db2915479b",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Results/Table 2. Baseline results.xls",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 7607,
+      "sha256": "f74516055233212855dc7a33eb18d340aff14a291d74481b3ee10581d455a6d6",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Results/Table 3. Robustness.xls",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 13883,
+      "sha256": "15e0fe34ba647d1ec1793ea8cb89507bfa2040f8e6d731fee501aef73df037ec",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/Results/Table A4. Event Study for Employment.xls",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 6373,
+      "sha256": "8688f898163744860bcebf8be2212d47a3ce550a4336842d1a725bd66efcf495",
+      "checksum_source": "output/liao_zhang_author_20261127/source/source_manifest.csv"
+    },
+    {
+      "path": "output/liao_zhang_author_20261127/source/source_manifest.csv",
+      "access": "authors",
+      "workflow": "Liao and Zhang author package",
+      "bytes": 1854,
+      "sha256": "e1fd76378e3fc7b7f4e4a221a468fd707e2932d10beeb19714f4fd11ab46598a",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_land_listing/audit/city_year_land_contracts.rds",
+      "access": "project",
+      "workflow": "Land coverage, industry and yearbook evidence",
+      "bytes": 930351,
+      "sha256": "8c977f3765403816fcaff9bf143da4125ca7157ffbaf5327b1d191339b3d1644",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_land_listing/audit/tables/input_manifest.csv",
+      "access": "project",
+      "workflow": "Land source receipt",
+      "bytes": 1823,
+      "sha256": "7447ca3f5a2586b087b4b78e537eff57c0c820d78084e3d025fca0f76d60c785",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_land_listing/audit/tables/target_city_year_coverage.csv",
+      "access": "project",
+      "workflow": "Land coverage, industry and yearbook evidence",
+      "bytes": 432,
+      "sha256": "16be780b1f4863e6f02f964caf7d509d94b6acb1dbe5d87ca1687ce986b8c163",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_land_yearbooks/national/zeng_2025_pone_0327433_s001.xlsx",
+      "access": "project",
+      "workflow": "Land coverage, industry and yearbook evidence",
+      "bytes": 1080735,
+      "sha256": "0b34c6c5174e9d746516b906583a2d28e7c63f80dfc752d97556e49480666c69",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_so2_cod/preflight/analysis_panel.rds",
+      "access": "project",
+      "workflow": "Land coverage, industry and yearbook evidence",
+      "bytes": 173114,
+      "sha256": "1bd3de9dfd14aa39d7a4f1d84fc220db23132cee60fb19c25e2bd0ae7ccd834d",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_so2_cod/preflight/tables/city_samples.csv",
+      "access": "project",
+      "workflow": "Land coverage, industry and yearbook evidence",
+      "bytes": 43796,
+      "sha256": "48fd5e2a2dc00c8e438ce367300efaf21c76e8d193c71d42197b8dc172230dce",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_work_reports/land_pledges/coded_panel.csv",
+      "access": "reports",
+      "workflow": "Prefecture work reports",
+      "bytes": 336195,
+      "sha256": "02202e53aa14e554091a401280378dc3ea59f006762d6b183f4ca6fb0b869032",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_work_reports/local_supplement/comparison.csv",
+      "access": "reports",
+      "workflow": "Prefecture report corpus and source verification",
+      "bytes": 12826,
+      "sha256": "b02265d331389f5449af3d0ffda34b519fecb589dfe389bf8f150e9cae86a2f9",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_work_reports/local_supplement/texts/延安市_2005.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 41436,
+      "sha256": "74184a4dc7f8ba1194e5e87a9748357210f169edb0d04a4df5c2832d76b0528f",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/local_supplement/texts/延安市_2006.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 41510,
+      "sha256": "3aadb90f335c45682c944f771b39d6a4d37c2563d307a1104133281aa80f5c9e",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/local_supplement/texts/延安市_2007.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 46116,
+      "sha256": "ea5df153013bf46305e70c5fadc0d89fe5eaa8a6c2103761a72a041f4be43e9c",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/local_supplement/texts/延安市_2008.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 46470,
+      "sha256": "38b0dd7cbecb0271f6df6cb2166e66e1b8a8f146d0c4964656a6abe2d06a9570",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/local_supplement/texts/延安市_2009.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 49894,
+      "sha256": "e795fe5c70df38cff712b260a063a006a11123f7aad8008ca7eb66af17310b48",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/east/3504_agenda2003.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 52610,
+      "sha256": "9ed10bf8baf0b11b4ec4be641ed4ef2c7dc0b28d913bdec74645ce7be03cc7d9",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/manifest.csv",
+      "access": "reports",
+      "workflow": "Prefecture report corpus and source verification",
+      "bytes": 13755,
+      "sha256": "42c78e7dc2450b7fa7f74dbc8f601c29cb67308998fd96d2874b28b701ac9356",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/anthology/3201_2003_peoples_database_abstract.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 21378,
+      "sha256": "1570b347cb1745e8f0f4b6e3af23f9d2c3afbd5d66fb5b651738964c2814c2a9",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/central_west/3604_2004_matched_archive.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 42456,
+      "sha256": "3226132329869a535ae2227bf1b80b5e1a888794b284bd0f1d3b2f38b92f404a",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/central_west/3611_2003_government_report.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 39011,
+      "sha256": "29c03de403a6c461a48765bc6cb97699aa9a910c8a397e647b0ae050e902777c",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/central_west/4210_2003_people_report.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 38815,
+      "sha256": "005d16c7b14b2a5ffd09336911ec3d0c7200cee76151cf0c776c3746e20e811c",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/central_west/6205_2003.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 46424,
+      "sha256": "46886e6b86b8a6f7a6fe304deb6cd7235a8ce9e0f97eabc95a4207328f98b89f",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/coastal_west/3506_peoples_report.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 44212,
+      "sha256": "e307f52b0aca4849ff81100736ba9ce287ac9d58b3b2022f26d5af5e367247de",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/coastal_west/5301_2003_peoples_database_abstract.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 7989,
+      "sha256": "2e52967d0be0c45363ffd23e3dbe818faa31e4c4c1a8b2d60c7ed17c14c5d4c3",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/north_south/2114_2003_programme.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 45061,
+      "sha256": "8438b46307a92f4f4ede5ef3d81310eaa49e83149d40decea1fb6ce5a351f35c",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/north_south/3604_2003_published_abstract.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 23205,
+      "sha256": "d74a2045a8ff6f0b541be20c608b5868c8838200a07188526d0ce462fe3f4310",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/north_south/4309_2003.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 47221,
+      "sha256": "edc16e5894baed91e96b338cfb3049ce9b6ee0283dbd6713684e8f3429fb942b",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/round2/north_south/4313_peoples_report.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 52123,
+      "sha256": "e90362846dee37cf64b4dfd9a28cef6476e0b326ea6de056a1dc5471a745c45b",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/west/6207_2002.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 46782,
+      "sha256": "5aeb6e51117dd1983fadbc88ce12c18c19185a3f95db8a7e78a2d70953457885",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/west/6207_2003.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 38292,
+      "sha256": "33df54524fd1122de5898c43cc8e614094ee2a79c41a997e0afe39758e4f295c",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/priority_2003/west/6207_2005.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 39584,
+      "sha256": "1e90060bf1f0c1a70cd8ea6db2f372581ef6cc6b0ad2cd9097a9c5949ba87d54",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/recovered/330100_2002.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 60981,
+      "sha256": "ce5b1d85fdbe697c3ee02a253e0b75f938c6b760355998502591979277233034",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/recovered/330100_2003.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 52120,
+      "sha256": "99803490a87287d407adf091ca0d8c5b998f1d05895a188cd8f69c762a03e1d3",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/recovered/330100_2004.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 60119,
+      "sha256": "4e5353e3e36657774391491bc5a1ac2f1da5d8f9c755752bf91d852135cd9255",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/recovered/370100_2002.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 22818,
+      "sha256": "41ff0677db203b58439fa0b2b9f3ae61c2fe2b703161d7485cc49c985b57194a",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/recovered/420100_2002.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 44372,
+      "sha256": "24591664d3d8d3dade106b22447c32e7887115c470cba948e82b6908495b19c5",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/recovered/440300_2002.txt",
+      "access": "reports",
+      "workflow": "Local supplement to the report corpus",
+      "bytes": 48767,
+      "sha256": "ecebfd904535caba2a163619086d9859cbd538e5d3a42074f9374e21b5f92cd0",
+      "checksum_source": "output/prefecture_work_reports/target_coding/source_manifest.csv"
+    },
+    {
+      "path": "output/prefecture_work_reports/recovered/manifest.csv",
+      "access": "reports",
+      "workflow": "Prefecture report corpus and source verification",
+      "bytes": 3457,
+      "sha256": "ca3dbfcbd87f73f7e7df938280686238c685b35b841952a318421bf37d2e7256",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_work_reports/report_land_panel.csv",
+      "access": "reports",
+      "workflow": "Prefecture report corpus and source verification",
+      "bytes": 503377,
+      "sha256": "701e5ca89867d487ba0e2e6c4172b190e03d26222272585fd72c36696e457041",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_work_reports/screened_inventory.csv",
+      "access": "reports",
+      "workflow": "Prefecture report corpus and source verification",
+      "bytes": 900792,
+      "sha256": "230b1cf3200e4dd48e7020a9550ecdca29f700fd3aa6caeb2a4ec1306f9b79c7",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_work_reports/source_txt_2002_2010.zip",
+      "access": "reports",
+      "workflow": "Prefecture work reports",
+      "bytes": 33020619,
+      "sha256": "3ab62739162d1678f3162b310b8c7b3864e3620f511d1251466f62cb2c7c978a",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_work_reports/target_coding/coded_panel.csv",
+      "access": "reports",
+      "workflow": "Prefecture work reports",
+      "bytes": 207817,
+      "sha256": "3fd1c4fec6c248bdf17ecf5cd39c462c588d45c720eb9cb6156936d39a0bcaf9",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/prefecture_work_reports/target_coding/source_manifest.csv",
+      "access": "reports",
+      "workflow": "Prefecture work reports",
+      "bytes": 542443,
+      "sha256": "6fb3de6c233848bc4187e5bab390a052053349eb2acab46018f067b5b14e0d91",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/shi_xu_2018_raw_sample_20261130/panel/receipt.json",
+      "access": "project",
+      "workflow": "Firm outcome inputs and release verification",
+      "bytes": 1825,
+      "sha256": "a2f9cd2bf528c13f29bdaeeb2991675c17df85a67cb754ff3d382521c7e718bf",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/shi_xu_2018_table2_20261129/exposure/industry.csv",
+      "access": "project",
+      "workflow": "Liao–Zhang and Shi–Xu target and industry reconstruction",
+      "bytes": 3625,
+      "sha256": "f93615835fecb62c7e98b1e057171790846665765edc0af7a31c179b7168e979",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/shi_xu_2018_table2_20261129/exposure/provinces.csv",
+      "access": "project",
+      "workflow": "Liao–Zhang and Shi–Xu target and industry reconstruction",
+      "bytes": 375,
+      "sha256": "61062bf61658d619e18a31526a6e08f5e71be4be9ebbdc2a5ed96eeea0481687",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/shi_xu_2018_table2_20261129/panel/mapping_tuples.csv",
+      "access": "project",
+      "workflow": "Liao–Zhang and Shi–Xu target and industry reconstruction",
+      "bytes": 74467,
+      "sha256": "be6a8aeb186f472492287b448b11f36aabcb5ee852f5d81e0a2dcf61124c268b",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/ventilation_first_stage_20261201/tables/city_first_stages.csv",
+      "access": "project",
+      "workflow": "First-stage report tables",
+      "bytes": 7818,
+      "sha256": "58a020bc098bd202890329ddc7a5c9dd181b7e62151dbda8da73280f4a4655c3",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/ventilation_first_stage_20261201/tables/city_leave_one_out.csv",
+      "access": "project",
+      "workflow": "First-stage report tables",
+      "bytes": 18108,
+      "sha256": "797454cf0b4dee7a9c4d003e485b2619d53b7b02b3d9acff665364fead58c6d9",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/ventilation_first_stage_20261201/tables/firm_first_stages.csv",
+      "access": "project",
+      "workflow": "First-stage report tables",
+      "bytes": 8387,
+      "sha256": "227b34e711f82468454c3a7acebf8c3baab082dee1ac6dff71fe59a6c4b47335",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "output/ventilation_first_stage_20261201/tables/input_hashes.csv",
+      "access": "project",
+      "workflow": "Ventilation construction and first stage",
+      "bytes": 1196,
+      "sha256": "9f3e909aa68fb2f1b5d78ea5de72dc4aae905657cf9b89175a23e2f21648831d",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "quality_reports/session_logs/2026-10-24_industry_2002_audit.md",
+      "access": "firm",
+      "workflow": "Final-GY preservation checkpoint",
+      "bytes": 259087,
+      "sha256": "bca647dec5f4985ffc2f0b824acdaff1ec30f85de50cbd678a73ab55ae5d7985",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "scripts/work_reports/announced_targets_transcriptions.csv",
+      "access": "reports",
+      "workflow": "Prefecture announced targets and land commitments",
+      "bytes": 704,
+      "sha256": "ffb787686a876f2174b4fb4d0181ebe120cb4703277cb19da98bd9363a2c958a",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "scripts/work_reports/land_industrial_supplements.csv",
+      "access": "reports",
+      "workflow": "Prefecture announced targets and land commitments",
+      "bytes": 30257,
+      "sha256": "d2a37c3e3bbd52e9139ad93c6233a5702992946f40b145273f263ef566ffa4c6",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "scripts/work_reports/land_pledge_decisions.csv",
+      "access": "reports",
+      "workflow": "Prefecture announced targets and land commitments",
+      "bytes": 1563,
+      "sha256": "e44d43f979d1a52be3f2c8c647f9f4fdd36f432ffa18816ea4e2635b64399ba6",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "scripts/work_reports/land_pledges_audit_readings.tsv",
+      "access": "reports",
+      "workflow": "Prefecture announced targets and land commitments",
+      "bytes": 10440,
+      "sha256": "a5577d2814060fd49267b24fd58f20f99e28e96f1cff7a6ebe702356c9f94239",
+      "checksum_source": "December 2 file fingerprint"
+    },
+    {
+      "path": "scripts/work_reports/land_revenue_supplements.csv",
+      "access": "reports",
+      "workflow": "Prefecture announced targets and land commitments",
+      "bytes": 15023,
+      "sha256": "83887782596421eff8277cb17ec1e52e5cae1d52f7cc778dba0417e2b3fa4b6f",
+      "checksum_source": "December 2 file fingerprint"
+    }
+  ],
+  "exceptions": [
+    {
+      "resource": "Natural Earth 1:10m physical rivers_lake_centerlines",
+      "consumer": "scripts/R/14_target_map.R",
+      "expected": "rnaturalearth::ne_download(scale=10, category=\"physical\", type=\"rivers_lake_centerlines\")",
+      "reason": "The map script downloads the layer at runtime. A checksum for that historical download has not been located. The rendered aggregate map is preserved."
+    },
+    {
+      "resource": "Article and shared preamble",
+      "expected": "Paper/main.tex and Preambles/header.tex",
+      "reason": "Absent from the checkout, reachable Git history and inspected project archive. An author-confirmed manuscript version is needed."
+    },
+    {
+      "resource": "Historical cleaner reference",
+      "expected": "scripts/Stata/clean_ASIF.do",
+      "consumer": "scripts/R/industry_asif_activity_probe.R",
+      "reason": "The historical probe fingerprints this file. Adoption and validation are deferred. The approved-decision RDS is the entry point for the historical prepared panel."
+    },
+    {
+      "resource": "Optional manual-match workbook in the historical deflator inventory",
+      "expected": "Data/unmatch.hand.9809.xlsx",
+      "consumer": "scripts/R/industry_deflator_probe.R",
+      "reason": "The diagnostic records existence and size if supplied. It does not open the workbook. An authenticated copy was not located."
+    }
+  ],
+  "audit_pins": {
+    "quality_reports/2026-11-14_ASIF9813_CARD_review.md": "96567ee3bcd70f33bc28d8ff02bd34e0685a06fee71ccab38789c09171c659df",
+    "scripts/R/industry_asif_activity_probe.R": "2dee5768c42274c791f5ce40fb460757328b41a4337b990f39c112e80a7d15ca",
+    "scripts/R/industry_deflator_probe.R": "eaed2f472c68a1cf51ca395ae852da5bca2d199a6cfbda3c4a9dd80a3719eae1"
+  }
+}
