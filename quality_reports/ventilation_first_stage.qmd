@@ -1,0 +1,97 @@
+---
+title: "Does pre-policy ventilation predict city SO₂ targets?"
+date: "2026-12-01"
+format:
+  html:
+    embed-resources: true
+    toc: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+library(data.table)
+library(ggplot2)
+library(haven)
+library(knitr)
+city <- fread("../output/ventilation_first_stage_20261201/tables/city_first_stages.csv")
+firm <- fread("../output/ventilation_first_stage_20261201/tables/firm_first_stages.csv")
+loo <- fread("../output/ventilation_first_stage_20261201/tables/city_leave_one_out.csv",encoding="UTF-8")
+primary <- "2000_2004"
+scopes <- c(all="Full register", trimmed="10% trimming on both targets",
+            without_guangdong="Excluding Guangdong",source_checked="Document-matched cities")
+```
+
+**Pre-policy ventilation provides weak support for instrumenting the city SO₂ target in the production and investment analyses.** Its estimated relationship with recorded targets is positive within provinces. Higher ventilation should allow the same emissions to disperse more readily, which motivated the opposite sign in prior work. A positive slope can still be relevant statistically. Here it explains little of the target variation, and the conditional first stages weaken further after trimming. [Shi and Xu, pp. 192–194](https://mis.sem.tsinghua.edu.cn/UploadFiles/File/201804/20180428130825638.pdf#page=6)
+
+## City target assignment
+
+The outcome is the recorded SO₂ target in percentage points. A positive target denotes a required reduction. Each city has equal weight. The instrument is the natural log of the city’s mean 2000–2004 ventilation in m²/s. Among 330 city codes with weather coverage, 305 have both target fields. Province fixed effects identify the slope by comparing cities in the same province. Six provinces or municipalities contribute just one city each and therefore no within-province slope information.
+
+```{r}
+#| results: asis
+tab <- city[window == primary & target=="SO2_Target" & !control_cod &
+            (province_fe | sample=="all")][order(match(sample,names(scopes)),province_fe)]
+fmt <- function(x,n=2L) ifelse(is.na(x),"—",formatC(x,format="f",digits=n))
+kable(tab[,.(Sample=unname(scopes[sample]),Cities=cities,
+   `Province FE`=ifelse(province_fe,"Yes","No"),`Slope (pp)`=fmt(coefficient_pp),
+   `Clustered F`=fmt(F_province),`Clustered p`=fmt(p_province,3),`Partial R²`=fmt(partial_r2,3))],format="pipe")
+```
+
+The full within-province estimate is **+16.39 pp per log unit** (95% province-clustered CI 1.62 to 31.15). A 10% increase in ventilation corresponds to **1.56 pp more** required reduction. The two-sided test gives p = 0.031. A precisely signed association at this confidence level can still provide too little variation for reliable IV estimation. Controlling for the co-assigned COD target lowers the F to **3.57**. Using ventilation from 2000–2005 gives **5.40** in the uncontrolled within-province model.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.0
+#| fig-alt: "Within-province target versus log ventilation in the full and trimmed samples. The slope flattens substantially after trimming."
+d <- merge(as.data.table(read_dta("../Data/Target_11FYP.dta")),
+           fread("../output/era5_ventilation_20261201/data/city_ventilation_prepolicy.csv",
+                 encoding="UTF-8")[,.(city,ln_vc_2000_2004)],by="city")
+d <- d[complete.cases(SO2_Target,COD_Target)]
+d[, prov := city %/% 100L]
+central <- function(x) between(x,quantile(x,.1),quantile(x,.9))
+d[, keep := central(SO2_Target) & central(COD_Target)]
+panel <- rbind(d[,.(city,prov,SO2_Target,ln_vc_2000_2004,label="All 305 cities")],
+               d[keep==TRUE,.(city,prov,SO2_Target,ln_vc_2000_2004,label="211 cities after trimming")])
+panel[, label:=factor(label, levels=c("All 305 cities","211 cities after trimming"))]
+panel[, `:=`(x=ln_vc_2000_2004-mean(ln_vc_2000_2004),y=SO2_Target-mean(SO2_Target)),by=.(label,prov)]
+sl <- panel[,.(slope=sum(x*y)/sum(x*x)),by=label]
+ggplot(panel,aes(x,y)) + geom_hline(yintercept=0,colour="grey80") +
+  geom_point(size=1.6,alpha=.5,colour="#2b5b7a") +
+  geom_abline(data=sl,aes(slope=slope,intercept=0),colour="#9d3927",linewidth=1) +
+  facet_wrap(~label,scales="free_y") +
+  labs(x="Log ventilation relative to the province mean",
+       y="SO₂ target relative to the province mean (pp)",
+       caption="Both axes are demeaned within each displayed sample. Vertical scales differ.") +
+  theme_minimal(base_size=11) + theme(panel.grid.minor=element_blank(),strip.text=element_text(face="bold"))
+```
+
+The trimmed sample keeps cities within the 10th–90th percentiles of **both** signed target distributions. The full positive slope is sensitive to several large negative SO₂ entries. For example, omitting Zhangzhou (recorded −223.63%) alone brings the within-province F down to **3.43**. A cap can permit emissions growth, so the main estimates retain negative targets. The verified subset comprises 13 Jiangsu and seven Fujian cities whose entries match official schedules. With only two provinces, the table omits province-clustered inference for that subset. The HC1 F is **0.33**. Shenzhen’s recorded values differ from its formal targets and Zhuhai’s values match reported realized reductions. These checks limit what the national results can establish about original assignments. [Target provenance audit](./lit_review_11th_fyp_provincial_target_allocation.md)
+
+## First stages in the production and investment model
+
+The published four-term model crosses both signed city targets (per 10 pp) with pre-policy industry SO₂ intensity and COD intensity after 2005. For this diagnostic, **the two COD target terms are treated as exogenous controls**. The two excluded instruments are log ventilation × each of the two exposure measures × post. Both enter each first stage. The fits use the same city-by-year, two-digit-industry-by-year and city-by-industry fixed effects and the original firm counts in each estimation cell. The output sample has **989,664 firm-years** during 2001–2009. The investment sample has **650,496 firm-years** during 2002–2007. Both include 305 cities. [Published sample counts](../output/final_gy_i1_continuous_20261126/report_main_only_c838e893/samples.csv)
+
+```{r}
+#| results: asis
+display <- firm[window==primary & cluster=="city" & sample=="all"]
+kable(display[,.(Sample=ifelse(outcome=="ln_real_output","Output","Investment"),
+  `SO₂ target interacted with`=ifelse(endogenous=="so2_S","SO₂ intensity","COD intensity"),
+  `Excluded F (2, 304)`=fmt(excluded_F),`p`=fmt(excluded_p,3),
+  `Partial R²`=fmt(partial_r2,3),`Conditional F (1, 304)`=fmt(sw_F),
+  `Conditional p`=fmt(sw_p,3))],format="pipe")
+```
+
+The first F tests both excluded coefficients in one first-stage equation. The Sanderson–Windmeijer conditional F asks whether the instruments supply enough independent variation for one SO₂ interaction given the other. All four conditional F statistics fall between **3.44 and 4.39** on the full samples. In the 211-city sensitivity, they are **0.02 and 1.90** for output, and **0.01 and 0.92** for investment. Both first-stage coefficient matrices have numerical rank two in the full sample. Rank alone cannot establish instrument strength. Using 2000–2005 weather gives virtually the same full-sample results. With provincial clustering the untrimmed conditional Fs range from **5.34 to 7.97**. Conventional homoskedastic weak-IV cutoffs have no automatic clustered-data interpretation. [Sanderson and Windmeijer](https://doi.org/10.1016/j.jeconom.2015.06.004)
+
+The co-assigned city COD target itself has a positive within-province slope on ventilation (+5.68 pp, F = 4.90). This could reflect common allocation factors. If both targets are endogenous, the existing four-term model has four endogenous interactions and only two excluded ventilation interactions. Estimating first stages does not establish that ventilation affects firm outcomes exclusively through the modeled targets.
+
+## Inference and reproduction
+
+City-level standard errors use the province-clustered CR1 sandwich, with all province indicators included in the finite-sample parameter count. The full register has 30 province groups and 24 with within-province variation. The files also report HC1 results. In the firm samples, the primary cluster is the city. The regressions use frequency weights equal to firm counts and the finite-sample adjustment for the original number of firm-years. Each firm's outcome is used to identify which observations belong to the published sample. Its measured level does not enter the first-stage regression.
+
+The R script checks firm-row membership hashes and reconciles the targets and frequencies to the frozen production release. It refits the ordinary first stage using fixed-effect OLS and checks the conditional variance two ways, including the cross-equation cluster covariance. The code preserves the full coefficient matrix, including both cross-exposure coefficients. [First-stage code](../scripts/R/ventilation_first_stage.R) · [Sanderson–Windmeijer implementation reference](https://github.com/sergiocorreia/ivreghdfe/blob/master/src/ivreghdfe.ado)
+
+[City regressions](../output/ventilation_first_stage_20261201/tables/city_first_stages.csv) · [Firm regressions](../output/ventilation_first_stage_20261201/tables/firm_first_stages.csv) · [Leave-one-city-out estimates](../output/ventilation_first_stage_20261201/tables/city_leave_one_out.csv) · [Input hashes](../output/ventilation_first_stage_20261201/tables/input_hashes.csv)
