@@ -17,6 +17,13 @@
 *   Step 5:  graph_stat_4 groups_level.do → DDD + event-study regressions
 *=================================================================*
 
+* Reject retired registry commands before changing the caller's Stata session.
+args task
+if inlist("`task'", "registry_resolutions", "exact_registry_merge", "unique_registry_merge") {
+    display as error "Historical TFP registry modes are archived. Use scripts/asif_card/00_master.ps1."
+    exit 198
+}
+
 clear all
 set more off
 cap log close
