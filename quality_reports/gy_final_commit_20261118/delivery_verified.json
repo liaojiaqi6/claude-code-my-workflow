@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "commit": "ee36b92791cb4cd9aa2dccf8f81e18ca4b061114",
+  "parent": "ee9f9c4e95ea1e2dd506278706ca08fb109f9ef0",
+  "branch": "codex/gy-final-consolidation-20261118",
+  "committed_files": 22,
+  "all_committed_blob_sha256_match": true,
+  "external_checkpoint": "D:\\codex-task-checkpoints\\gy-final-commit-20261118_202757",
+  "preserved_original_files_outside_scope": 20925,
+  "unrelated_tracked_paths_preserved": 221,
+  "frozen_sources_byte_exact": 42,
+  "baseline_and_other_branch_refs_unchanged": true,
+  "research_assets_and_prior_receipts_preserved": true,
+  "index_empty": true,
+  "archived": 0,
+  "moved": 0,
+  "deleted": 0,
+  "pipelines_run": false,
+  "pushed": false
+}

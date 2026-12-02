@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "removed_archive_files": 2341,
+  "removed_candidates": 136,
+  "removed_original_files": 2477,
+  "archive_directory_absent": true,
+  "retained_original_files_unchanged": 10035,
+  "protected_small_hashes_passed": 2473,
+  "frozen_sources_byte_exact": 42,
+  "final_datasets_fresh_sha256": {
+    "Data/ASIF_final.dta": "fa78625a66eb50aaf031f41feae92e8776bc8f87550fd2070941f933944d404b",
+    "Data/ASIF_CARD_final.dta": "6a06f3e4c5b8d694a7839dc10523a91c85ebd2e00f440e7e9d33d158dc78b7df"
+  },
+  "final_required_dependencies_preserved": 110,
+  "git_state_sha256_after": {
+    "head": "c5eabb4c021b00532e7937e3c917352e22357a674e92be0e267f4cb531be75f2",
+    "index": "45407cc4c7fd6fd23924c7a9a6c47613a48d49e2d59ce16f7d55374b2a376458",
+    "status": "cd50edd781af97720498177644fc13fdccfea8a6c319235005edcd811ffdc29c",
+    "refs": "917e3f280e47f3469a09ecd9ff592ff54d3bc69ce82d6f277ae32bf31957c5fd",
+    "working.diff": "e35922e1bbed3dcbbb592488bf4b81a3337dae55d9f590055dbf307e6f5ab012",
+    "staged.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "git_HEAD_refs_index_and_staged_diff_unchanged": true,
+  "unrelated_working_diff_and_status_unchanged": true,
+  "approved_tracked_archive_deletions": [
+    "archive/asif_card_legacy_20261110/scripts/R/export_fullname_card.R",
+    "archive/asif_card_legacy_20261110/scripts/R/export_fullname_card_loss.R",
+    "archive/asif_card_legacy_20261110/scripts/R/match_fullname_card.R",
+    "archive/asif_card_legacy_20261110/scripts/R/seal_fullname_card_gates.R",
+    "archive/asif_card_legacy_20261110/scripts/R/summarize_fullname_card_examples.R",
+    "archive/asif_card_legacy_20261110/scripts/R/test_fullname_card.R",
+    "archive/asif_card_legacy_20261110/scripts/R/verify_fullname_card.R",
+    "archive/asif_card_legacy_20261110/scripts/R/verify_fullname_card_scope.R",
+    "archive/asif_card_legacy_20261110/scripts/document_fullname_release.py",
+    "archive/asif_card_legacy_20261110/scripts/finalize_fullname_card.py",
+    "archive/asif_card_legacy_20261110/scripts/finalize_guarded_release.py",
+    "archive/asif_card_legacy_20261110/scripts/seal_fullname_card.py",
+    "archive/asif_card_legacy_20261110/scripts/test_fullname_card_publication.py"
+  ],
+  "external_archive": "F:\\论文写作\\11thFYP\\archive",
+  "archive_copy_check_method": "All source files present with matching lengths; full hashes up to 1 MiB, three-block fingerprints above 1 MiB.",
+  "rollback_checkpoint": "C:\\Users\\liaoj\\ResearchArchives\\approved_project_cleanup_20261118_224356",
+  "rollback_files_sha256_verified": 136,
+  "unexpected_removed": [],
+  "unexpected_added": [],
+  "retained_original_changes": [],
+  "pipelines_run": false,
+  "commits_created": 0,
+  "pushed": false,
+  "disks_before": [
+    {
+      "Name": "C",
+      "Used": 468025851904,
+      "Free": 68846120960
+    },
+    {
+      "Name": "D",
+      "Used": 448769982464,
+      "Free": 36179636224
+    }
+  ],
+  "disks_after": [
+    {
+      "Name": "C",
+      "Used": 468021006336,
+      "Free": 68850950144
+    },
+    {
+      "Name": "D",
+      "Used": 287799062528,
+      "Free": 197150556160
+    }
+  ]
+}

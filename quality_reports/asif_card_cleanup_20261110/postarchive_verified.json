@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "phase": "after",
+  "accepted_data": [
+    {
+      "path": "Data/ASIF1998_2013_KL_panel_fullname_20261110.dta",
+      "sha256": "206c7329101f23fccb8297122aac85c61bd78c57f64824dcb9f381fe7bb967d5",
+      "stamp": {
+        "size": 16132278707,
+        "mtime_ns": 1794289752519907400,
+        "inode": 562949953709483
+      },
+      "evidence": "unchanged_file_identity_after_complete_sha256"
+    },
+    {
+      "path": "Data/ASIF1998_2013_KL_analysis_fullname_20261110.dta",
+      "sha256": "37d83c26962c24f73894ca1d6fee099f47e47f8fa36fe596e4cd10a44a7142a7",
+      "stamp": {
+        "size": 16038041603,
+        "mtime_ns": 1794289752518452100,
+        "inode": 562949953709484
+      },
+      "evidence": "unchanged_file_identity_after_complete_sha256"
+    }
+  ],
+  "accepted_sealed_bindings": 172,
+  "relocated_dependencies": 2350,
+  "relationship_receipt_sha256": "ebaf7507aca5347562b4ca58f7f257d86546e0d8cfa63a561f7f855af24fc722",
+  "raw_inputs_unchanged": true,
+  "full_matching_executed": false,
+  "inventory_sha256": "f53f76a6068aa0b6080bce9059a64b5e59e9c2304e33982462f0c05c9276f59d",
+  "config_sha256": "0392d5da4f27112563fa158e1ccbaa4b2b6d3a12cb0b58be70849e9a1b9926aa"
+}

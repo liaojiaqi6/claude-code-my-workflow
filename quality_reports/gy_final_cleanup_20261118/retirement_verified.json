@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "removed_originals": 50,
+  "logical_bytes_removed": 23379873073,
+  "archive_root": "C:\\Users\\liaoj\\ResearchArchives\\ASIF_CARD_GY_20261118_203930",
+  "archive_payload_files_preserved": 50,
+  "archive_and_original_receipts_unchanged": true,
+  "protected_project_files_unchanged": 20916,
+  "required_dependency_files_preserved": 110,
+  "staging_metadata_fixture_files_preserved": 18,
+  "frozen_sources_byte_exact": 42,
+  "final_datasets_unchanged": true,
+  "Git_refs_index_and_unrelated_work_unchanged": true,
+  "external_checkpoint": "D:\\codex-task-checkpoints\\gy-final-cleanup-20261118_205553",
+  "pipelines_run": false,
+  "commits_created": 0,
+  "pushed": false,
+  "disks_before": {
+    "C:/": {
+      "total": 536871956480,
+      "used": 478633586688,
+      "free": 58238369792
+    },
+    "D:/": {
+      "total": 484949618688,
+      "used": 452096843776,
+      "free": 32852774912
+    }
+  },
+  "disks_after": {
+    "C:/": {
+      "total": 536871956480,
+      "used": 458552131584,
+      "free": 78319824896
+    },
+    "D:/": {
+      "total": 484949618688,
+      "used": 448764829696,
+      "free": 36184788992
+    }
+  }
+}
